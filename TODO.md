@@ -7,6 +7,9 @@ Things only a person can do or check.
 - [ ] **Restart the Unity editor** (it is stuck logging an internal assert; see `docs/STATUS.md`).
 - [ ] **MVP playtest:** open `Assets/Scenes/Boot.unity`, press Play, New game. Check walking (WASD), aiming and
       digging (mouse), carrying, the van (E), buying, travelling through the gate, and the ending.
+- [ ] Playtest the new walls: bump into houses, trees and cars; deep snow should stop you until dug to one layer;
+      footprints should stay behind you; buy Tall Boots (150 cash) and walk through two-layer snow; break an ice
+      block (six hits, or one blast of the flamethrower). Say if digging out feels too slow or too fast.
 - [ ] Check the made assets in `docs/MADE_ASSETS.md` and the six maps (`docs/maps/<District>/preview.png`, and the
       scenes in `Assets/Scenes/Districts/`). Say which to redraw or replace.
 - [ ] Two-machine test: Host a crew on one PC, Join on another (Steam invite, or local network address, port 7777;

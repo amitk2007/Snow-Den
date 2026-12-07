@@ -63,6 +63,14 @@ public class Feedback : MonoBehaviour
                 if (e.A == me && tool.behaviour == ToolBehaviour.Dig) cameraFollow.Shake(0.04f, 0.06f);
                 break;
             }
+            case EventKind.IceChipped:
+            {
+                var at = new Vector2(e.X + 0.5f, e.Y + 0.5f);
+                FxAnim.Spawn(e.B == 1 ? snowPuff : sparkle, at);
+                Play(e.B == 1 ? snd?.iceBreak : snd?.iceChip, at, 0.8f);
+                if (e.A == me) cameraFollow.Shake(e.B == 1 ? 0.08f : 0.03f, 0.08f);
+                break;
+            }
             case EventKind.DeviceFound:
             {
                 var d = s.Device(e.A);

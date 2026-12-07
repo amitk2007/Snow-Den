@@ -47,6 +47,7 @@ public static class MapImporter
         { C(38, 43, 68), "machine_block" }, { C(247, 118, 34), "crate" }, { C(18, 78, 137), "rack" }, { C(254, 174, 52), "barrier" },
         { C(255, 0, 255), "device" }, { C(255, 255, 0), "key" }, { C(255, 255, 255), "van" }, { C(0, 255, 255), "gate" },
         { C(44, 232, 245), "sprinkler" }, { C(255, 128, 0), "weather" }, { C(0, 255, 0), "start" },
+        { C(159, 232, 255), "ice_block" },
     };
 
     static readonly HashSet<string> Buildings = new HashSet<string> { "house_red", "house_grey", "shop_brick", "shop_brown", "machine_block" };
@@ -63,6 +64,40 @@ public static class MapImporter
             report.Add(Import(list.districts[i], i, library));
         AssetDatabase.SaveAssets();
         Debug.Log("Map import:\n" + string.Join("\n", report));
+    }
+
+    /// <summary>
+    /// Districts imported before ice blocks existed: copies only the ice block markers from objects.png into each
+    /// district's data. Touches nothing else.
+    /// </summary>
+    [MenuItem("Snow-Den/Update Ice Blocks From Maps (temporary)")]
+    public static void UpdateIceBlocks()
+    {
+        var list = JsonUtility.FromJson<DistrictList>(File.ReadAllText(Path.Combine(MapsFolder, "districts.json")));
+        var report = new List<string>();
+        for (int n = 0; n < list.districts.Length; n++)
+        {
+            var e = list.districts[n];
+            var def = AssetDatabase.LoadAssetAtPath<DistrictDef>($"{DefFolder}/{n + 1:00}_{e.name}.asset");
+            if (def == null || def.flags == null) { report.Add($"{e.name}: no district data, skipped"); continue; }
+            var objects = Load(Path.Combine(MapsFolder, e.name, "objects.png"));
+            int w = def.size.x, count = 0;
+            for (int y = 0; y < def.size.y; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    int i = y * w + x;
+                    Color32 o = objects.GetPixel(x, y);
+                    o.a = 255;
+                    bool ice = ObjectColours.TryGetValue(o, out var name) && name == "ice_block" &&
+                               (def.flags[i] & (DistrictDef.FlagSolid | DistrictDef.FlagProtected)) == 0;
+                    def.flags[i] = (byte)(ice ? def.flags[i] | DistrictDef.FlagIceBlock : def.flags[i] & ~DistrictDef.FlagIceBlock);
+                    if (ice) count++;
+                }
+            EditorUtility.SetDirty(def);
+            report.Add($"{e.name}: {count} ice blocks");
+        }
+        AssetDatabase.SaveAssets();
+        Debug.Log("Ice blocks: " + string.Join(", ", report));
     }
 
     static string Import(DistrictEntry e, int index, ContentLibrary library)
@@ -170,6 +205,7 @@ public static class MapImporter
                         }
                         def.flags[i] |= DistrictDef.FlagSolid;
                         break;
+                    case "ice_block": def.flags[i] |= DistrictDef.FlagIceBlock; break;
                     case "device": spawns.Add(new Vector2Int(x, y)); break;
                     case "key": keys.Add(new Vector2Int(x, y)); break;
                     case "van": van = new Vector2Int(x, y); break;
@@ -220,6 +256,9 @@ public static class MapImporter
         Directory.CreateDirectory(DefFolder);
         AssetDatabase.CreateAsset(def, defPath);
         Directory.CreateDirectory(SceneFolder);
+        // The composite colliders were made before the tiles were placed; build their shapes now so they save filled.
+        foreach (var sceneRoot in scene.GetRootGameObjects())
+            foreach (var composite in sceneRoot.GetComponentsInChildren<CompositeCollider2D>(true)) composite.GenerateGeometry();
         EditorSceneManager.SaveScene(scene, scenePath);
         EditorSceneManager.CloseScene(scene, true);
         if (!library.districts.Contains(def)) library.districts.Add(def);

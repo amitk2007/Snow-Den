@@ -69,12 +69,14 @@ filter, no compression. Sounds are synthesised 44.1 kHz mono WAVs; music is thre
 | `World/SledBehind.png` | Sled behind a player (16x8) |
 | `World/PlowTruck.png` | Plow truck while driving (32x24) |
 | `FX/Steam.png` | Steam puff, 5 frames |
+| `Tools/TallBoots.png` | Tall Boots: brown boot with a white fur cuff |
+| `Tools/Snowshoes.png` | Snowshoes: teal frame, criss-cross webbing, leather strap |
 
 ## Font
 
 | File | What |
 |---|---|
-| `Assets/Art/Fonts/SnowDenPixel.ttf` | Pixel font, 5x7 glyphs, 97 characters (used by every UI label) |
+| `Assets/Art/Fonts/SnowDenPixel.ttf` | Pixel font, 5x7 glyphs, 97 characters. **No longer used**: replaced by Kenney Mini from the Kenney Fonts pack (owner's choice). Kept for comparison. |
 
 ## Sounds and music
 
@@ -87,6 +89,8 @@ filter, no compression. Sounds are synthesised 44.1 kHz mono WAVs; music is thre
 | `Sfx/BlowerLoop.wav` | Snowblower engine loop (2 s) |
 | `Sfx/FlameLoop.wav` | Flamethrower roar loop (2 s) |
 | `Sfx/MeltHiss.wav` | Melt hiss (salt, heater, flame) |
+| `Sfx/IceChip.wav` | Ice block chipped (one hit): glassy tick |
+| `Sfx/IceBreak.wav` | Ice block shatters |
 | `Sfx/DigUp.wav` | A device pops out of the snow |
 | `Sfx/Pickup.wav` | Pick up a device |
 | `Sfx/Drop.wav` | Drop a device |

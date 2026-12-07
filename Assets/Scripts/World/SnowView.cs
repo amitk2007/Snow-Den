@@ -2,14 +2,15 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Shows the snow grid with the Snow Layer shader: writes each tile's depth, ice and salt into a small texture (one
-/// pixel per tile) that the material reads. The quad covers the district, with one extra row on top for raised snow.
+/// Shows the snow grid with the Snow Layer shader: writes each tile's depth, ice, salt and ice block hit points into a
+/// small texture (one pixel per tile) that the material reads. The quad covers the district, with one extra row on top for raised snow.
 /// </summary>
 [RequireComponent(typeof(SpriteRenderer))]
 public class SnowView : MonoBehaviour
 {
     static readonly int SnowMapId = Shader.PropertyToID("_SnowMap");
     static readonly int RectId = Shader.PropertyToID("_SnowMapRect");
+    static readonly int BlockMaxId = Shader.PropertyToID("_BlockMax");
 
     [SerializeField] private SpriteRenderer quad;
 
@@ -59,6 +60,7 @@ public class SnowView : MonoBehaviour
         quad.GetPropertyBlock(block);
         block.SetTexture(SnowMapId, map);
         block.SetVector(RectId, new Vector4(0, 0, g.Width, g.Height));
+        block.SetFloat(BlockMaxId, s.Rules.IceBlockHits);
         quad.SetPropertyBlock(block);
     }
 
@@ -73,7 +75,8 @@ public class SnowView : MonoBehaviour
 
     static Color32 Encode(Core.SnowGrid g, int i)
     {
-        return new Color32((byte)(g.Get(i) * 60), (byte)(g.IsIce(i) ? 255 : 0), (byte)(g.IsSalted(i) ? 255 : 0), 255);
+        return new Color32((byte)(g.Get(i) * 60), (byte)(g.IsIce(i) ? 255 : 0), (byte)(g.IsSalted(i) ? 255 : 0),
+            (byte)(g.BlockAt(i) * 36));
     }
 
     /// <summary>The "Off" ending: every tile melts away over a few seconds (view only).</summary>

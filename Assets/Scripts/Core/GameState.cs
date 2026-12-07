@@ -76,6 +76,7 @@ namespace Core
         HackOn,          // A = tool
         Sprinkler,       // X, Y = tile
         Ending,          // A = choice (0 = off, 1 = aim elsewhere)
+        IceChipped,      // X, Y = tile; A = player; B = 1 when the block broke
     }
 
     public struct GameEvent
@@ -147,6 +148,18 @@ namespace Core
         {
             foreach (var t in Content.Tools) if (t.Behaviour == behaviour && Owned[t.Id]) return true;
             return false;
+        }
+
+        /// <summary>Deepest snow a player can walk through: the base, or the best boots owned.</summary>
+        public int WadeDepth
+        {
+            get
+            {
+                int best = Rules.BaseWadeDepth;
+                foreach (var t in Content.Tools)
+                    if (t.Behaviour == ToolBehaviour.Boots && Owned[t.Id] && t.WadeDepth > best) best = t.WadeDepth;
+                return best;
+            }
         }
 
         public int CarryCapacity => Rules.HandCapacity + (Has(ToolBehaviour.Sled) ? Rules.SledCapacity : 0);

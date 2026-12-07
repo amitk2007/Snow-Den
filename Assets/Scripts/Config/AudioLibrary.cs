@@ -9,6 +9,8 @@ public class AudioLibrary : ScriptableObject
     public AudioClip blowerLoop;
     public AudioClip flameLoop;
     public AudioClip meltHiss;
+    public AudioClip iceChip;
+    public AudioClip iceBreak;
 
     [Header("Devices")]
     public AudioClip digUp;

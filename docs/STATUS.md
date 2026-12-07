@@ -13,7 +13,10 @@ owner's.
 - Van screen: shop (buy the shovel), files (read a file), hacks.
 - Snowblower, salt spreader, flamethrower and drone used once each; Data Center weather machine and the "Off" ending
   (town melts, credits, back to menu).
-- EditMode tests: 13 of 13 pass. Console clean apart from the editor's own "Access version should be odd when
+- Deep snow and ice blocks stop the player (checked through the controller's own movement step), Tall Boots let them
+  through depth 2; buildings and props have their colliders after a district loads; footprints stay in the snow;
+  ice blocks crack and break; Tall Boots in the shop; Kenney Mini font on every screen.
+- EditMode tests: 20 of 20 pass. Console clean apart from the editor's own "Access version should be odd when
   acquiring lock" assert (see below).
 
 ## Not checked yet
@@ -23,6 +26,8 @@ owner's.
 - Hosting and joining (Steam and local network) with two machines; pranks between two players.
 - Plow truck driving, sled pulling, signal booster cracking, heaters, plow bots, sprinklers in play.
 - Resolutions other than 1920 x 1080.
+- How walls of deep snow feel with real controls: digging a way out of the start area, corridors between houses,
+  getting snow thrown onto you. Tune `baseWadeDepth`, boots prices and `iceBlockHits` after the playtest.
 
 ## Known issues
 

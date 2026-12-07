@@ -37,15 +37,31 @@ copy of the asset, enables maps by context, and saves rebinds as overrides in Pl
 cars) is part of their art and never counts, syncs or gets cleared.
 
 `SnowView` (Game scene) writes the grid into a small runtime texture, one pixel per tile (R = depth x 60, G = ice,
-B = salt), and hands it to the `Snow-Den/Snow Layer` shader (`Assets/Art/Shaders/SnowLayer.shader`,
+B = salt, A = ice block hit points x 36), and hands it to the `Snow-Den/Snow Layer` shader (`Assets/Art/Shaders/SnowLayer.shader`,
 `Assets/Art/Materials/SnowLayer.mat`) on one quad that covers the district (one extra row on top for lifted snow).
 
 - Each depth 1-4 is a raised layer drawn on a tile-corner (dual) grid: 16 edge shapes from
   `Assets/Art/Snow/SnowEdgeMasks.png`, tops from `SnowSurface.png`, a shaded front face and rim, all palette colours
   on the material. Deeper snow is lifted higher (`_LiftBase + _LiftPerLevel x depth` pixels).
 - Ice and salt are overlays from the G and B channels; cleared ground shows the tiles underneath with a light frost.
+- Ice blocks are square raised blocks drawn before the snow layers; cracks grow as their hit points fall
+  (`_BlockMax` comes from `GameConfig.iceBlockHits`).
+- Footprints: `SnowPrints` (on the SnowView object) keeps a one-byte-per-pixel mask, 16 px per tile, stamps a print
+  every `stepLength` tiles a player walks on snow, clears a tile's 16 x 16 square when its snow changes, and uploads
+  the mask at most once a frame. The shader darkens snow-top pixels where the mask is set. Look only; never synced.
 - The minimap reads the same texture through `Assets/Art/Materials/Minimap.mat` (`Snow-Den/Minimap`).
 - The old `Snow-Den/Pixel Snow` shader stays for snow caps on props (visual only).
+
+## Walking
+
+- Buildings, trees, fences, cars and other props block through their tilemap colliders (merged by a
+  `CompositeCollider2D`). `DistrictLoader` switches each tilemap collider off and on after a district loads so its
+  shapes are built.
+- Snow deeper than `GameState.WadeDepth` (the base, or the best boots owned) and ice blocks are walls:
+  `PlayerController` stops each axis that would move the feet circle into such a tile (`SnowGrid.BlocksMove`), so
+  the player slides along them. Tiles the feet already touch never block, so nobody gets stuck under thrown snow.
+- Network and save: a tile packs into one byte, bits 0-2 depth, bits 3-5 ice block hit points, bit 6 ice, bit 7 salt
+  (older saves load unchanged, depth never used bit 3).
 
 ## Districts and maps
 

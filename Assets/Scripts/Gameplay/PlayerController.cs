@@ -12,6 +12,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Rigidbody2D body;
 
     Camera cam;
+    CircleCollider2D feet;
     UiRoot ui;
     GameConfig config;
     Vector2 facing = Vector2.down;
@@ -149,6 +150,7 @@ public class PlayerController : MonoBehaviour
 
         v += knock;
         knock = Vector2.MoveTowards(knock, Vector2.zero, config.snowballKnockback * 4f * Time.fixedDeltaTime);
+        v = StopAtDeepSnow(g, session.State.WadeDepth, v);
         body.linearVelocity = v;
 
         // Plow truck: clears as it drives.
@@ -157,6 +159,18 @@ public class PlayerController : MonoBehaviour
             nextUse = Time.time + Mathf.Max(0.05f, tool.cooldown);
             session.UseTool(body.position + v.normalized * 1.2f);
         }
+    }
+
+    /// <summary>Snow deeper than the crew can wade, and ice blocks, are walls: stop each axis that would walk into one.</summary>
+    Vector2 StopAtDeepSnow(Core.SnowGrid g, int wade, Vector2 v)
+    {
+        if (feet == null) feet = GetComponent<CircleCollider2D>();
+        float r = feet != null ? feet.radius * 0.9f : 0.25f;
+        Vector2 from = body.position + (feet != null ? feet.offset : Vector2.zero);
+        float dt = Time.fixedDeltaTime;
+        if (v.x != 0 && g.BlocksMove(from.x + v.x * dt, from.y, r, from.x, from.y, wade)) { v.x = 0; slide.x = 0; }
+        if (v.y != 0 && g.BlocksMove(from.x + v.x * dt, from.y + v.y * dt, r, from.x, from.y, wade)) { v.y = 0; slide.y = 0; }
+        return v;
     }
 
     void Report()

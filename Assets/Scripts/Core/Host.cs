@@ -37,7 +37,8 @@ namespace Core
             for (int x = 0; x < spec.Width; x++)
             {
                 int i = y * spec.Width + x;
-                s.Grid.SetupTile(x, y, spec.StartDepth[i], spec.Solid[i], spec.Protected[i]);
+                bool block = spec.IceBlock != null && spec.IceBlock[i];
+                s.Grid.SetupTile(x, y, spec.StartDepth[i], spec.Solid[i], spec.Protected[i], block ? s.Rules.IceBlockHits : 0);
             }
             s.Grid.RecountStart();
 
@@ -196,6 +197,19 @@ namespace Core
             foreach (var t in shapeTiles)
             {
                 if (!g.IsInside(t)) continue;
+                if (g.BlockAt(t.X, t.Y) > 0)
+                {
+                    // Ice blocks: one hit point per hit whatever the tool; the flamethrower melts them at once and
+                    // the blower only moves loose snow.
+                    if (tool.Behaviour == ToolBehaviour.Blower) continue;
+                    int hits = tool.Behaviour == ToolBehaviour.Flame ? SnowGrid.MaxBlock : 1;
+                    if (g.Chip(t.X, t.Y, hits) == 0) continue;
+                    any = true;
+                    bool broke = g.BlockAt(t.X, t.Y) == 0;
+                    s.Emit(EventKind.IceChipped, p.Id, broke ? 1 : 0, 0, t.X, t.Y);
+                    if (broke) Reveal(s, t.X, t.Y, tool.Behaviour == ToolBehaviour.Flame);
+                    continue;
+                }
                 int removed = g.Lower(t.X, t.Y, amount);
                 if (removed > 0)
                 {
@@ -414,7 +428,7 @@ namespace Core
                 for (int y = sp.Y - r; y <= sp.Y + r; y++)
                 for (int x = sp.X - r; x <= sp.X + r; x++)
                 {
-                    if (!s.Grid.IsInside(x, y) || s.Grid.IsSolid(x, y)) continue;
+                    if (!s.Grid.IsInside(x, y) || s.Grid.IsSolid(x, y) || s.Grid.BlockAt(x, y) > 0) continue;
                     if ((x - sp.X) * (x - sp.X) + (y - sp.Y) * (y - sp.Y) > r * r + r) continue;
                     s.Grid.Lower(x, y, s.Grid.MaxDepth);
                     Reveal(s, x, y, false);

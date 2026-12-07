@@ -16,6 +16,8 @@ public class GameConfig : ScriptableObject
     [Min(0f)] public float iceSlideSpeed = 6f; // TUNE
     [Tooltip("Knockback speed from a snowball, tiles per second.")]
     [Min(0f)] public float snowballKnockback = 6f; // TUNE
+    [Tooltip("Deepest snow a player can walk through without boots; deeper snow is a wall until dug down.")]
+    [Min(0)] public int baseWadeDepth = 1; // TUNE
     [Tooltip("Struggle presses needed to cut a bury short: seconds removed per press.")]
     [Min(0f)] public float strugglePerPress = 0.35f; // TUNE
 
@@ -23,6 +25,8 @@ public class GameConfig : ScriptableObject
     public int maxDepth = 4; // TUNE
     [Tooltip("Thrown snow landing on a cleared tile adds at most this much.")]
     public int reSnowMax = 2; // TUNE
+    [Tooltip("Hits an ice block takes to break (most 7). The flamethrower melts one at once.")]
+    [Range(1, 7)] public int iceBlockHits = 6; // TUNE
     [Tooltip("Cash paid once when a district reaches 100% cleared.")]
     public int clearBonusCash = 100; // TUNE
 
@@ -81,6 +85,7 @@ public class GameConfig : ScriptableObject
             BurySeconds = burySeconds, BuryImmuneSeconds = buryImmuneSeconds, PopupCooldown = popupCooldown,
             RingtoneCooldown = ringtoneCooldown, RingtoneSeconds = ringtoneSeconds, ScrambleCooldown = scrambleCooldown,
             ScrambleSeconds = scrambleSeconds, MaxPlayerSpeed = Mathf.Max(playerWalkSpeed, iceSlideSpeed) * 3f,
+            BaseWadeDepth = baseWadeDepth, IceBlockHits = iceBlockHits,
         };
     }
 }

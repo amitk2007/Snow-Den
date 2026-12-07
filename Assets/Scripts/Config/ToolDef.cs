@@ -25,6 +25,8 @@ public class ToolDef : ScriptableObject
     public float crackSeconds; // TUNE
     [Tooltip("Moving speed while this tool is held (plow truck drives faster).")]
     public float moveSpeedFactor = 1f; // TUNE
+    [Tooltip("Boots only: deepest snow the crew can walk through while owned.")]
+    [Min(0)] public int wadeDepth; // TUNE
     [Tooltip("Hold the use button to keep using (blower, plow, flamethrower).")]
     public bool hold;
 
@@ -40,7 +42,7 @@ public class ToolDef : ScriptableObject
             Id = id, Name = displayName, Tier = tier, Price = price, Currency = currency, Behaviour = behaviour,
             Shape = shape, Reach = reach, DepthPerHit = depthPerHit, Cooldown = cooldown, MovesSnow = movesSnow,
             ThrowDistance = throwDistance, TwoHanded = twoHanded, StartOwned = startOwned, CrackSlots = crackSlots,
-            CrackSeconds = crackSeconds, MoveSpeedFactor = moveSpeedFactor,
+            CrackSeconds = crackSeconds, MoveSpeedFactor = moveSpeedFactor, WadeDepth = wadeDepth,
         };
     }
 }

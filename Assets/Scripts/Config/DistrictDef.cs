@@ -13,6 +13,7 @@ public class DistrictDef : ScriptableObject
     public const byte FlagSolid = 1;
     public const byte FlagProtected = 2;
     public const byte FlagStreet = 4;
+    public const byte FlagIceBlock = 8;
 
     [Serializable]
     public struct Spawn
@@ -46,6 +47,7 @@ public class DistrictDef : ScriptableObject
         {
             Index = index, Name = displayName, Width = size.x, Height = size.y,
             StartDepth = new byte[n], Solid = new bool[n], Protected = new bool[n], Street = new bool[n],
+            IceBlock = new bool[n],
             VanX = van.x, VanY = van.y, GateX = gate.x, GateY = gate.y, KeysNeeded = keysNeeded,
             HasWeatherMachine = hasWeatherMachine, MachineX = machine.x, MachineY = machine.y,
         };
@@ -56,6 +58,7 @@ public class DistrictDef : ScriptableObject
             spec.Solid[i] = (f & FlagSolid) != 0;
             spec.Protected[i] = (f & FlagProtected) != 0;
             spec.Street[i] = (f & FlagStreet) != 0;
+            spec.IceBlock[i] = (f & FlagIceBlock) != 0;
         }
         foreach (var d in devices)
         {

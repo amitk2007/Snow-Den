@@ -3,6 +3,17 @@
 Every owner decision for Snow-Den, with the date, the owner's words and the reason. Newest first. These override
 `docs/PLAN.md` where they differ. Design decisions made while planning are in the Decisions log in `docs/PLAN.md`.
 
+## 2026-12-08 · Playtest notes: walls, deep snow, footprints, ice blocks, font
+
+| Topic | Owner's words / call | What it means | Why |
+|---|---|---|---|
+| Font | "Used the Kenney because let's just use Kenney assets" | All UI text uses **Kenney Mini** (Kenney Fonts, CC0) through the `Label`, `Button` and `Input` prefabs and `UiKit`. Kenney Mini Square, Pixel, High, Blocks and the rest of the pack sit next to it for titles later. `SnowDenPixel.ttf` stays in the project, unused. Claude compared six Kenney fonts with SnowDenPixel at game size: Kenney Mini reads best and matches the Kenney tiles' rounded pixel style; SnowDenPixel was a little cramped; monogram (also downloaded) is monospace and looks like a terminal next to the tiles. | Owner's choice of Kenney; Kenney Mini by comparison. |
+| Walking through things | "we can walk inside buildings, car, trees … We should not be able to do that" | Fixed: the district scenes held their tile colliders without shapes. `DistrictLoader` now rebuilds the building and prop colliders whenever a district loads, and the importer builds them before it saves a scene. | Bug. |
+| Deep snow is a wall | "we should not be able to walk on high snow. It should block us, like walls in Core Keeper … on one layer of snow, we can walk" | A tile deeper than the crew's **wade depth** blocks walking like a wall until it is dug down. Start wade depth 1 (`GameConfig.baseWadeDepth`). The player can always walk *out* of snow that lands on them. One-layer snow slows the player as before. Rule in `Core` (`SnowGrid.CanWalk`, `SnowGrid.BlocksMove`), tested. | Owner's design. |
+| Boots | "upgrades for, let's say, high boots … step on higher level of snow" | Two shop items (behaviour `Boots`, owned like the sled): **Tall Boots**, 150 cash, wade 2; **Snowshoes**, 700 cash, wade 3. Depth 4 always needs digging. (Claude's call on names, prices and steps.) | Owner's idea; two steps match the four snow depths. |
+| Footprints | "on one layer of snow … we need to make footsteps … Hopefully they will be able to stay there if possible" | Every player leaves prints on snowy tiles. **They stay** until that tile's snow changes (dug, thrown on, melted) or the crew leaves the district. Look only, not game state: each computer draws them from the players' positions. Cost: one byte per pixel mask (a 64 x 64 district is 1 MB) uploaded at most once a frame; drawn by the Snow Layer shader. | Owner's wish to keep them; the mask keeps it cheap. |
+| Ice blocks | "we can create ice blocks, which will be harder for the player to break" | An ice block is a tile that holds no snow and blocks walking. Every hit takes **one** hit point off it whatever the tool (`GameConfig.iceBlockHits`, start 6), so the shovel's double dig does not help; the flamethrower melts it at once; the blower does nothing to it. Breaking it counts towards cleared %, and a device under it pops out. Placed in the maps as `#9fe8ff` (9 to 25 per district, more in later districts). Drawn by the Snow Layer shader as square ice that cracks as it is hit. (Claude's calls on the hit rule, flame and blower.) | Owner's idea; "one hit per hit" makes them harder than snow without a new tool. |
+
 ## 2026-12-07 · Claude's calls while finishing the MVP
 
 | Topic | Call | Why |

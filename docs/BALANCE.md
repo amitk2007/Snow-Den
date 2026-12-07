@@ -7,6 +7,8 @@ playtest. Values marked `// TUNE` in code are listed here.
 
 | Number | Lives in | Start | Notes |
 |---|---|---|---|
+| `baseWadeDepth` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 1 | Deepest snow walkable without boots; deeper is a wall |
+| `iceBlockHits` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 6 | Hits to break an ice block (most 7); flamethrower melts it at once |
 | `playerWalkSpeed` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 4 | |
 | `snowSlowPerDepth` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 0.12 | |
 | `iceSlideSpeed` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 6 | |
@@ -65,6 +67,8 @@ playtest. Values marked `// TUNE` in code are listed here.
 | Street heaters hack | 900 | data | 0 | 0 | heaterSeconds |
 | Plow bots hack | 1200 | data | 0 | 0 | botCount |
 | Sprinkler hack | 600 | data | 0 | 0 | sprinklerRadius |
+| Tall Boots | 150 | cash | 0 | 0 | wade depth 2 |
+| Snowshoes | 700 | cash | 0 | 0 | wade depth 3 |
 
 ## Devices (`Assets/Data/Devices/`)
 

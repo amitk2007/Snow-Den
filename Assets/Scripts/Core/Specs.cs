@@ -20,6 +20,7 @@ namespace Core
         Heaters,      // hack: melts the district's main streets
         Bots,         // hack: plow bots clear tiles on their own
         Sprinklers,   // hack: sprinklers wash an area clear and leave ice
+        Boots,        // owned: wade through deeper snow
     }
 
     /// <summary>The rule values of one tool, copied from its data asset.</summary>
@@ -43,6 +44,7 @@ namespace Core
         public float CrackSeconds;
         public float Range;
         public float MoveSpeedFactor = 1f;
+        public int WadeDepth;
     }
 
     /// <summary>The rule values of one device type.</summary>
@@ -76,6 +78,7 @@ namespace Core
         public bool[] Solid;
         public bool[] Protected;
         public bool[] Street;
+        public bool[] IceBlock;
         public List<DeviceSpawn> Devices = new List<DeviceSpawn>();
         public List<GridPos> Sprinklers = new List<GridPos>();
         public float VanX;
@@ -118,6 +121,8 @@ namespace Core
         public float ScrambleCooldown = 60f;
         public float ScrambleSeconds = 5f;
         public float MaxPlayerSpeed = 12f;
+        public int BaseWadeDepth = 1;
+        public int IceBlockHits = 6;
     }
 
     /// <summary>The full game content: tools, devices, districts and rule numbers.</summary>

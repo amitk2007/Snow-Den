@@ -3,7 +3,9 @@
 // tilemap. The look lives in two small pictures (edge pieces and surface tiles) and the palette on the material, so the
 // art can be redrawn without touching the shader.
 //
-// Snow Map: one pixel per tile. R = depth (byte = depth * 60), G = ice (255 = frozen), B = salt (255 = salted).
+// Snow Map: one pixel per tile. R = depth (byte = depth * 60), G = ice (255 = frozen), B = salt (255 = salted),
+// A = ice block hit points (byte = hp * 36; 0 = no block). Ice blocks are square raised blocks that crack as they
+// are hit. Prints: 16 px per tile, R > 0.5 = a footprint pressed into the snow top at that ground pixel.
 // Edge Masks: 16 pieces of 16 x 16 px side by side; piece n covers a tile corner, bit 1 = top-left tile has snow,
 // 2 = top-right, 4 = bottom-left, 8 = bottom-right. Surface: 4 tileable 16 x 16 tops for depth 1..4.
 Shader "Snow-Den/Snow Layer"
@@ -15,6 +17,7 @@ Shader "Snow-Den/Snow Layer"
         _SnowMapRect ("Snow Map Rect (x, y world; width, height tiles)", Vector) = (0, 0, 32, 32)
         [NoScaleOffset] _EdgeMasks ("Edge Masks (256 x 16)", 2D) = "white" {}
         [NoScaleOffset] _Surface ("Surface (64 x 16)", 2D) = "white" {}
+        [NoScaleOffset] _Prints ("Footprints (set by code)", 2D) = "black" {}
         _PixelsPerUnit ("Pixels Per Unit", Float) = 16
 
         [Header(Height)]
@@ -32,6 +35,17 @@ Shader "Snow-Den/Snow Layer"
         _Ice ("Ice", Color) = (0.6, 0.85, 0.95, 0.55)
         _IceShine ("Ice shine", Color) = (1, 1, 1, 0.8)
         _Salt ("Salt", Color) = (0.95, 0.6, 0.35, 1)
+        _Print ("Footprint", Color) = (0.6588, 0.7176, 0.8118, 1)
+
+        [Header(Ice blocks)]
+        _BlockLift ("Block height (px)", Range(1, 10)) = 6
+        _BlockMax ("Block full hit points", Float) = 6
+        _BlockTop ("Block top", Color) = (0.6745, 0.8784, 0.9725, 1)
+        _BlockEdge ("Block top edge", Color) = (0.902, 0.9804, 1, 1)
+        _BlockShine ("Block shine", Color) = (1, 1, 1, 1)
+        _BlockFace ("Block face", Color) = (0.3843, 0.6627, 0.8706, 1)
+        _BlockFaceDark ("Block face bottom", Color) = (0.2235, 0.4353, 0.6588, 1)
+        _BlockCrack ("Block crack", Color) = (0.1569, 0.3176, 0.5294, 1)
 
         [HideInInspector] _RendererColor ("RendererColor", Color) = (1, 1, 1, 1)
     }
@@ -59,6 +73,7 @@ Shader "Snow-Den/Snow Layer"
         TEXTURE2D(_SnowMap);
         TEXTURE2D(_EdgeMasks);
         TEXTURE2D(_Surface);
+        TEXTURE2D(_Prints);
 
         CBUFFER_START(UnityPerMaterial)
             float4 _MainTex_ST;
@@ -76,6 +91,15 @@ Shader "Snow-Den/Snow Layer"
             half4 _Ice;
             half4 _IceShine;
             half4 _Salt;
+            half4 _Print;
+            float _BlockLift;
+            float _BlockMax;
+            half4 _BlockTop;
+            half4 _BlockEdge;
+            half4 _BlockShine;
+            half4 _BlockFace;
+            half4 _BlockFaceDark;
+            half4 _BlockCrack;
             half4 _RendererColor;
         CBUFFER_END
 
@@ -112,6 +136,67 @@ Shader "Snow-Den/Snow Layer"
             return (int)round(MapAt(tile).r * 255.0 / 60.0);
         }
 
+        int BlockAt(int2 tile)
+        {
+            int2 size = int2(_SnowMapRect.zw);
+            if (any(tile < 0) || any(tile >= size)) return 0;
+            return (int)round(LOAD_TEXTURE2D(_SnowMap, tile).a * 255.0 / 36.0);
+        }
+
+        bool PrintAt(int2 p)
+        {
+            int2 size = int2(_SnowMapRect.zw) * 16;
+            if (any(p < 0) || any(p >= size)) return false;
+            return LOAD_TEXTURE2D(_Prints, p).r > 0.5;
+        }
+
+        // Ice blocks: square, taller than any snow, merged with neighbouring blocks into one wall. Cracks grow with
+        // damage. Returns true and the colour when pixel p shows part of a block.
+        bool Block(int2 p, out half4 colour)
+        {
+            colour = half4(0, 0, 0, 0);
+            int s = (int)_BlockLift;
+            int2 topP = p - int2(0, s);
+            int2 tile = (int2)floor(topP / 16.0);
+            int hp = BlockAt(tile);
+            if (hp > 0)
+            {
+                int2 l = topP - tile * 16;
+                bool n = BlockAt(tile + int2(0, 1)) > 0, so = BlockAt(tile + int2(0, -1)) > 0;
+                bool w = BlockAt(tile + int2(-1, 0)) > 0, e = BlockAt(tile + int2(1, 0)) > 0;
+                if ((!n && l.y == 15) || (!w && l.x == 0) || (!e && l.x == 15)) colour = _BlockEdge;
+                else if (!so && l.y == 0) colour = _BlockFace;
+                else
+                {
+                    colour = _BlockTop;
+                    int shine = l.x + l.y;
+                    if (shine == 22 || shine == 24 || (shine == 6 && l.x < 5)) colour = _BlockShine;
+                }
+                // Cracks: two jagged lines that appear and grow as the block loses hit points.
+                float damage = saturate(1.0 - hp / max(_BlockMax, 1.0));
+                uint seed = (uint)(tile.x * 73 + tile.y * 151 + 100000);
+                int off = (int)(seed % 5u) - 2;
+                int a = l.x - (l.y / 2) - 4 - off;
+                int b = (15 - l.x) - ((15 - l.y) / 2) - 3 + off;
+                if (damage > 0.01 && abs(a) == 0 && l.y < 3 + (int)(damage * 13.0)) colour = _BlockCrack;
+                if (damage > 0.45 && abs(b) == 0 && 15 - l.y < 2 + (int)((damage - 0.45) * 24.0)) colour = _BlockCrack;
+                return true;
+            }
+            int2 own = (int2)floor(p / 16.0);
+            if (BlockAt(own) > 0 && BlockAt(own + int2(0, -1)) == 0)
+            {
+                int ly = p.y - own.y * 16;
+                if (ly < s)
+                {
+                    colour = ly == 0 ? _BlockFaceDark : (ly >= s - 1 ? _BlockEdge : _BlockFace);
+                    int lx = p.x - own.x * 16;
+                    if (ly > 0 && ly < s - 1 && (lx == 3 || lx == 11)) colour = _BlockTop;
+                    return true;
+                }
+            }
+            return false;
+        }
+
         // Is pixel p (relative to the map's corner, in pixels) inside the footprint of snow of at least `level`?
         bool Footprint(int level, int2 p)
         {
@@ -136,6 +221,8 @@ Shader "Snow-Den/Snow Layer"
             int2 p = (int2)floor((input.positionWS.xy - _SnowMapRect.xy) * _PixelsPerUnit + 0.001);
             half4 result = half4(0, 0, 0, 0);
             bool done = false;
+            half4 blockColour;
+            if (Block(p, blockColour)) return blockColour;
 
             [unroll]
             for (int level = 4; level >= 1; level--)
@@ -158,6 +245,7 @@ Shader "Snow-Den/Snow Layer"
                         int2 tile = (int2)floor(topP / 16.0);
                         uint pattern = (uint)(p.x * 7 + p.y * 13 + 110000) % 11u;
                         if (MapAt(tile).b > 0.5 && pattern == 0u) result = _Salt;
+                        else if (PrintAt(topP)) result = _Print;
                     }
                 }
                 else if (Footprint(level, p))

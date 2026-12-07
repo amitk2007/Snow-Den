@@ -43,5 +43,8 @@ Grey level / 60 = starting depth (0-4).
 | `#2ce8f5` | sprinkler | no |
 | `#ff8000` | weather | no |
 | `#00ff00` | start | no |
+| `#9fe8ff` | ice_block | no (an ice block: blocks walking until broken) |
+
+Ice blocks: an ice block tile holds no snow; players break it with a set number of hits (`GameConfig.iceBlockHits`). Districts imported before ice blocks existed take them with **Snow-Den > Update Ice Blocks From Maps (temporary)**, which changes only the ice block flags.
 
 `preview.png` is a picture for reading the map only; the importer does not use it.

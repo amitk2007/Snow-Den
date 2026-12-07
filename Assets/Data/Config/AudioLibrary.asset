@@ -20,6 +20,8 @@ MonoBehaviour:
   blowerLoop: {fileID: 8300000, guid: ffd6c287ad1165c4b90ac88488ea757b, type: 3}
   flameLoop: {fileID: 8300000, guid: e6d2f68599ae2e54fa986213d9bc9032, type: 3}
   meltHiss: {fileID: 8300000, guid: 33ba42436589dcc49b481031b63e8bc0, type: 3}
+  iceChip: {fileID: 8300000, guid: 6cc6c21673b5ec54cbe399bd53147ced, type: 3}
+  iceBreak: {fileID: 8300000, guid: e9c2a21551e4b504fb3d1f86b55e616c, type: 3}
   digUp: {fileID: 8300000, guid: 860fcf3d9352abe459fe4d9452ca21b0, type: 3}
   pickup: {fileID: 8300000, guid: feefb2160a56d9e4983a31293d2928f5, type: 3}
   drop: {fileID: 8300000, guid: ad52312cb0da47e42a454a80c50b5b81, type: 3}
