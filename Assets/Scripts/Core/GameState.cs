@@ -1,0 +1,184 @@
+using System.Collections.Generic;
+
+namespace Core
+{
+    public enum DeviceStatus : byte { Buried, Loose, Carried, Queued, Cracking, Cracked }
+
+    public sealed class DeviceState
+    {
+        public int Id;
+        public int Spec;
+        public DeviceStatus Status;
+        public float X;
+        public float Y;
+        public int Carrier = -1;
+        public float CrackLeft;
+        public bool IsKey;
+        public int File = -1;
+        public bool Thawed;
+    }
+
+    public sealed class PlayerState
+    {
+        public int Id;
+        public bool Active;
+        public string Name = "";
+        public float X;
+        public float Y;
+        public int Tool;
+        public bool Driving;
+        public readonly List<int> Carry = new List<int>();
+        public float StuckLeft;
+        public float BuryImmuneLeft;
+        public float ScrambleLeft;
+        public float FrozenLeft;
+        public readonly Dictionary<int, float> ToolReadyAt = new Dictionary<int, float>();
+        public float SnowballReadyAt;
+        public readonly Dictionary<int, float> PrankReadyAt = new Dictionary<int, float>(); // key = prank * 8 + target
+    }
+
+    public sealed class BotState
+    {
+        public float X;
+        public float Y;
+        public float StepLeft;
+    }
+
+    public sealed class BoosterState
+    {
+        public float X;
+        public float Y;
+    }
+
+    public enum PrankKind : byte { Snowball, Popup, Ringtone, Scramble }
+
+    /// <summary>Something that happened, for sounds, effects and messages on every machine.</summary>
+    public enum EventKind : byte
+    {
+        Toast,           // A = message id (see EventText), B = value
+        Dug,             // X, Y = tile; A = player; B = tool
+        DeviceFound,     // A = device
+        DevicePicked,    // A = device, B = player
+        DeviceDropped,   // A = device
+        CrackStarted,    // A = device
+        Cracked,         // A = device, B = cash, C = data
+        Bought,          // A = tool
+        FileUnlocked,    // A = file
+        GateOpened,      // A = district
+        DistrictChanged, // A = district
+        ClearBonus,      // A = cash
+        SnowballHit,     // A = from, B = target, X, Y = direction
+        Buried,          // A = player
+        Popup,           // A = target
+        Ringtone,        // A = target
+        Scramble,        // A = target
+        DroneScan,       // A = player
+        HackOn,          // A = tool
+        Sprinkler,       // X, Y = tile
+        Ending,          // A = choice (0 = off, 1 = aim elsewhere)
+    }
+
+    public struct GameEvent
+    {
+        public EventKind Kind;
+        public int A;
+        public int B;
+        public int C;
+        public float X;
+        public float Y;
+    }
+
+    /// <summary>The whole game state on the host (and a mirror on clients).</summary>
+    public sealed class GameState
+    {
+        public const int MaxPlayers = 4;
+
+        public readonly Content Content;
+        public Rules Rules => Content.Rules;
+
+        public float Time;
+        public int Cash;
+        public int Data;
+        public readonly bool[] Owned;
+        public int District = -1;
+        public SnowGrid Grid;
+        public readonly List<DeviceState> Devices = new List<DeviceState>();
+        public readonly PlayerState[] Players = new PlayerState[MaxPlayers];
+        public int KeysFound;
+        public bool GateOpen;
+        public bool ClearBonusPaid;
+        public readonly bool[] FilesUnlocked;
+        public bool PranksOn = true;
+        public float HeatersLeft;
+        public bool HeatersOn;
+        public readonly List<BotState> Bots = new List<BotState>();
+        public readonly List<BoosterState> Boosters = new List<BoosterState>();
+        public float SaltClock;
+        public readonly Dictionary<int, float> IceLeft = new Dictionary<int, float>();
+        public int Ending = -1;
+        public readonly List<GameEvent> Events = new List<GameEvent>();
+        public int Version; // bumps on every non-grid change, so the host knows when to send state
+
+        public GameState(Content content)
+        {
+            Content = content;
+            Owned = new bool[content.Tools.Count];
+            FilesUnlocked = new bool[content.FileCount];
+            for (int i = 0; i < MaxPlayers; i++) Players[i] = new PlayerState { Id = i };
+            foreach (var t in content.Tools) if (t.StartOwned) Owned[t.Id] = true;
+        }
+
+        public DistrictSpec DistrictSpec => District >= 0 && District < Content.Districts.Count ? Content.Districts[District] : null;
+
+        public void Emit(EventKind kind, int a = 0, int b = 0, int c = 0, float x = 0, float y = 0)
+        {
+            Events.Add(new GameEvent { Kind = kind, A = a, B = b, C = c, X = x, Y = y });
+        }
+
+        public void Changed() => Version++;
+
+        public DeviceState Device(int id)
+        {
+            for (int i = 0; i < Devices.Count; i++) if (Devices[i].Id == id) return Devices[i];
+            return null;
+        }
+
+        public bool Has(ToolBehaviour behaviour)
+        {
+            foreach (var t in Content.Tools) if (t.Behaviour == behaviour && Owned[t.Id]) return true;
+            return false;
+        }
+
+        public int CarryCapacity => Rules.HandCapacity + (Has(ToolBehaviour.Sled) ? Rules.SledCapacity : 0);
+
+        /// <summary>Cracking slots and seconds per device from the best cracker owned.</summary>
+        public void Cracker(out int slots, out float seconds)
+        {
+            slots = 0;
+            seconds = 999f;
+            foreach (var t in Content.Tools)
+            {
+                if (t.Behaviour != ToolBehaviour.Cracker || !Owned[t.Id]) continue;
+                if (t.CrackSlots > slots) slots = t.CrackSlots;
+                if (t.CrackSeconds < seconds) seconds = t.CrackSeconds;
+            }
+        }
+
+        public int CountWith(DeviceStatus status)
+        {
+            int n = 0;
+            foreach (var d in Devices) if (d.Status == status) n++;
+            return n;
+        }
+
+        public int ActivePlayers
+        {
+            get
+            {
+                int n = 0;
+                foreach (var p in Players) if (p.Active) n++;
+                return n;
+            }
+        }
+    }
+}

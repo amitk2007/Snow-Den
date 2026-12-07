@@ -1,0 +1,733 @@
+using System;
+using System.Collections.Generic;
+
+namespace Core
+{
+    /// <summary>
+    /// The host's "apply" layer: every change to the game state goes through one of these functions, in single player
+    /// too. A request that is not allowed fails quietly and returns false.
+    /// </summary>
+    public static class Host
+    {
+        static readonly List<GridPos> shapeTiles = new List<GridPos>();
+
+        // ------------------------------------------------------------------ districts and players
+
+        public static void StartDistrict(GameState s, int index)
+        {
+            var spec = s.Content.Districts[index];
+            var keep = new List<DeviceState>();
+            foreach (var d in s.Devices)
+            {
+                if (d.Status == DeviceStatus.Queued || d.Status == DeviceStatus.Cracking) keep.Add(d);
+                else if (d.Status == DeviceStatus.Carried)
+                {
+                    d.Status = DeviceStatus.Queued;
+                    d.Carrier = -1;
+                    keep.Add(d);
+                }
+            }
+            s.Devices.Clear();
+            s.Devices.AddRange(keep);
+            foreach (var p in s.Players) p.Carry.Clear();
+
+            s.District = index;
+            s.Grid = new SnowGrid(spec.Width, spec.Height, s.Rules.MaxDepth);
+            for (int y = 0; y < spec.Height; y++)
+            for (int x = 0; x < spec.Width; x++)
+            {
+                int i = y * spec.Width + x;
+                s.Grid.SetupTile(x, y, spec.StartDepth[i], spec.Solid[i], spec.Protected[i]);
+            }
+            s.Grid.RecountStart();
+
+            int nextId = 1;
+            foreach (var d in s.Devices) if (d.Id >= nextId) nextId = d.Id + 1;
+            nextId = Math.Max(nextId, (index + 1) * 1000);
+            foreach (var sp in spec.Devices)
+            {
+                var d = new DeviceState
+                {
+                    Id = nextId++, Spec = sp.Spec, X = sp.X + 0.5f, Y = sp.Y + 0.5f, IsKey = sp.IsKey, File = sp.File,
+                    Status = s.Grid.Get(sp.X, sp.Y) > 0 ? DeviceStatus.Buried : DeviceStatus.Loose,
+                };
+                s.Devices.Add(d);
+            }
+
+            s.KeysFound = 0;
+            s.GateOpen = spec.KeysNeeded == 0 && !spec.HasWeatherMachine;
+            s.ClearBonusPaid = false;
+            s.HeatersOn = false;
+            s.HeatersLeft = 0;
+            s.Bots.Clear();
+            s.Boosters.Clear();
+            s.IceLeft.Clear();
+            foreach (var p in s.Players)
+            {
+                p.X = spec.VanX + p.Id * 0.6f - 0.9f;
+                p.Y = spec.VanY - 1.5f;
+                p.Driving = false;
+            }
+            s.Changed();
+            s.Emit(EventKind.DistrictChanged, index);
+        }
+
+        public static bool AddPlayer(GameState s, int id, string name)
+        {
+            if (id < 0 || id >= GameState.MaxPlayers) return false;
+            var p = s.Players[id];
+            p.Active = true;
+            p.Name = name ?? "";
+            var spec = s.DistrictSpec;
+            if (spec != null)
+            {
+                p.X = spec.VanX + id * 0.6f - 0.9f;
+                p.Y = spec.VanY - 1.5f;
+            }
+            p.Tool = FirstOwnedDigTool(s);
+            s.Changed();
+            return true;
+        }
+
+        public static void RemovePlayer(GameState s, int id)
+        {
+            var p = s.Players[id];
+            DropAll(s, p);
+            p.Active = false;
+            s.Changed();
+        }
+
+        static int FirstOwnedDigTool(GameState s)
+        {
+            int best = 0;
+            foreach (var t in s.Content.Tools)
+                if (s.Owned[t.Id] && t.Behaviour == ToolBehaviour.Dig) best = t.Id;
+            return best;
+        }
+
+        /// <summary>A player reports where they are. Positions are owned by each player's own machine.</summary>
+        public static void SetPosition(GameState s, int id, float x, float y)
+        {
+            var p = s.Players[id];
+            if (!p.Active) return;
+            p.X = x;
+            p.Y = y;
+            foreach (var did in p.Carry)
+            {
+                var d = s.Device(did);
+                if (d != null) { d.X = x; d.Y = y; }
+            }
+        }
+
+        public static bool SelectTool(GameState s, int id, int tool)
+        {
+            if (tool < 0 || tool >= s.Owned.Length || !s.Owned[tool]) return false;
+            var p = s.Players[id];
+            p.Tool = tool;
+            p.Driving = s.Content.Tools[tool].Behaviour == ToolBehaviour.Plow;
+            s.Changed();
+            return true;
+        }
+
+        // ------------------------------------------------------------------ tools
+
+        /// <summary>Uses the player's selected tool towards an aim point (world units, 1 unit = 1 tile).</summary>
+        public static bool UseTool(GameState s, int id, float aimX, float aimY)
+        {
+            var p = s.Players[id];
+            if (!p.Active || s.Grid == null) return false;
+            if (p.StuckLeft > 0 || p.FrozenLeft > 0) return false;
+            var tool = s.Content.Tools[p.Tool];
+            if (!s.Owned[tool.Id]) return false;
+            if (p.ToolReadyAt.TryGetValue(tool.Id, out float ready) && s.Time < ready - 0.02f) return false;
+            if (tool.TwoHanded && HandsFull(s, p)) return false;
+
+            ToolShapes.Facing(aimX - p.X, aimY - p.Y, out int dx, out int dy);
+            var front = FrontTile(p, aimX, aimY, dx, dy);
+
+            bool used;
+            switch (tool.Behaviour)
+            {
+                case ToolBehaviour.Dig:
+                case ToolBehaviour.Blower:
+                case ToolBehaviour.Plow:
+                case ToolBehaviour.Flame:
+                    used = Dig(s, p, tool, front, dx, dy);
+                    break;
+                case ToolBehaviour.Salt:
+                    used = Salt(s, tool, front, dx, dy);
+                    break;
+                case ToolBehaviour.Drone:
+                    s.Emit(EventKind.DroneScan, id);
+                    used = true;
+                    break;
+                case ToolBehaviour.Booster:
+                    s.Boosters.Clear();
+                    s.Boosters.Add(new BoosterState { X = p.X, Y = p.Y });
+                    s.Changed();
+                    used = true;
+                    break;
+                default:
+                    used = false;
+                    break;
+            }
+            if (used) p.ToolReadyAt[tool.Id] = s.Time + tool.Cooldown;
+            return used;
+        }
+
+        static GridPos FrontTile(PlayerState p, float aimX, float aimY, int dx, int dy)
+        {
+            int ax = (int)Math.Floor(aimX), ay = (int)Math.Floor(aimY);
+            float cx = ax + 0.5f - p.X, cy = ay + 0.5f - p.Y;
+            if (cx * cx + cy * cy <= 1.7f * 1.7f) return new GridPos(ax, ay);
+            return new GridPos((int)Math.Floor(p.X + dx * 0.9f), (int)Math.Floor(p.Y + dy * 0.9f));
+        }
+
+        static bool HandsFull(GameState s, PlayerState p) =>
+            p.Carry.Count > 0 && !s.Has(ToolBehaviour.Sled);
+
+        static bool Dig(GameState s, PlayerState p, ToolSpec tool, GridPos front, int dx, int dy)
+        {
+            shapeTiles.Clear();
+            ToolShapes.Tiles(tool.Shape, front, dx, dy, tool.Reach, shapeTiles);
+            var g = s.Grid;
+            bool any = false;
+            int amount = tool.Behaviour == ToolBehaviour.Flame ? g.MaxDepth : tool.DepthPerHit;
+            foreach (var t in shapeTiles)
+            {
+                if (!g.IsInside(t)) continue;
+                int removed = g.Lower(t.X, t.Y, amount);
+                if (removed > 0)
+                {
+                    any = true;
+                    s.Emit(EventKind.Dug, p.Id, tool.Id, 0, t.X, t.Y);
+                    if (tool.MovesSnow && tool.ThrowDistance > 0) Throw(s, p, t, dx, dy, tool.ThrowDistance, removed);
+                }
+                if (g.Get(t.X, t.Y) == 0) Reveal(s, t.X, t.Y, tool.Behaviour == ToolBehaviour.Flame);
+            }
+            if (any) CheckClearBonus(s);
+            return true;
+        }
+
+        static void Throw(GameState s, PlayerState from, GridPos t, int dx, int dy, int distance, int amount)
+        {
+            int lx = t.X + dx * distance, ly = t.Y + dy * distance;
+            var g = s.Grid;
+            if (!g.IsInside(lx, ly) || g.IsSolid(lx, ly) || g.IsProtected(lx, ly)) return;
+            int cap = g.Get(lx, ly) == 0 ? s.Rules.ReSnowMax : g.MaxDepth;
+            if (g.Raise(lx, ly, amount, cap) > 0) HideDevices(s, lx, ly);
+
+            if (!s.PranksOn) return;
+            foreach (var q in s.Players)
+            {
+                if (!q.Active || q.Id == from.Id) continue;
+                if ((int)Math.Floor(q.X) != lx || (int)Math.Floor(q.Y) != ly) continue;
+                if (q.BuryImmuneLeft > 0 || q.StuckLeft > 0) continue;
+                q.StuckLeft = s.Rules.BurySeconds;
+                q.BuryImmuneLeft = s.Rules.BurySeconds + s.Rules.BuryImmuneSeconds;
+                s.Changed();
+                s.Emit(EventKind.Buried, q.Id);
+            }
+        }
+
+        static bool Salt(GameState s, ToolSpec tool, GridPos front, int dx, int dy)
+        {
+            shapeTiles.Clear();
+            ToolShapes.Tiles(tool.Shape, front, dx, dy, tool.Reach, shapeTiles);
+            bool any = false;
+            foreach (var t in shapeTiles)
+            {
+                if (!s.Grid.IsInside(t) || s.Grid.Get(t.X, t.Y) == 0) continue;
+                s.Grid.SetSalt(s.Grid.Index(t.X, t.Y), true);
+                any = true;
+            }
+            return any;
+        }
+
+        static void Reveal(GameState s, int x, int y, bool thaw)
+        {
+            foreach (var d in s.Devices)
+            {
+                if (d.Status != DeviceStatus.Buried) continue;
+                if ((int)Math.Floor(d.X) != x || (int)Math.Floor(d.Y) != y) continue;
+                d.Status = DeviceStatus.Loose;
+                if (thaw) d.Thawed = true;
+                s.Changed();
+                s.Emit(EventKind.DeviceFound, d.Id, 0, 0, d.X, d.Y);
+            }
+        }
+
+        // Snow thrown onto a loose device buries it again; it shows up as soon as the tile is cleared.
+        static void HideDevices(GameState s, int x, int y)
+        {
+            foreach (var d in s.Devices)
+            {
+                if (d.Status != DeviceStatus.Loose) continue;
+                if ((int)Math.Floor(d.X) != x || (int)Math.Floor(d.Y) != y) continue;
+                d.Status = DeviceStatus.Buried;
+                s.Changed();
+            }
+        }
+
+        static void CheckClearBonus(GameState s)
+        {
+            if (s.ClearBonusPaid || s.Grid.ClearedShare < 0.999f) return;
+            s.ClearBonusPaid = true;
+            s.Cash += s.Rules.ClearBonusCash;
+            s.Changed();
+            s.Emit(EventKind.ClearBonus, s.Rules.ClearBonusCash);
+        }
+
+        // ------------------------------------------------------------------ carrying, van, shop
+
+        public static bool Pickup(GameState s, int id)
+        {
+            var p = s.Players[id];
+            if (!p.Active || p.StuckLeft > 0) return false;
+            if (p.Carry.Count >= s.CarryCapacity) return false;
+            DeviceState best = null;
+            float bestDist = s.Rules.PickupRange * s.Rules.PickupRange;
+            foreach (var d in s.Devices)
+            {
+                if (d.Status != DeviceStatus.Loose) continue;
+                float dx = d.X - p.X, dy = d.Y - p.Y, dist = dx * dx + dy * dy;
+                if (dist <= bestDist) { bestDist = dist; best = d; }
+            }
+            if (best == null) return false;
+            best.Status = DeviceStatus.Carried;
+            best.Carrier = id;
+            p.Carry.Add(best.Id);
+            s.Changed();
+            s.Emit(EventKind.DevicePicked, best.Id, id);
+            return true;
+        }
+
+        public static bool Drop(GameState s, int id)
+        {
+            var p = s.Players[id];
+            if (p.Carry.Count == 0) return false;
+            DropAll(s, p);
+            return true;
+        }
+
+        static void DropAll(GameState s, PlayerState p)
+        {
+            for (int k = 0; k < p.Carry.Count; k++)
+            {
+                var d = s.Device(p.Carry[k]);
+                if (d == null) continue;
+                d.Status = DeviceStatus.Loose;
+                d.Carrier = -1;
+                d.X = p.X + (k % 3 - 1) * 0.4f;
+                d.Y = p.Y - 0.3f - (k / 3) * 0.4f;
+                s.Emit(EventKind.DeviceDropped, d.Id);
+            }
+            p.Carry.Clear();
+            s.Changed();
+        }
+
+        public static bool NearVan(GameState s, PlayerState p)
+        {
+            var spec = s.DistrictSpec;
+            if (spec == null) return false;
+            float dx = p.X - spec.VanX, dy = p.Y - spec.VanY;
+            return dx * dx + dy * dy <= s.Rules.VanRange * s.Rules.VanRange;
+        }
+
+        /// <summary>Puts every device the player carries into the van's cracking queue.</summary>
+        public static bool Deposit(GameState s, int id)
+        {
+            var p = s.Players[id];
+            if (p.Carry.Count == 0 || !NearVan(s, p)) return false;
+            foreach (var did in p.Carry)
+            {
+                var d = s.Device(did);
+                if (d == null) continue;
+                d.Status = DeviceStatus.Queued;
+                d.Carrier = -1;
+            }
+            p.Carry.Clear();
+            s.Changed();
+            return true;
+        }
+
+        public static bool Buy(GameState s, int tool)
+        {
+            if (tool < 0 || tool >= s.Owned.Length || s.Owned[tool]) return false;
+            var t = s.Content.Tools[tool];
+            if (t.Currency == Currency.Cash)
+            {
+                if (s.Cash < t.Price) return false;
+                s.Cash -= t.Price;
+            }
+            else
+            {
+                if (s.Data < t.Price) return false;
+                s.Data -= t.Price;
+            }
+            s.Owned[tool] = true;
+            s.Changed();
+            s.Emit(EventKind.Bought, tool);
+            if (t.Behaviour == ToolBehaviour.Heaters || t.Behaviour == ToolBehaviour.Bots) Activate(s, t);
+            return true;
+        }
+
+        /// <summary>Turns on a bought hack (heaters, plow bots) in the current district.</summary>
+        public static bool ActivateHack(GameState s, int tool)
+        {
+            if (tool < 0 || tool >= s.Owned.Length || !s.Owned[tool]) return false;
+            return Activate(s, s.Content.Tools[tool]);
+        }
+
+        static bool Activate(GameState s, ToolSpec t)
+        {
+            var spec = s.DistrictSpec;
+            if (spec == null) return false;
+            if (t.Behaviour == ToolBehaviour.Heaters)
+            {
+                if (s.HeatersOn) return false;
+                s.HeatersOn = true;
+                s.HeatersLeft = s.Rules.HeaterSeconds;
+            }
+            else if (t.Behaviour == ToolBehaviour.Bots)
+            {
+                if (s.Bots.Count > 0) return false;
+                for (int i = 0; i < s.Rules.BotCount; i++)
+                    s.Bots.Add(new BotState { X = spec.VanX + 1.5f + i, Y = spec.VanY - 1f });
+            }
+            else return false;
+            s.Changed();
+            s.Emit(EventKind.HackOn, t.Id);
+            return true;
+        }
+
+        public static bool TriggerSprinkler(GameState s, int id)
+        {
+            var p = s.Players[id];
+            var spec = s.DistrictSpec;
+            if (spec == null || !s.Has(ToolBehaviour.Sprinklers)) return false;
+            foreach (var sp in spec.Sprinklers)
+            {
+                float dx = sp.X + 0.5f - p.X, dy = sp.Y + 0.5f - p.Y;
+                if (dx * dx + dy * dy > 2.5f * 2.5f) continue;
+                int r = s.Rules.SprinklerRadius;
+                for (int y = sp.Y - r; y <= sp.Y + r; y++)
+                for (int x = sp.X - r; x <= sp.X + r; x++)
+                {
+                    if (!s.Grid.IsInside(x, y) || s.Grid.IsSolid(x, y)) continue;
+                    if ((x - sp.X) * (x - sp.X) + (y - sp.Y) * (y - sp.Y) > r * r + r) continue;
+                    s.Grid.Lower(x, y, s.Grid.MaxDepth);
+                    Reveal(s, x, y, false);
+                    int i = s.Grid.Index(x, y);
+                    s.Grid.SetIce(i, true);
+                    s.IceLeft[i] = s.Rules.IceSeconds;
+                }
+                CheckClearBonus(s);
+                s.Emit(EventKind.Sprinkler, 0, 0, 0, sp.X, sp.Y);
+                return true;
+            }
+            return false;
+        }
+
+        public static bool NearGate(GameState s, PlayerState p)
+        {
+            var spec = s.DistrictSpec;
+            if (spec == null) return false;
+            float dx = p.X - spec.GateX, dy = p.Y - spec.GateY;
+            return dx * dx + dy * dy <= s.Rules.GateRange * s.Rules.GateRange;
+        }
+
+        /// <summary>Moves the whole crew to the next district once the gate is open.</summary>
+        public static bool Travel(GameState s, int id)
+        {
+            var p = s.Players[id];
+            if (!s.GateOpen || !NearGate(s, p)) return false;
+            if (s.District + 1 >= s.Content.Districts.Count) return false;
+            StartDistrict(s, s.District + 1);
+            return true;
+        }
+
+        public static bool ChooseEnding(GameState s, int id, int choice)
+        {
+            var spec = s.DistrictSpec;
+            var p = s.Players[id];
+            if (spec == null || !spec.HasWeatherMachine || s.Ending >= 0) return false;
+            if (!s.GateOpen) return false;
+            float dx = p.X - spec.MachineX, dy = p.Y - spec.MachineY;
+            if (dx * dx + dy * dy > 3f * 3f) return false;
+            s.Ending = choice == 0 ? 0 : 1;
+            s.Changed();
+            s.Emit(EventKind.Ending, s.Ending);
+            return true;
+        }
+
+        // ------------------------------------------------------------------ pranks
+
+        public static bool Prank(GameState s, int from, PrankKind kind, int target)
+        {
+            if (!s.PranksOn || from == target || target < 0 || target >= GameState.MaxPlayers) return false;
+            var a = s.Players[from];
+            var b = s.Players[target];
+            if (!a.Active || !b.Active) return false;
+
+            if (kind == PrankKind.Snowball)
+            {
+                if (s.Time < a.SnowballReadyAt) return false;
+                float dx = b.X - a.X, dy = b.Y - a.Y;
+                if (dx * dx + dy * dy > s.Rules.SnowballRange * s.Rules.SnowballRange) return false;
+                a.SnowballReadyAt = s.Time + s.Rules.SnowballCooldown;
+                if (b.Carry.Count > 0) DropAll(s, b);
+                float len = (float)Math.Sqrt(dx * dx + dy * dy);
+                if (len < 0.001f) len = 1f;
+                s.Emit(EventKind.SnowballHit, from, target, 0, dx / len, dy / len);
+                return true;
+            }
+
+            int key = (int)kind * 8 + target;
+            if (a.PrankReadyAt.TryGetValue(key, out float ready) && s.Time < ready) return false;
+            switch (kind)
+            {
+                case PrankKind.Popup:
+                    if (!HasLaptop(s)) return false;
+                    a.PrankReadyAt[key] = s.Time + s.Rules.PopupCooldown;
+                    s.Emit(EventKind.Popup, target, from);
+                    return true;
+                case PrankKind.Ringtone:
+                    if (!HasLaptop(s)) return false;
+                    a.PrankReadyAt[key] = s.Time + s.Rules.RingtoneCooldown;
+                    b.FrozenLeft = s.Rules.RingtoneSeconds;
+                    s.Changed();
+                    s.Emit(EventKind.Ringtone, target, from);
+                    return true;
+                case PrankKind.Scramble:
+                    if (!s.Has(ToolBehaviour.Drone)) return false;
+                    a.PrankReadyAt[key] = s.Time + s.Rules.ScrambleCooldown;
+                    b.ScrambleLeft = s.Rules.ScrambleSeconds;
+                    s.Changed();
+                    s.Emit(EventKind.Scramble, target, from);
+                    return true;
+            }
+            return false;
+        }
+
+        static bool HasLaptop(GameState s)
+        {
+            foreach (var t in s.Content.Tools)
+                if (t.Behaviour == ToolBehaviour.Cracker && t.CrackSlots > 1 && s.Owned[t.Id]) return true;
+            return false;
+        }
+
+        /// <summary>A stuck player mashing a key digs out sooner.</summary>
+        public static void Struggle(GameState s, int id, float amount)
+        {
+            var p = s.Players[id];
+            if (p.StuckLeft <= 0) return;
+            p.StuckLeft = Math.Max(0, p.StuckLeft - amount);
+            s.Changed();
+        }
+
+        // ------------------------------------------------------------------ time
+
+        public static void Tick(GameState s, float dt)
+        {
+            s.Time += dt;
+            if (s.Grid == null) return;
+            TickPlayers(s, dt);
+            TickBoosters(s);
+            TickCracking(s, dt);
+            TickSalt(s, dt);
+            TickIce(s, dt);
+            TickHeaters(s, dt);
+            TickBots(s, dt);
+        }
+
+        static void TickPlayers(GameState s, float dt)
+        {
+            foreach (var p in s.Players)
+            {
+                if (!p.Active) continue;
+                bool was = p.StuckLeft > 0 || p.FrozenLeft > 0 || p.ScrambleLeft > 0;
+                p.StuckLeft = Math.Max(0, p.StuckLeft - dt);
+                p.BuryImmuneLeft = Math.Max(0, p.BuryImmuneLeft - dt);
+                p.FrozenLeft = Math.Max(0, p.FrozenLeft - dt);
+                p.ScrambleLeft = Math.Max(0, p.ScrambleLeft - dt);
+                bool now = p.StuckLeft > 0 || p.FrozenLeft > 0 || p.ScrambleLeft > 0;
+                if (was != now) s.Changed();
+            }
+        }
+
+        static void TickBoosters(GameState s)
+        {
+            if (s.Boosters.Count == 0) return;
+            float r2 = s.Rules.BoosterRange * s.Rules.BoosterRange;
+            foreach (var d in s.Devices)
+            {
+                if (d.Status != DeviceStatus.Loose) continue;
+                foreach (var b in s.Boosters)
+                {
+                    float dx = d.X - b.X, dy = d.Y - b.Y;
+                    if (dx * dx + dy * dy > r2) continue;
+                    d.Status = DeviceStatus.Queued;
+                    s.Changed();
+                    break;
+                }
+            }
+        }
+
+        static void TickCracking(GameState s, float dt)
+        {
+            s.Cracker(out int slots, out float seconds);
+            int cracking = 0;
+            foreach (var d in s.Devices)
+            {
+                if (d.Status != DeviceStatus.Cracking) continue;
+                d.CrackLeft -= dt;
+                if (d.CrackLeft > 0) { cracking++; continue; }
+                Finish(s, d);
+            }
+            if (cracking >= slots) return;
+            foreach (var d in s.Devices)
+            {
+                if (d.Status != DeviceStatus.Queued) continue;
+                var spec = s.Content.Devices[d.Spec];
+                d.Status = DeviceStatus.Cracking;
+                d.CrackLeft = seconds * spec.CrackFactor * (d.Thawed ? 0.5f : 1f);
+                s.Changed();
+                s.Emit(EventKind.CrackStarted, d.Id);
+                if (++cracking >= slots) break;
+            }
+        }
+
+        static void Finish(GameState s, DeviceState d)
+        {
+            var spec = s.Content.Devices[d.Spec];
+            d.Status = DeviceStatus.Cracked;
+            s.Cash += spec.Cash;
+            s.Data += spec.Data;
+            s.Emit(EventKind.Cracked, d.Id, spec.Cash, spec.Data);
+            if (d.File >= 0 && d.File < s.FilesUnlocked.Length && !s.FilesUnlocked[d.File])
+            {
+                s.FilesUnlocked[d.File] = true;
+                s.Emit(EventKind.FileUnlocked, d.File);
+            }
+            if (d.IsKey && d.Id / 1000 == s.District + 1)
+            {
+                s.KeysFound++;
+                var district = s.DistrictSpec;
+                if (!s.GateOpen && s.KeysFound >= district.KeysNeeded)
+                {
+                    s.GateOpen = true;
+                    s.Emit(EventKind.GateOpened, s.District);
+                }
+            }
+            s.Changed();
+        }
+
+        static void TickSalt(GameState s, float dt)
+        {
+            s.SaltClock += dt;
+            if (s.SaltClock < s.Rules.SaltMeltSeconds) return;
+            s.SaltClock = 0;
+            var g = s.Grid;
+            bool any = false;
+            for (int i = 0; i < g.Count; i++)
+            {
+                if (!g.IsSalted(i)) continue;
+                int x = i % g.Width, y = i / g.Width;
+                g.Lower(x, y, 1);
+                if (g.Get(i) == 0) Reveal(s, x, y, false);
+                any = true;
+            }
+            if (any) CheckClearBonus(s);
+        }
+
+        static readonly List<int> iceDone = new List<int>();
+
+        static void TickIce(GameState s, float dt)
+        {
+            if (s.IceLeft.Count == 0) return;
+            iceDone.Clear();
+            var keys = new List<int>(s.IceLeft.Keys);
+            foreach (var k in keys)
+            {
+                float left = s.IceLeft[k] - dt;
+                if (left <= 0) iceDone.Add(k);
+                else s.IceLeft[k] = left;
+            }
+            foreach (var k in iceDone)
+            {
+                s.IceLeft.Remove(k);
+                s.Grid.SetIce(k, false);
+            }
+        }
+
+        static void TickHeaters(GameState s, float dt)
+        {
+            if (!s.HeatersOn || s.HeatersLeft <= 0) return;
+            var spec = s.DistrictSpec;
+            float step = s.Rules.HeaterSeconds / s.Rules.MaxDepth;
+            float before = s.HeatersLeft;
+            s.HeatersLeft -= dt;
+            if (Math.Floor(before / step) == Math.Floor(Math.Max(0, s.HeatersLeft) / step) && s.HeatersLeft > 0) return;
+            var g = s.Grid;
+            for (int i = 0; i < g.Count; i++)
+            {
+                if (spec.Street == null || !spec.Street[i]) continue;
+                int x = i % g.Width, y = i / g.Width;
+                g.Lower(x, y, 1);
+                if (g.Get(i) == 0) Reveal(s, x, y, false);
+            }
+            CheckClearBonus(s);
+            if (s.HeatersLeft <= 0) s.Changed();
+        }
+
+        static void TickBots(GameState s, float dt)
+        {
+            if (s.Bots.Count == 0) return;
+            var g = s.Grid;
+            for (int b = 0; b < s.Bots.Count; b++)
+            {
+                var bot = s.Bots[b];
+                int bx = (int)Math.Floor(bot.X), by = (int)Math.Floor(bot.Y);
+                if (g.Get(bx, by) > 0)
+                {
+                    bot.StepLeft -= dt;
+                    if (bot.StepLeft > 0) continue;
+                    bot.StepLeft = s.Rules.BotStepSeconds;
+                    g.Lower(bx, by, 1);
+                    if (g.Get(bx, by) == 0) { Reveal(s, bx, by, false); CheckClearBonus(s); }
+                    continue;
+                }
+                if (!NearestSnow(g, bx, by, 24 + b * 4, b, out int tx, out int ty)) continue;
+                float dx = tx + 0.5f - bot.X, dy = ty + 0.5f - bot.Y;
+                float len = (float)Math.Sqrt(dx * dx + dy * dy);
+                float move = s.Rules.BotSpeed * dt;
+                if (len <= move) { bot.X = tx + 0.5f; bot.Y = ty + 0.5f; }
+                else { bot.X += dx / len * move; bot.Y += dy / len * move; }
+            }
+        }
+
+        static bool NearestSnow(SnowGrid g, int cx, int cy, int maxR, int bias, out int tx, out int ty)
+        {
+            for (int r = 1; r <= maxR; r++)
+            {
+                for (int k = -r; k <= r; k++)
+                {
+                    int a = bias % 2 == 0 ? k : -k;
+                    if (Check(g, cx + a, cy - r, out tx, out ty)) return true;
+                    if (Check(g, cx + a, cy + r, out tx, out ty)) return true;
+                    if (Check(g, cx - r, cy + a, out tx, out ty)) return true;
+                    if (Check(g, cx + r, cy + a, out tx, out ty)) return true;
+                }
+            }
+            tx = ty = 0;
+            return false;
+        }
+
+        static bool Check(SnowGrid g, int x, int y, out int tx, out int ty)
+        {
+            tx = x; ty = y;
+            return g.IsInside(x, y) && !g.IsSolid(x, y) && g.Get(x, y) > 0;
+        }
+    }
+}
