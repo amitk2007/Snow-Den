@@ -6,7 +6,31 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
+    path: Assets/Scenes/Boot.unity
+    guid: 177c225c6ef69454e84f3bb0118f3a81
+  - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: dd617d323fb5ded4cba35be22579dc06
+  - enabled: 1
+    path: Assets/Scenes/Game.unity
+    guid: 7bff3a7bf0dc6a64fa3c6145da6c437b
+  - enabled: 1
+    path: Assets/Scenes/Districts/DataCenter.unity
+    guid: f2a1803cc1f4ccc428feccfd86ff83b7
+  - enabled: 1
+    path: Assets/Scenes/Districts/Industrial.unity
+    guid: 1e0fd5d6be837354fadc4f5360921529
+  - enabled: 1
+    path: Assets/Scenes/Districts/MainStreet.unity
+    guid: 3f63d371d22bac04e95dadb38aa0a010
+  - enabled: 1
+    path: Assets/Scenes/Districts/Office.unity
+    guid: a54cdad42cd02854faa47d5729b79053
+  - enabled: 1
+    path: Assets/Scenes/Districts/School.unity
+    guid: c8e7de8ad0c35fa459e4c7e2ebe5cc2f
+  - enabled: 1
+    path: Assets/Scenes/Districts/Suburb.unity
+    guid: 92820ffe9d4beaf46bd2b548d298c04f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
