@@ -72,8 +72,11 @@ public class PlayerView : MonoBehaviour
             float angle = pose.Using ? Mathf.Sin(swing) * 35f : 0f;
             var offset = new Vector2(pose.FacingX, pose.FacingY) * 0.45f + new Vector2(0, 0.35f);
             toolSprite.transform.localPosition = offset;
-            toolSprite.flipX = pose.FacingX < 0;
-            toolSprite.transform.localRotation = Quaternion.Euler(0, 0, row == 1 ? -angle : angle);
+            // The tool art points its head up with the handle at the bottom: turn it so the head always points the
+            // way the player faces and the handle comes back towards them.
+            float turn = row == 1 ? 90f : row == 2 ? -90f : row == 0 ? 180f : 0f;
+            toolSprite.flipX = false;
+            toolSprite.transform.localRotation = Quaternion.Euler(0, 0, turn + (row == 1 ? -angle : angle));
             toolSprite.sortingOrder = row == 3 ? -1 : 1;
         }
 

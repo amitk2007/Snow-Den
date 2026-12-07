@@ -84,7 +84,9 @@ public class PlayerController : MonoBehaviour
         var me = Me;
         Vector2 mouse = aim.ReadValue<Vector2>();
         AimWorld = cam.ScreenToWorldPoint(new Vector3(mouse.x, mouse.y, -cam.transform.position.z));
-        var toAim = AimWorld - body.position;
+        // Facing is measured from the centre of the player's tile, the same way the host picks the tile in front.
+        var tileCentre = new Vector2(Mathf.Floor(body.position.x) + 0.5f, Mathf.Floor(body.position.y) + 0.5f);
+        var toAim = AimWorld - tileCentre;
         if (toAim.sqrMagnitude > 0.01f)
         {
             ToolShapes.Facing(toAim.x, toAim.y, out int fx, out int fy);
@@ -167,9 +169,9 @@ public class PlayerController : MonoBehaviour
         if (feet == null) feet = GetComponent<CircleCollider2D>();
         float r = feet != null ? feet.radius * 0.9f : 0.25f;
         Vector2 from = body.position + (feet != null ? feet.offset : Vector2.zero);
-        float dt = Time.fixedDeltaTime;
-        if (v.x != 0 && g.BlocksMove(from.x + v.x * dt, from.y, r, from.x, from.y, wade)) { v.x = 0; slide.x = 0; }
-        if (v.y != 0 && g.BlocksMove(from.x + v.x * dt, from.y + v.y * dt, r, from.x, from.y, wade)) { v.y = 0; slide.y = 0; }
+        float dt = Time.fixedDeltaTime, gap = config.wallTopGap;
+        if (v.x != 0 && g.BlocksMove(from.x + v.x * dt, from.y, r, from.x, from.y, wade, gap)) { v.x = 0; slide.x = 0; }
+        if (v.y != 0 && g.BlocksMove(from.x + v.x * dt, from.y + v.y * dt, r, from.x, from.y, wade, gap)) { v.y = 0; slide.y = 0; }
         return v;
     }
 

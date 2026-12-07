@@ -69,21 +69,38 @@ namespace Core
         }
 
         /// <summary>
-        /// Would a round body of <paramref name="radius"/> at (x, y) touch a tile it cannot walk on, other than tiles
-        /// it already touches at (fromX, fromY)? Lets a player walk out of snow that landed on them, never into it.
+        /// Would a round body of <paramref name="radius"/> moving from (fromX, fromY) to (x, y) push further into a tile
+        /// it cannot walk on? Moving out of (or along) snow that landed on the player is always allowed. A blocked tile
+        /// also reaches <paramref name="topGap"/> tiles up into the row above, because its raised top is drawn there.
         /// </summary>
-        public bool BlocksMove(float x, float y, float radius, float fromX, float fromY, int wadeDepth)
+        public bool BlocksMove(float x, float y, float radius, float fromX, float fromY, int wadeDepth, float topGap = 0f)
         {
-            int x0 = Floor(x - radius), x1 = Floor(x + radius), y0 = Floor(y - radius), y1 = Floor(y + radius);
-            int fx0 = Floor(fromX - radius), fx1 = Floor(fromX + radius), fy0 = Floor(fromY - radius), fy1 = Floor(fromY + radius);
+            int x0 = Floor(x - radius), x1 = Floor(x + radius), y0 = Floor(y - radius - topGap), y1 = Floor(y + radius);
             for (int ty = y0; ty <= y1; ty++)
             for (int tx = x0; tx <= x1; tx++)
             {
                 if (CanWalk(tx, ty, wadeDepth)) continue;
-                bool already = tx >= fx0 && tx <= fx1 && ty >= fy0 && ty <= fy1;
-                if (!already) return true;
+                float now = Overlap(x, y, radius, tx, ty, topGap);
+                if (now <= 0f) continue;
+                if (now > Overlap(fromX, fromY, radius, tx, ty, topGap) + 1e-4f) return true;
             }
             return false;
+        }
+
+        /// <summary>How far a circle reaches into a tile's box (its top raised by gap); 0 or less when apart.</summary>
+        static float Overlap(float cx, float cy, float r, int tx, int ty, float gap)
+        {
+            float left = tx, right = tx + 1, bottom = ty, top = ty + 1 + gap;
+            float nx = System.Math.Max(left, System.Math.Min(cx, right));
+            float ny = System.Math.Max(bottom, System.Math.Min(cy, top));
+            float dx = cx - nx, dy = cy - ny;
+            if (dx == 0f && dy == 0f)
+            {
+                // Centre inside the box: deeper the further it is from the nearest edge.
+                float edge = System.Math.Min(System.Math.Min(cx - left, right - cx), System.Math.Min(cy - bottom, top - cy));
+                return r + edge;
+            }
+            return r - (float)System.Math.Sqrt(dx * dx + dy * dy);
         }
 
         static int Floor(float v) => (int)System.Math.Floor(v);

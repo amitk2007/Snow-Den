@@ -76,7 +76,7 @@ namespace Core.Tests
         public void IceBlock_TakesOneHitPerHit_ThenBreaks()
         {
             var s = Start();
-            Host.SetPosition(s, 0, 3.5f, 0.5f);
+            Host.SetPosition(s, 0, 3.5f, 1.5f);
             Assert.AreEqual(3, s.Grid.BlockAt(4, 1));
             for (int hit = 1; hit <= 3; hit++)
             {
@@ -93,13 +93,35 @@ namespace Core.Tests
             var s = Start();
             s.Owned[3] = true;
             s.Owned[4] = true;
-            Host.SetPosition(s, 0, 3.5f, 0.5f);
+            Host.SetPosition(s, 0, 3.5f, 1.5f);
             Host.SelectTool(s, 0, 4);
             Host.UseTool(s, 0, 4.5f, 1.5f);
             Assert.AreEqual(3, s.Grid.BlockAt(4, 1));
             Host.SelectTool(s, 0, 3);
             Host.UseTool(s, 0, 4.5f, 1.5f);
             Assert.AreEqual(0, s.Grid.BlockAt(4, 1));
+        }
+
+        [Test]
+        public void Tools_OnlyReachTheTileInFront()
+        {
+            var s = Start();
+            Host.SetPosition(s, 0, 1.5f, 1.05f);
+            // Aiming two tiles to the right still digs only the tile next to the player.
+            Assert.IsTrue(Host.UseTool(s, 0, 3.5f, 1.2f));
+            Assert.AreEqual(0, s.Grid.Get(2, 1));
+            Assert.AreEqual(3, s.Grid.Get(3, 1));
+        }
+
+        [Test]
+        public void BlocksMove_RaisedTopStopsFeetBeforeTheTile()
+        {
+            var s = Start();
+            var g = s.Grid;
+            // Tile (2,1) is depth 2. A body above it walking down stops a gap before its top edge.
+            Assert.IsFalse(g.BlocksMove(2.5f, 2.6f, 0.25f, 2.5f, 2.7f, 1, 0.25f));
+            Assert.IsTrue(g.BlocksMove(2.5f, 2.45f, 0.25f, 2.5f, 2.6f, 1, 0.25f));
+            Assert.IsFalse(g.BlocksMove(2.5f, 2.45f, 0.25f, 2.5f, 2.6f, 1, 0f));
         }
 
         [Test]

@@ -18,6 +18,8 @@ public class GameConfig : ScriptableObject
     [Min(0f)] public float snowballKnockback = 6f; // TUNE
     [Tooltip("Deepest snow a player can walk through without boots; deeper snow is a wall until dug down.")]
     [Min(0)] public int baseWadeDepth = 1; // TUNE
+    [Tooltip("How far (in tiles) a deep-snow or ice wall stops a player walking down onto it, so their feet stay off its raised top. Match the snow's drawn lift (4 px = 0.25).")]
+    [Range(0f, 0.5f)] public float wallTopGap = 0.25f; // TUNE
     [Tooltip("Struggle presses needed to cut a bury short: seconds removed per press.")]
     [Min(0f)] public float strugglePerPress = 0.35f; // TUNE
 

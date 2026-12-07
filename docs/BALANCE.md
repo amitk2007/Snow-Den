@@ -8,6 +8,7 @@ playtest. Values marked `// TUNE` in code are listed here.
 | Number | Lives in | Start | Notes |
 |---|---|---|---|
 | `baseWadeDepth` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 1 | Deepest snow walkable without boots; deeper is a wall |
+| `wallTopGap` | `GameConfig` | 0.25 tiles | How early a snow or ice wall stops a player walking down onto it (matches the drawn lift, 4 px) |
 | `iceBlockHits` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 6 | Hits to break an ice block (most 7); flamethrower melts it at once |
 | `playerWalkSpeed` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 4 | |
 | `snowSlowPerDepth` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 0.12 | |

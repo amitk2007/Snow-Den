@@ -59,7 +59,13 @@ B = salt, A = ice block hit points x 36), and hands it to the `Snow-Den/Snow Lay
   shapes are built.
 - Snow deeper than `GameState.WadeDepth` (the base, or the best boots owned) and ice blocks are walls:
   `PlayerController` stops each axis that would move the feet circle into such a tile (`SnowGrid.BlocksMove`), so
-  the player slides along them. Tiles the feet already touch never block, so nobody gets stuck under thrown snow.
+  the player slides along them. A move may never push the feet further into such a tile, but moving out of snow that
+  landed on a player is always allowed. Each wall also reaches `wallTopGap` up into the row above, because its
+  raised top is drawn there; that keeps the feet off it when walking down.
+- Tools reach only the tile next to the player's own tile, in the aimed direction (four directions,
+  `Host.UseTool`).
+- Trees and lamp heads have a top half on the `Canopy` tilemap (sorting order 100, no collider), drawn over the
+  players, so a player can walk behind them.
 - Network and save: a tile packs into one byte, bits 0-2 depth, bits 3-5 ice block hit points, bit 6 ice, bit 7 salt
   (older saves load unchanged, depth never used bit 3).
 

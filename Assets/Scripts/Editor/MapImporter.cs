@@ -146,6 +146,7 @@ public static class MapImporter
         var groundMap = MakeTilemap(grid.transform, "Ground", -100, false, false);
         var buildMap = MakeTilemap(grid.transform, "Buildings", 0, true, true);
         var propMap = MakeTilemap(grid.transform, "Props", 0, true, true);
+        var canopyMap = MakeTilemap(grid.transform, CanopyName, CanopyOrder, false, false);
 
         var rnd = new System.Random(index * 31 + 7);
         var keys = new List<Vector2Int>();
@@ -184,11 +185,12 @@ public static class MapImporter
                 {
                     case "tree": case "bush": case "fence": case "crate": case "rack": case "barrier":
                         propMap.SetTile(cell, GetTile("Objects", o, PropSprite(o), UnityEngine.Tilemaps.Tile.ColliderType.Grid));
+                        if (o == "tree" && y + 1 < h) canopyMap.SetTile(cell + Vector3Int.up, TreeTop());
                         def.flags[i] |= DistrictDef.FlagSolid;
                         break;
                     case "lamp":
                         propMap.SetTile(cell, GetTile("Objects", "lamp_pole", string.Format(City, 98), UnityEngine.Tilemaps.Tile.ColliderType.Grid));
-                        if (y + 1 < h) propMap.SetTile(cell + Vector3Int.up, GetTile("Objects", "lamp_head", string.Format(City, 86), UnityEngine.Tilemaps.Tile.ColliderType.None));
+                        if (y + 1 < h) canopyMap.SetTile(cell + Vector3Int.up, LampHead());
                         def.flags[i] |= DistrictDef.FlagSolid;
                         break;
                     case "car":
@@ -312,6 +314,55 @@ public static class MapImporter
             case "factory": return GetTile("Ground", "factory_floor", string.Format(Factory, 3));
             default: return GetTile("Ground", "parking", string.Format(City, 100));
         }
+    }
+
+    const string CanopyName = "Canopy";
+    const int CanopyOrder = 100; // above players, snow and props; below the HUD
+
+    static TileBase TreeTop() => GetTile("Objects", "tree_top", string.Format(Town, 4), UnityEngine.Tilemaps.Tile.ColliderType.None);
+    static TileBase LampHead() => GetTile("Objects", "lamp_head", string.Format(City, 86), UnityEngine.Tilemaps.Tile.ColliderType.None);
+
+    /// <summary>
+    /// Districts imported before the canopy layer: adds a Canopy tilemap drawn above the players, puts the top half
+    /// of every tree on it and moves the lamp heads onto it. Touches nothing else in the scenes.
+    /// </summary>
+    [MenuItem("Snow-Den/Add Tree Tops To Districts (temporary)")]
+    public static void AddCanopies()
+    {
+        var list = JsonUtility.FromJson<DistrictList>(File.ReadAllText(Path.Combine(MapsFolder, "districts.json")));
+        var report = new List<string>();
+        foreach (var e in list.districts)
+        {
+            string scenePath = $"{SceneFolder}/{e.name}.unity";
+            if (!File.Exists(scenePath)) { report.Add($"{e.name}: no scene"); continue; }
+            var scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Additive);
+            Tilemap props = null, canopy = null;
+            foreach (var sceneRoot in scene.GetRootGameObjects())
+                foreach (var tm in sceneRoot.GetComponentsInChildren<Tilemap>(true))
+                {
+                    if (tm.name == "Props") props = tm;
+                    if (tm.name == CanopyName) canopy = tm;
+                }
+            if (props == null) { report.Add($"{e.name}: no Props tilemap"); EditorSceneManager.CloseScene(scene, true); continue; }
+            if (canopy == null) canopy = MakeTilemap(props.transform.parent, CanopyName, CanopyOrder, false, false);
+            var tree = TreeTop();
+            var lamp = LampHead();
+            int trees = 0, lamps = 0;
+            var bounds = props.cellBounds;
+            foreach (var cell in bounds.allPositionsWithin)
+            {
+                var t = props.GetTile(cell);
+                if (t == null) continue;
+                if (t.name == "tree") { canopy.SetTile(cell + Vector3Int.up, tree); trees++; }
+                if (t.name == "lamp_head") { props.SetTile(cell, null); canopy.SetTile(cell, lamp); lamps++; }
+            }
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            EditorSceneManager.CloseScene(scene, true);
+            report.Add($"{e.name}: {trees} tree tops, {lamps} lamp heads");
+        }
+        AssetDatabase.SaveAssets();
+        Debug.Log("Canopy: " + string.Join(", ", report));
     }
 
     static string PropSprite(string o)

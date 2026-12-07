@@ -143,8 +143,10 @@ namespace Core
             if (p.ToolReadyAt.TryGetValue(tool.Id, out float ready) && s.Time < ready - 0.02f) return false;
             if (tool.TwoHanded && HandsFull(s, p)) return false;
 
-            ToolShapes.Facing(aimX - p.X, aimY - p.Y, out int dx, out int dy);
-            var front = FrontTile(p, aimX, aimY, dx, dy);
+            // Tools reach the tile right in front of the player's own tile, in the direction of the aim.
+            int px = (int)Math.Floor(p.X), py = (int)Math.Floor(p.Y);
+            ToolShapes.Facing(aimX - (px + 0.5f), aimY - (py + 0.5f), out int dx, out int dy);
+            var front = new GridPos(px + dx, py + dy);
 
             bool used;
             switch (tool.Behaviour)
@@ -174,14 +176,6 @@ namespace Core
             }
             if (used) p.ToolReadyAt[tool.Id] = s.Time + tool.Cooldown;
             return used;
-        }
-
-        static GridPos FrontTile(PlayerState p, float aimX, float aimY, int dx, int dy)
-        {
-            int ax = (int)Math.Floor(aimX), ay = (int)Math.Floor(aimY);
-            float cx = ax + 0.5f - p.X, cy = ay + 0.5f - p.Y;
-            if (cx * cx + cy * cy <= 1.7f * 1.7f) return new GridPos(ax, ay);
-            return new GridPos((int)Math.Floor(p.X + dx * 0.9f), (int)Math.Floor(p.Y + dy * 0.9f));
         }
 
         static bool HandsFull(GameState s, PlayerState p) =>
