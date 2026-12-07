@@ -10,6 +10,9 @@ Packs the game needs (so a fresh copy can get them back) and any change made to 
   (`_UnityGameMakingGuidlines/Assets/Sprites/Kenney/` and `.../UI/Kenney/`, the ones marked "Snow-Den" in its
   `INDEX.md`) into a folder named in TitleCase without `kenney_` (`kenney_tiny-town.zip` → `TinyTown`), leaving out
   the `.url` files.
+- **Kenney Fonts (CC0)** in `Assets/ThirdParty/Kenney/Fonts/`: the twelve `.ttf` files and `License.txt` from
+  `kenney_kenney-fonts.zip` (kenney.nl). The UI uses `Kenney Mini.ttf`, imported with **Hinted Raster** rendering and
+  character padding 1 (redo on a fresh copy).
 - **City Pack - Top Down - Pixel Art** (NYKNCK, Asset Store): Package Manager › My Assets › Download › Import, then
   move it under `Assets/ThirdParty/NYKNCK/`. *(Not imported yet.)*
 

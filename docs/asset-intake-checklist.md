@@ -18,7 +18,9 @@ credits.
 - [ ] ★ **Snow creaks while rolling** (Freesound, CC0): heavy things on snow, the plow truck.
 - [ ] ★ **Footsteps in snow** (kirrifant, CC0): walking loops; cut single steps.
 - [ ] ★ **Kenney Input Prompts** (CC0): key and mouse hints that show the current binding.
-- [ ] ★ **Fonts**: Fredoka (UI), Nunito (body text) (SIL OFL).
+- [ ] ★ **Fonts**: Fredoka (UI), Nunito (body text) (SIL OFL). *Not used: the owner chose Kenney Fonts.*
+- [x] **Kenney Fonts** (CC0, kenney.nl, downloaded by the owner): imported to `Assets/ThirdParty/Kenney/Fonts/`;
+  Kenney Mini is the UI font. Also compared: **monogram** (datagoblin, CC0), not used.
 
 ## Owner's choices (2026-12-07)
 
