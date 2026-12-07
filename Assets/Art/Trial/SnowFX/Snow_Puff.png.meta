@@ -11,6 +11,15 @@ TextureImporter:
   - first:
       213: -1392680702450911314
     second: Snow_Puff_2
+  - first:
+      213: -1736782850300701719
+    second: Snow_Puff_3
+  - first:
+      213: -7537209033508778195
+    second: Snow_Puff_4
+  - first:
+      213: -6901447402093474628
+    second: Snow_Puff_5
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -43,7 +52,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -57,7 +66,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 16
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -81,7 +90,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -148,12 +157,12 @@ TextureImporter:
       name: Snow_Puff_0
       rect:
         serializedVersion: 2
-        x: 3
-        y: 4
-        width: 10
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 0
+        y: 0
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -170,12 +179,12 @@ TextureImporter:
       name: Snow_Puff_1
       rect:
         serializedVersion: 2
-        x: 17
-        y: 2
-        width: 14
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 16
+        y: 0
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -192,12 +201,12 @@ TextureImporter:
       name: Snow_Puff_2
       rect:
         serializedVersion: 2
-        x: 31
+        x: 32
         y: 0
-        width: 65
+        width: 16
         height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -206,6 +215,72 @@ TextureImporter:
       bones: []
       spriteID: ea73fd4a7443cace0800000000000000
       internalID: -1392680702450911314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow_Puff_3
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e316d31335b5e7e0800000000000000
+      internalID: -1736782850300701719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow_Puff_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2f08df5154766790800000000000000
+      internalID: -7537209033508778195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Snow_Puff_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 0
+        width: 16
+        height: 16
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbc0d2a37222930a0800000000000000
+      internalID: -6901447402093474628
       vertices: []
       indices: 
       edges: []
@@ -227,6 +302,9 @@ TextureImporter:
       Snow_Puff_0: 3511130732015273264
       Snow_Puff_1: 221421170141887896
       Snow_Puff_2: -1392680702450911314
+      Snow_Puff_3: -1736782850300701719
+      Snow_Puff_4: -7537209033508778195
+      Snow_Puff_5: -6901447402093474628
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

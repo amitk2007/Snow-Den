@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8b00d6441156584e8d72c79a4714d2e, type: 3}
+  m_Name: 08_CrackedPhone
+  m_EditorClassIdentifier: Assembly-CSharp::ToolDef
+  displayName: Cracked phone
+  description: Cracks one device at the van, 20 seconds each.
+  tier: 0
+  price: 0
+  currency: 1
+  behaviour: 6
+  shape: 0
+  reach: 1
+  depthPerHit: 0
+  cooldown: 0
+  movesSnow: 0
+  throwDistance: 0
+  twoHanded: 0
+  startOwned: 1
+  crackSlots: 1
+  crackSeconds: 20
+  moveSpeedFactor: 1
+  hold: 0
+  icon: {fileID: 21300000, guid: 706c2953af40ee146885f33e618c90db, type: 3}
+  inHand: {fileID: 21300000, guid: 706c2953af40ee146885f33e618c90db, type: 3}
+  useSound: {fileID: 8300000, guid: 45d9d81775052d3479d5a3487921804b, type: 3}

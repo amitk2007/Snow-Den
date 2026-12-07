@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8b00d6441156584e8d72c79a4714d2e, type: 3}
+  m_Name: 13_StreetHeaters
+  m_EditorClassIdentifier: Assembly-CSharp::ToolDef
+  displayName: Street heaters hack
+  description: Turn on the heaters under the main streets (melts them over 2 minutes).
+  tier: 3
+  price: 900
+  currency: 1
+  behaviour: 10
+  shape: 0
+  reach: 1
+  depthPerHit: 0
+  cooldown: 0
+  movesSnow: 0
+  throwDistance: 0
+  twoHanded: 0
+  startOwned: 0
+  crackSlots: 0
+  crackSeconds: 0
+  moveSpeedFactor: 1
+  hold: 0
+  icon: {fileID: 21300000, guid: 48468fac3231ee6428e8f0711ae6e8be, type: 3}
+  inHand: {fileID: 21300000, guid: 48468fac3231ee6428e8f0711ae6e8be, type: 3}
+  useSound: {fileID: 8300000, guid: 33ba42436589dcc49b481031b63e8bc0, type: 3}

@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8b00d6441156584e8d72c79a4714d2e, type: 3}
+  m_Name: 05_SaltSpreader
+  m_EditorClassIdentifier: Assembly-CSharp::ToolDef
+  displayName: Salt spreader
+  description: Salted tiles melt one layer every few seconds until clear.
+  tier: 2
+  price: 550
+  currency: 0
+  behaviour: 3
+  shape: 3
+  reach: 1
+  depthPerHit: 0
+  cooldown: 0.5
+  movesSnow: 0
+  throwDistance: 0
+  twoHanded: 1
+  startOwned: 0
+  crackSlots: 0
+  crackSeconds: 0
+  moveSpeedFactor: 1
+  hold: 0
+  icon: {fileID: 21300000, guid: c33c254c09d11c24980dd3748ace9e4e, type: 3}
+  inHand: {fileID: 21300000, guid: c33c254c09d11c24980dd3748ace9e4e, type: 3}
+  useSound: {fileID: 8300000, guid: 33ba42436589dcc49b481031b63e8bc0, type: 3}

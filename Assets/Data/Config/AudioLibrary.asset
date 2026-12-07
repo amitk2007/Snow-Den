@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 718742e42515a7847ad7b0e594a5d8b3, type: 3}
+  m_Name: AudioLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::AudioLibrary
+  crunch:
+  - {fileID: 8300000, guid: 928770fc4fee8c24d90ec9544d697971, type: 3}
+  - {fileID: 8300000, guid: a9cf8cf253878ff40bc76ae3f389d740, type: 3}
+  - {fileID: 8300000, guid: 8ac52773bab5cae4da7fb40add4d73fa, type: 3}
+  - {fileID: 8300000, guid: 9e59f44d5aef2b3449c4d1d17d4ca1f4, type: 3}
+  blowerLoop: {fileID: 8300000, guid: ffd6c287ad1165c4b90ac88488ea757b, type: 3}
+  flameLoop: {fileID: 8300000, guid: e6d2f68599ae2e54fa986213d9bc9032, type: 3}
+  meltHiss: {fileID: 8300000, guid: 33ba42436589dcc49b481031b63e8bc0, type: 3}
+  digUp: {fileID: 8300000, guid: 860fcf3d9352abe459fe4d9452ca21b0, type: 3}
+  pickup: {fileID: 8300000, guid: feefb2160a56d9e4983a31293d2928f5, type: 3}
+  drop: {fileID: 8300000, guid: ad52312cb0da47e42a454a80c50b5b81, type: 3}
+  crackLoop: {fileID: 8300000, guid: 3c751b7d7a39bed46ae89ba1521d1c8e, type: 3}
+  payout: {fileID: 8300000, guid: f4e215b598e9b5044a966d3e930d45f8, type: 3}
+  buy: {fileID: 8300000, guid: 32e5f4caba5f1a14a92ba2d32708f011, type: 3}
+  gateOpen: {fileID: 8300000, guid: ad0a5c8a3897e014c893487be3ef75de, type: 3}
+  fileUnlocked: {fileID: 8300000, guid: 03eef01a4c0ff8d44ba3e0259bbcd526, type: 3}
+  detectorBeep: {fileID: 8300000, guid: 75156141151a5df45b20c7fcf0658b30, type: 3}
+  snowballThrow: {fileID: 8300000, guid: 5de7606df83c3a54581c6c99ac00cd6c, type: 3}
+  snowballHit: {fileID: 8300000, guid: ae5260626e8afee4087f8e238e52f747, type: 3}
+  buryThump: {fileID: 8300000, guid: e238b4bedcc21544c98f09a9c81eee72, type: 3}
+  slide: {fileID: 8300000, guid: d773b6ab158b4854287f7eac76b4ecc8, type: 3}
+  ringtone: {fileID: 8300000, guid: 4f5f9391acce5c841afd0edeb82a3ce3, type: 3}
+  popup: {fileID: 8300000, guid: cd9d408ce75a0fd41b8674320edeb153, type: 3}
+  click: {fileID: 8300000, guid: 45d9d81775052d3479d5a3487921804b, type: 3}
+  error: {fileID: 8300000, guid: f419bb4f52c9dd143b5c18edd18b5608, type: 3}
+  menuMusic: {fileID: 8300000, guid: d962a4d05317f88408cb42f2d6a340ab, type: 3}
+  endingMusic: {fileID: 8300000, guid: 8bfb474ad6bb9f94fa298663ba23d5ba, type: 3}

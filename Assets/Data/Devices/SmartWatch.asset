@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af4d1fb2d1ad0ce4388824fd3c519c5b, type: 3}
+  m_Name: SmartWatch
+  m_EditorClassIdentifier: Assembly-CSharp::DeviceDef
+  displayName: Smart watch
+  cash: 20
+  data: 5
+  crackFactor: 0.8
+  sprite: {fileID: 21300000, guid: 88162445a31459a449796fcef7a6a5b6, type: 3}
