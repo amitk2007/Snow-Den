@@ -3,6 +3,14 @@
 Every owner decision for Snow-Den, with the date, the owner's words and the reason. Newest first. These override
 `docs/PLAN.md` where they differ. Design decisions made while planning are in the Decisions log in `docs/PLAN.md`.
 
+## 2026-12-07 · First packs
+
+| Topic | Owner's answer | What it means | Why |
+|---|---|---|---|
+| City Pack - Top Down - Pixel Art | Added to the owner's Asset Store library: "download and use it" | Claude imports it into `Assets/ThirdParty/` (overrides "packs no" for this pack). It downloads through the editor's Package Manager, so it waits for the editor to be open. | Owner's instruction. |
+| Kenney packs | Downloaded by the owner: "move them into our main assets folder and then import them to the project" | The 20 Kenney zips from 2026-12-07 moved into the shared library (`Assets/Sprites/Kenney`, `Assets/UI/Kenney`) and unzipped into `Assets/ThirdParty/Kenney/<Pack>/`. All CC0. | Owner's instruction. |
+| Paid packs | "I'm not ready to invest yet money in the game. So try to recreate [them] … that I will know that it's try" | No paid packs for now. Claude draws original trial art in their spirit in `Assets/Art/Trial/` (Winter Town → `WinterTown/`, Ice/Snow FX → `SnowFX/`, NPC Pack → `Characters/`), never copying them, and lists each as a swap in `TODO.md`. | No spending yet; the game can be built and tested now. |
+
 ## 2026-12-07 · Plan approved, milestone 0 started
 
 | Topic | Owner's answer / call | What it means | Why |

@@ -20,12 +20,16 @@ credits.
 - [ ] ★ **Kenney Input Prompts** (CC0): key and mouse hints that show the current binding.
 - [ ] ★ **Fonts**: Fredoka (UI), Nunito (body text) (SIL OFL).
 
+## Owner's choices (2026-12-07)
+
+No paid packs for now. Imported: 20 Kenney packs (all CC0, also tiny dungeon/farm/factory, roguelike characters/indoors/RPG/caves, pixel UI adventure, pixel input prompts, pixel cursors, crosshairs, minimap, particles, monochrome pirates, desert shooter). The three liked paid packs have our own trial art instead.
+
 ## Asset Store (*Add to My Assets*, then import from Package Manager › My Assets)
 
 - [ ] **2D TopDown Summer and Winter Village Tileset 16x16** (ElvGames) —
       https://assetstore.unity.com/packages/2d/environments/sunny-and-snowy-village-tileset-16x16-pixelart-259288 —
       $7.99 — Standard Asset Store EULA — 16 x 16 — snowy village fallback; likely medieval in style.
-- [ ] **City Pack - Top Down - Pixel Art** (NYKNCK) —
+- [ ] **City Pack - Top Down - Pixel Art** (NYKNCK) — *owner added to My Assets 2026-12-07; import waits for the editor* — —
       https://assetstore.unity.com/packages/2d/textures-materials/city-pack-top-down-pixel-art-195403 — free —
       Standard Asset Store EULA — size not stated — buildings, cars, tiles; contents not described on the page.
 
@@ -39,19 +43,19 @@ credits.
 - [ ] ★ **Modern Office - Revamped [16x16]** (LimeZu) — https://limezu.itch.io/modernoffice — $5 ($2.50 on sale) —
       same licence — 16 x 16 — 300+ office sprites for the office and server districts. Check the previews for
       computers and servers before buying.
-- [ ] Kenney **Tiny Town** / **Tiny City** / **RPG Urban Pack** — https://kenney.nl/assets/tiny-town ·
+- [x] Kenney **Tiny Town** / **Tiny City** / **RPG Urban Pack** — *imported 2026-12-07* — https://kenney.nl/assets/tiny-town ·
       https://kenney.nl/assets/tiny-city · https://kenney.nl/assets/rpg-urban-pack — free — CC0 — 16 x 16 — the free
       fallback for the whole town (simpler look).
-- [ ] Kenney **Roguelike Modern City** — https://kenney.nl/assets/roguelike-modern-city — free — CC0 — size not
+- [x] Kenney **Roguelike Modern City** — *imported 2026-12-07* — https://kenney.nl/assets/roguelike-modern-city — free — CC0 — size not
       stated — 1,000+ city assets.
-- [ ] **2D Retro Pixel NPC Pack** (PixelFight) — https://pixelfight.itch.io/npc — $4 — licence only in an author
+- [ ] **2D Retro Pixel NPC Pack** (PixelFight) — *liked; not bought yet, our trial art in `Assets/Art/Trial/Characters/`* — — https://pixelfight.itch.io/npc — $4 — licence only in an author
       comment (commercial OK, no credit) — 16 x 16 — 4-direction walk and carry. Ask the author in writing first.
 
 ### Snow
 - [ ] ★ **Winter Tileset - Outside & Inside** (Frenchpixelle) — https://frenchpixelle.itch.io/winter-tileset-outside-inside
       — $4.99 — CC BY 4.0, **credit required** — 16 x 16 — snow, grass and pavement floors, pine trees, a street
       light, houses, and an animated falling-snow overlay. Needs a recolour to sit with LimeZu.
-- [ ] **Winter Town Pixel Art Tileset** (Box Robot Studios) — https://boxrobotstudios.itch.io/winter-town-pixel —
+- [ ] **Winter Town Pixel Art Tileset** (Box Robot Studios) — *liked; not bought yet, our trial art in `Assets/Art/Trial/WinterTown/`* — — https://boxrobotstudios.itch.io/winter-town-pixel —
       $3 — royalty-free for games, no resale — 16 x 16 — snow floors and trees, cabin, fences, lamps; rural.
 - [ ] **Tile World - Snow/Ice Tileset** (Adam Childs) — https://adamchilds.itch.io/tile-world-snowice-tileset — £5 —
       CC BY 4.0 — 16 x 16 — snow and ice ground, trees, rocks, snowmen.
@@ -65,8 +69,8 @@ credits.
 - [ ] **Super Pixel Sci-Fi UI: Neosleek** (unTied Games) — https://untiedgames.itch.io/super-pixel-sci-fi-ui-neosleek —
       $6.99 — commercial, credit required — cold sci-fi look, 8 colour themes, 9-slice windows; an option for the
       hacking screens.
-- [ ] Kenney **Pixel UI Pack** — https://kenney.nl/assets/pixel-ui-pack — free — CC0 — panels and buttons (fallback).
-- [ ] **Particle FX - Ice/Snow** (RagnaPixel) — https://ragnapixel.itch.io/particle-fx-ice-snow — $1.99 — CC BY 4.0 —
+- [x] Kenney **Pixel UI Pack** — *imported 2026-12-07* — https://kenney.nl/assets/pixel-ui-pack — free — CC0 — panels and buttons (fallback).
+- [ ] **Particle FX - Ice/Snow** (RagnaPixel) — *liked; not bought yet, our trial art in `Assets/Art/Trial/SnowFX/`* — — https://ragnapixel.itch.io/particle-fx-ice-snow — $1.99 — CC BY 4.0 —
       64 x 64 (larger than our tiles) — 5 snow and 7 ice effects.
 
 ### Music and sounds
