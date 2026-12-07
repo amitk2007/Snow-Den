@@ -3,6 +3,14 @@
 Every owner decision for Snow-Den, with the date, the owner's words and the reason. Newest first. These override
 `docs/PLAN.md` where they differ. Design decisions made while planning are in the Decisions log in `docs/PLAN.md`.
 
+## 2026-12-07 · Shader again, finish the game
+
+| Topic | Owner's answer / call | What it means | Why |
+|---|---|---|---|
+| Snow look | "try to think about another shader … try 2 or 3 different kinds … use the shader to implement everything" | Three kinds were tried (`docs/images/snow-styles/`): A blocks, B organic contours, C tiered layers on a tile-corner grid. **C is used** (Claude's call): `Snow-Den/Snow Layer` draws every depth as a raised layer with rounded edges and a shaded front face (Core Keeper style). Its look lives in two small pictures, `Assets/Art/Snow/SnowEdgeMasks.png` (16 edge pieces) and `SnowSurface.png` (4 tops), plus palette colours on the material, so the art can be redrawn without code. Replaces the earlier "hand-drawn tiles" note. | Owner wants a shader rather than drawing every tile, and art that can be replaced later. C reads clearly per tile and shows depth as height. |
+| Finish the game | "from now on, you automatically need to go throughout all of the steps and make sure the game is finished … ready for a full MVP playtest" | Claude builds milestones 1-8 without stopping, makes any missing assets itself and lists them in `docs/MADE_ASSETS.md` for the owner to check or replace. Milestone 9 (Steam app, store) stays with the owner. | Owner's instruction. |
+| Prop snow | (earlier) only visual | Props keep the `Snow-Den/Pixel Snow` shader with caps only; it never counts. | |
+
 ## 2026-12-07 · Only tile snow counts; shader look rejected
 
 | Topic | Owner's answer | What it means | Why |

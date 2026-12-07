@@ -148,7 +148,7 @@ The game is built in Unity 6 with the 2D URP renderer and peer-to-peer networkin
 | Engine | Unity 6 LTS, Universal 2D (URP) template | Connected to the Unity CLI and MCP (Pipeline package) |
 | Packages | Input System, 2D Pixel Perfect, 2D Tilemap Extras, Test Framework, Steamworks.NET (git URL) | Claude adds these; art and sound packs are imported by the owner |
 | Tiles | Unity Tilemap; 16 x 16 px Kenney Tiny City + Tiny Town, which set the art style and palette | Characters follow the same style |
-| Snow look | Hand-drawn tiles (being settled, see `docs/DECISIONS.md`); the `Snow-Den/Pixel Snow` shader stays only as a test | Only ground-tile snow is game state; prop snow is visual |
+| Snow look | `Snow-Den/Snow Layer` shader: each depth a raised layer with rounded edges and a shaded face, drawn from a snow map written from `SnowGrid`; art in `Assets/Art/Snow/` | Only ground-tile snow is game state; prop snow is visual (Pixel Snow caps) |
 | Camera | Pixel Perfect Camera with integer scaling; one camera per computer | Reference resolution follows the tile size: 320 x 180 for 16 px tiles, 640 x 360 for 32 px tiles |
 | Depth | Y-sorting on a single sorting layer | Gives the 2.5D look without 3D |
 | UI | uGUI, Canvas Scaler Scale With Screen Size, reference 1920 x 1080, match 0.5 | Checked at 1280 x 720, 1920 x 1080, 2560 x 1440, 1920 x 1200 and 3440 x 1440 |
@@ -418,7 +418,7 @@ stand out against the snow, and one red for warnings.
 | Asset | Amount | Notes |
 | --- | --- | --- |
 | Ground tiles | About 40 | Road, pavement, grass, building floor, walls, doorways |
-| Snow | Hand-drawn flat 16 px tiles in the Kenney palette, one tile at a time (style reference: Core Keeper, Stardew Valley); the Pixel Snow shader look was rejected | Only ground-tile snow counts for play; depth must be readable at a glance. Snow on props is drawn on as decoration (winter versions) and never counts. Snowbanks and piles need sprites |
+| Snow | Drawn by the `Snow-Den/Snow Layer` shader from 16 edge pieces and 4 surface tops (`Assets/Art/Snow/`) | Only ground-tile snow counts for play; depth reads as height. Prop snow is visual only |
 | Buildings and props | About 30 | Houses, shops, office blocks, server racks, fences, lamp posts, the van |
 | Player character | 4 colour variants | Walk, swing, carry, stuck, slide, embarrassed; four directions; height follows the pack |
 | Tools | 8 snow, 8 tech | In-hand sprite and shop icon each |
