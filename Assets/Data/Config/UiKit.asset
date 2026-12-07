@@ -20,6 +20,9 @@ MonoBehaviour:
   input: {fileID: 7226306500396805072, guid: ee4d48920a85af643ad293a51ee19777, type: 3}
   list: {fileID: 5204468564476560430, guid: 96698de04a91eed42b30afea0a728e45, type: 3}
   font: {fileID: 12800000, guid: 572c742830a6cab4688e0130dd55bf0d, type: 3}
+  titleFont: {fileID: 12800000, guid: d2582e53e6163f34b9a1e20da7416d4f, type: 3}
+  headingFont: {fileID: 12800000, guid: 2165187b008c6b4498d14d5142ce8d5d, type: 3}
+  textScale: 1.35
   textColour: {r: 1, g: 1, b: 1, a: 1}
   mutedColour: {r: 0.75, g: 0.8, b: 0.86, a: 1}
   cashColour: {r: 1, g: 0.75, b: 0.35, a: 1}

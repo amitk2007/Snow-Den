@@ -18,6 +18,12 @@ public class UiKit : ScriptableObject
     public InputField input;
     public ScrollRect list;
     public Font font;
+    [Tooltip("The biggest, boldest font: the game title.")]
+    public Font titleFont;
+    [Tooltip("Large clean capitals for menu buttons and headings.")]
+    public Font headingFont;
+    [Tooltip("Every label size given in code is multiplied by this, so all text can be made bigger in one place.")]
+    [Range(0.5f, 3f)] public float textScale = 1.35f;
     public Color textColour = Color.white;
     public Color mutedColour = new Color(0.75f, 0.8f, 0.86f);
     public Color cashColour = new Color(1f, 0.75f, 0.35f);
@@ -62,21 +68,42 @@ public class UiKit : ScriptableObject
     {
         var t = Instantiate(label, parent, false);
         t.text = text;
-        t.fontSize = size;
+        t.fontSize = Mathf.RoundToInt(size * textScale);
         t.color = colour ?? textColour;
         t.alignment = align;
         if (width > 0) Size(t.gameObject, width, -1);
         return t;
     }
 
-    public UiButton Button(Transform parent, string text, UnityAction onClick, float width = 260, float height = 48)
+    public UiButton Button(Transform parent, string text, UnityAction onClick, float width = 260, float height = 56)
     {
         var b = Instantiate(button, parent, false);
         b.Label.text = text;
+        if (onClick == null) onClick = () => { };
         b.Button.onClick.AddListener(onClick);
         b.Button.onClick.AddListener(() => AudioManager.Current?.Play(AudioManager.Current.Library.click, 0.5f));
         Size(b.gameObject, width, height);
         return b;
+    }
+
+    /// <summary>A big main-menu button in the heading font.</summary>
+    public UiButton BigButton(Transform parent, string text, UnityAction onClick, float width = 680, float height = 84)
+    {
+        var b = Button(parent, text, onClick, width, height);
+        if (headingFont != null) b.Label.font = headingFont;
+        b.Label.resizeTextForBestFit = true;
+        b.Label.resizeTextMinSize = 16;
+        b.Label.resizeTextMaxSize = Mathf.RoundToInt(height * 0.4f);
+        return b;
+    }
+
+    /// <summary>A title in the title font; the size is not scaled.</summary>
+    public Text Title(Transform parent, string text, int size, Color? colour = null)
+    {
+        var t = Label(parent, text, 1, colour, TextAnchor.MiddleCenter);
+        if (titleFont != null) t.font = titleFont;
+        t.fontSize = size;
+        return t;
     }
 
     public Image Icon(Transform parent, Sprite sprite, float size = 32)
@@ -92,7 +119,7 @@ public class UiKit : ScriptableObject
     {
         var f = Instantiate(input, parent, false);
         f.text = value;
-        Size(f.gameObject, width, 48);
+        Size(f.gameObject, width, 60);
         return f;
     }
 

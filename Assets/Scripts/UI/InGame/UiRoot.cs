@@ -92,27 +92,33 @@ public class UiRoot : MonoBehaviour
             return;
         }
         var session = Session.Current;
-        OpenModal("Paused", 620, 640, body =>
+        OpenModal("Paused", 760, 860, body =>
         {
-            kit.Button(body, "Resume", CloseModal, 360);
-            kit.Button(body, "Settings", OpenSettings, 360);
+            kit.Button(body, "Resume", CloseModal, 460);
+            kit.Button(body, "Settings", OpenSettings, 460);
             if (session.Role == SessionRole.Host && session.IsSteamHost)
-                kit.Button(body, "Invite friends (Steam)", SteamService.OpenInviteDialog, 360);
+                kit.Button(body, "Invite friends (Steam)", OpenCrew, 460);
             if (session.Role == SessionRole.Host || session.Role == SessionRole.Solo)
             {
-                var pranks = kit.Button(body, "", null, 360);
+                var pranks = kit.Button(body, "", null, 460);
                 void Label() => pranks.Label.text = "Pranks: " + (session.State.PranksOn ? "on" : "off");
                 pranks.Button.onClick.AddListener(() => { session.SetPranks(!session.State.PranksOn); Label(); });
                 Label();
-                kit.Button(body, "Save", () => { session.Save(); Toast("Game saved"); }, 360);
+                kit.Button(body, "Save", () => { session.Save(); Toast("Game saved"); }, 460);
             }
             string players = "";
             foreach (var p in session.State.Players) if (p.Active) players += (players.Length > 0 ? ", " : "") + p.Name;
             kit.Label(body, "Crew: " + players, 20, kit.mutedColour, TextAnchor.MiddleCenter);
             if (session.Role == SessionRole.Host)
                 kit.Label(body, session.IsSteamHost ? "Hosting on Steam" : $"Hosting on this network, port {session.Config.localPort}", 18, kit.mutedColour, TextAnchor.MiddleCenter);
-            kit.Button(body, session.Role == SessionRole.Client ? "Leave game" : "Save and quit to menu", () => session.Leave(), 360);
+            kit.Button(body, session.Role == SessionRole.Client ? "Leave game" : "Save and quit to menu", () => session.Leave(), 460);
         });
+    }
+
+    /// <summary>The Steam crew window: online friends with Invite buttons.</summary>
+    public void OpenCrew()
+    {
+        OpenModal("Crew", 1000, 780, body => CrewWindow.Build(kit, body, true, OpenCrew));
     }
 
     void OpenSettings()

@@ -28,9 +28,9 @@ public class MainMenuScreen : MonoBehaviour
         if (page != null) Destroy(page.gameObject);
         var panel = kit.Panel(root);
         page = (RectTransform)panel.transform;
-        page.anchorMin = page.anchorMax = new Vector2(0.5f, 0.45f);
-        page.sizeDelta = new Vector2(760, 760);
-        var col = kit.Column(panel.transform, 12, TextAnchor.UpperCenter, 30);
+        page.anchorMin = page.anchorMax = new Vector2(0.5f, 0.5f);
+        page.sizeDelta = new Vector2(1000, 1000);
+        var col = kit.Column(panel.transform, 16, TextAnchor.UpperCenter, 36);
         UiKit.Fill(col);
         if (logo != null)
         {
@@ -38,8 +38,9 @@ public class MainMenuScreen : MonoBehaviour
             UiKit.Size(l.gameObject, 512, 128);
             l.preserveAspect = true;
         }
-        else kit.Label(col, "SNOW-DEN", 64, kit.textColour, TextAnchor.MiddleCenter);
-        kit.Label(col, title, 24, kit.mutedColour, TextAnchor.MiddleCenter);
+        else kit.Title(col, "SNOW-DEN", 128);
+        var sub = kit.Label(col, title, 22, kit.mutedColour, TextAnchor.MiddleCenter);
+        UiKit.Size(sub.gameObject, 900, -1);
         return col;
     }
 
@@ -48,12 +49,12 @@ public class MainMenuScreen : MonoBehaviour
         var col = Page("Clear the snow. Find the devices. Crack the mystery.");
         var session = Session.Current;
         if (SaveSystem.Exists)
-            kit.Button(col, "Continue  (" + SaveSystem.Describe() + ")", () => session.StartGame(false, false, true), 560);
-        kit.Button(col, "New game (solo)", () => ConfirmNew(() => session.StartGame(false, false, false)), 560);
-        kit.Button(col, "Host a crew", ShowHost, 560);
-        kit.Button(col, "Join a crew", ShowJoin, 560);
-        kit.Button(col, "Settings", ShowSettings, 560);
-        kit.Button(col, "Quit", Application.Quit, 560);
+            kit.BigButton(col, "Continue  (" + SaveSystem.Describe() + ")", () => session.StartGame(false, false, true));
+        kit.BigButton(col, "New game (solo)", () => ConfirmNew(() => session.StartGame(false, false, false)));
+        kit.BigButton(col, "Host a crew", ShowHost);
+        kit.BigButton(col, "Join a crew", ShowJoin);
+        kit.BigButton(col, "Settings", ShowSettings);
+        kit.BigButton(col, "Quit", Application.Quit);
         error = kit.Label(col, "", 20, kit.warnColour, TextAnchor.MiddleCenter);
     }
 
@@ -65,8 +66,8 @@ public class MainMenuScreen : MonoBehaviour
             return;
         }
         var col = Page("Start over? This replaces your saved game.");
-        kit.Button(col, "Yes, start a new game", () => { SaveSystem.Delete(); start(); }, 560);
-        kit.Button(col, "Back", ShowHome, 560);
+        kit.BigButton(col, "Yes, start a new game", () => { SaveSystem.Delete(); start(); });
+        kit.BigButton(col, "Back", ShowHome);
     }
 
     void ShowHost()
@@ -76,14 +77,14 @@ public class MainMenuScreen : MonoBehaviour
         bool save = SaveSystem.Exists;
         if (SteamService.Ready)
         {
-            if (save) kit.Button(col, "Host on Steam (continue save)", () => session.StartGame(true, true, true), 560);
-            kit.Button(col, "Host on Steam (new game)", () => ConfirmNew(() => session.StartGame(true, true, false)), 560);
-            kit.Label(col, "Invite friends from the pause menu or the Steam overlay.", 18, kit.mutedColour, TextAnchor.MiddleCenter);
+            if (save) kit.BigButton(col, "Host on Steam (continue save)", () => session.StartGame(true, true, true));
+            kit.BigButton(col, "Host on Steam (new game)", () => ConfirmNew(() => session.StartGame(true, true, false)));
+            kit.Label(col, "Then invite friends from the pause menu (Esc).", 18, kit.mutedColour, TextAnchor.MiddleCenter);
         }
         else kit.Label(col, "Steam is not running: hosting on this network instead.", 18, kit.mutedColour, TextAnchor.MiddleCenter);
-        if (save) kit.Button(col, "Host on this network (continue save)", () => session.StartGame(true, false, true), 560);
-        kit.Button(col, "Host on this network (new game)", () => ConfirmNew(() => session.StartGame(true, false, false)), 560);
-        kit.Button(col, "Back", ShowHome, 560);
+        if (save) kit.BigButton(col, "Host on this network (continue save)", () => session.StartGame(true, false, true));
+        kit.BigButton(col, "Host on this network (new game)", () => ConfirmNew(() => session.StartGame(true, false, false)));
+        kit.BigButton(col, "Back", ShowHome);
         error = kit.Label(col, "", 20, kit.warnColour, TextAnchor.MiddleCenter);
     }
 
@@ -91,15 +92,23 @@ public class MainMenuScreen : MonoBehaviour
     {
         var col = Page("Join: accept a Steam invite, or type the host's address.");
         var session = Session.Current;
-        if (SteamService.Ready)
-            kit.Label(col, "Steam: accept your friend's invite from the Steam overlay.", 20, kit.mutedColour, TextAnchor.MiddleCenter);
-        var input = kit.Input(col, PlayerPrefs.GetString(PrefsKeys.JoinAddress, "127.0.0.1"), 560);
-        kit.Button(col, "Join on this network", () =>
+        if (SteamService.Ready) kit.BigButton(col, "Steam friends", ShowFriends);
+        kit.Label(col, "Or on the same network, type the host's address:", 20, kit.mutedColour, TextAnchor.MiddleCenter);
+        var input = kit.Input(col, PlayerPrefs.GetString(PrefsKeys.JoinAddress, "127.0.0.1"), 680);
+        kit.BigButton(col, "Join on this network", () =>
         {
             PlayerPrefs.SetString(PrefsKeys.JoinAddress, input.text);
             session.JoinLocal(input.text.Trim());
-        }, 560);
-        kit.Button(col, "Back", ShowHome, 560);
+        });
+        kit.BigButton(col, "Back", ShowHome);
+        error = kit.Label(col, "", 20, kit.warnColour, TextAnchor.MiddleCenter);
+    }
+
+    void ShowFriends()
+    {
+        var col = Page("Join a friend on Steam");
+        CrewWindow.Build(kit, col, false, ShowFriends);
+        kit.BigButton(col, "Back", ShowJoin);
         error = kit.Label(col, "", 20, kit.warnColour, TextAnchor.MiddleCenter);
     }
 
