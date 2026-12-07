@@ -68,6 +68,42 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "Throw",
+                    "type": "Button",
+                    "id": "8f983039-f8bf-4732-8aaa-b370aaa42717",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Prank",
+                    "type": "Button",
+                    "id": "1aa8c98a-c33b-413f-b143-d29489f01788",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Struggle",
+                    "type": "Button",
+                    "id": "f5333aaa-74df-4e73-a267-3e27bec9b745",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "ToolSlot",
+                    "type": "Value",
+                    "id": "6cbb6252-3422-4dd5-ba1f-1f3df648f71c",
+                    "expectedControlType": "Axis",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
                 }
             ],
             "bindings": [
@@ -244,6 +280,149 @@
                     "processors": "",
                     "groups": "Keyboard&Mouse",
                     "action": "Pause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "3ea1517c-17a3-4d56-bee5-887158e80492",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "Throw",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "3be82316-1ab4-4fa3-9dbc-54bbf648c33e",
+                    "path": "<Keyboard>/f",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "Throw",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "649490a6-f41d-4411-818a-95fb793c94dc",
+                    "path": "<Keyboard>/t",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "Prank",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "82404387-51e4-4cd4-9e80-21af4decda96",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "Struggle",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "40e765fa-a209-4de6-9e30-cdff256fcd31",
+                    "path": "<Keyboard>/1",
+                    "interactions": "",
+                    "processors": "scale(factor=1)",
+                    "groups": "Keyboard&Mouse",
+                    "action": "ToolSlot",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "ab8684b5-b2f0-4949-9738-73fd8f512d22",
+                    "path": "<Keyboard>/2",
+                    "interactions": "",
+                    "processors": "scale(factor=2)",
+                    "groups": "Keyboard&Mouse",
+                    "action": "ToolSlot",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "b3753556-4305-44d3-89b2-cc4d1a138c06",
+                    "path": "<Keyboard>/3",
+                    "interactions": "",
+                    "processors": "scale(factor=3)",
+                    "groups": "Keyboard&Mouse",
+                    "action": "ToolSlot",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "02a56bac-f0a7-47de-b887-4f384657ccf4",
+                    "path": "<Keyboard>/4",
+                    "interactions": "",
+                    "processors": "scale(factor=4)",
+                    "groups": "Keyboard&Mouse",
+                    "action": "ToolSlot",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "f84bccb3-22d8-4e1d-a13f-b974db48f90f",
+                    "path": "<Keyboard>/5",
+                    "interactions": "",
+                    "processors": "scale(factor=5)",
+                    "groups": "Keyboard&Mouse",
+                    "action": "ToolSlot",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "25588a7b-b9f3-4fc7-afab-4ee95bab6f9e",
+                    "path": "<Keyboard>/6",
+                    "interactions": "",
+                    "processors": "scale(factor=6)",
+                    "groups": "Keyboard&Mouse",
+                    "action": "ToolSlot",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "606d0567-f9ca-4592-82d9-30cb28ff48c4",
+                    "path": "<Keyboard>/7",
+                    "interactions": "",
+                    "processors": "scale(factor=7)",
+                    "groups": "Keyboard&Mouse",
+                    "action": "ToolSlot",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "4f6e7b0e-9116-4346-aac7-17ec2e6d07b5",
+                    "path": "<Keyboard>/8",
+                    "interactions": "",
+                    "processors": "scale(factor=8)",
+                    "groups": "Keyboard&Mouse",
+                    "action": "ToolSlot",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "bf6ef9b3-845a-4c3a-a9de-a47c67581836",
+                    "path": "<Keyboard>/9",
+                    "interactions": "",
+                    "processors": "scale(factor=9)",
+                    "groups": "Keyboard&Mouse",
+                    "action": "ToolSlot",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

@@ -1,14 +1,86 @@
 using UnityEngine;
 
 /// <summary>
-/// Every game-rule number (prices, timers, ranges, caps). One asset: Assets/Data/Config/GameConfig.asset.
-/// Each field is listed in docs/BALANCE.md. Look values (colours, sizes of sprites) never go here.
+/// Every game-rule number (prices live on the tool assets; timers, ranges and caps live here). One asset:
+/// Assets/Data/Config/GameConfig.asset. Each field is listed in docs/BALANCE.md. Look values never go here.
 /// </summary>
 [CreateAssetMenu(menuName = "Snow-Den/Game Config", fileName = "GameConfig")]
 public class GameConfig : ScriptableObject
 {
     [Header("Player")]
     [Tooltip("Walking speed in tiles per second.")]
-    [Min(0f)]
-    public float playerWalkSpeed = 4f; // TUNE
+    [Min(0f)] public float playerWalkSpeed = 4f; // TUNE
+    [Tooltip("Speed lost per depth of snow under the player's feet (0.1 = 10% per depth).")]
+    [Range(0f, 0.25f)] public float snowSlowPerDepth = 0.12f; // TUNE
+    [Tooltip("Speed on ice, tiles per second; the player slides in a straight line.")]
+    [Min(0f)] public float iceSlideSpeed = 6f; // TUNE
+    [Tooltip("Knockback speed from a snowball, tiles per second.")]
+    [Min(0f)] public float snowballKnockback = 6f; // TUNE
+    [Tooltip("Struggle presses needed to cut a bury short: seconds removed per press.")]
+    [Min(0f)] public float strugglePerPress = 0.35f; // TUNE
+
+    [Header("Snow")]
+    public int maxDepth = 4; // TUNE
+    [Tooltip("Thrown snow landing on a cleared tile adds at most this much.")]
+    public int reSnowMax = 2; // TUNE
+    [Tooltip("Cash paid once when a district reaches 100% cleared.")]
+    public int clearBonusCash = 100; // TUNE
+
+    [Header("Carrying and van")]
+    public int handCapacity = 1; // TUNE
+    public int sledCapacity = 4; // TUNE
+    [Min(0f)] public float pickupRange = 1.5f; // TUNE
+    [Min(0f)] public float vanRange = 3f; // TUNE
+    [Min(0f)] public float gateRange = 2.5f; // TUNE
+
+    [Header("Tech")]
+    [Min(0f)] public float saltMeltSeconds = 5f; // TUNE
+    [Min(0f)] public float iceSeconds = 20f; // TUNE
+    public int sprinklerRadius = 3; // TUNE
+    [Min(0f)] public float heaterSeconds = 120f; // TUNE
+    public int botCount = 2; // TUNE
+    [Min(0f)] public float botStepSeconds = 1.5f; // TUNE
+    [Min(0f)] public float botSpeed = 2f; // TUNE
+    [Min(0f)] public float boosterRange = 8f; // TUNE
+    [Min(0f)] public float droneRange = 10f; // TUNE
+    [Tooltip("Metal detector range in tiles.")]
+    [Min(0f)] public float detectorRange = 3f; // TUNE
+    [Tooltip("How long drone marks stay on screen, seconds.")]
+    [Min(0f)] public float droneMarkSeconds = 12f; // TUNE
+
+    [Header("Pranks")]
+    [Min(0f)] public float snowballCooldown = 1f; // TUNE
+    [Min(0f)] public float snowballRange = 8f; // TUNE
+    [Min(0f)] public float burySeconds = 2f; // TUNE
+    [Min(0f)] public float buryImmuneSeconds = 5f; // TUNE
+    [Min(0f)] public float popupCooldown = 30f; // TUNE
+    [Min(0f)] public float ringtoneCooldown = 30f; // TUNE
+    [Min(0f)] public float ringtoneSeconds = 2f; // TUNE
+    [Min(0f)] public float scrambleCooldown = 60f; // TUNE
+    [Min(0f)] public float scrambleSeconds = 5f; // TUNE
+
+    [Header("Network")]
+    [Tooltip("Snow and state updates sent per second by the host.")]
+    [Min(1f)] public float stateSendRate = 10f; // TUNE
+    [Tooltip("Player positions sent per second.")]
+    [Min(1f)] public float positionSendRate = 15f; // TUNE
+    [Tooltip("Most tiles in one snow update; larger changes are split over several sends.")]
+    public int snowBatchCap = 256; // TUNE
+    [Tooltip("UDP port of the local (no Steam) transport.")]
+    public int localPort = 7777;
+
+    public Core.Rules ToRules()
+    {
+        return new Core.Rules
+        {
+            MaxDepth = maxDepth, HandCapacity = handCapacity, SledCapacity = sledCapacity, PickupRange = pickupRange,
+            VanRange = vanRange, GateRange = gateRange, ReSnowMax = reSnowMax, SaltMeltSeconds = saltMeltSeconds,
+            IceSeconds = iceSeconds, SprinklerRadius = sprinklerRadius, HeaterSeconds = heaterSeconds, BotCount = botCount,
+            BotStepSeconds = botStepSeconds, BotSpeed = botSpeed, BoosterRange = boosterRange, DroneRange = droneRange,
+            ClearBonusCash = clearBonusCash, SnowballCooldown = snowballCooldown, SnowballRange = snowballRange,
+            BurySeconds = burySeconds, BuryImmuneSeconds = buryImmuneSeconds, PopupCooldown = popupCooldown,
+            RingtoneCooldown = ringtoneCooldown, RingtoneSeconds = ringtoneSeconds, ScrambleCooldown = scrambleCooldown,
+            ScrambleSeconds = scrambleSeconds, MaxPlayerSpeed = Mathf.Max(playerWalkSpeed, iceSlideSpeed) * 3f,
+        };
+    }
 }
