@@ -1,0 +1,106 @@
+{
+  "districts": [
+    {
+      "name": "Suburb",
+      "display": "The Suburb",
+      "intro": "Dig out the driveways. Find the phones. Somebody here knows the Main Street barrier code.",
+      "devices": [
+        "Phone",
+        "UsbStick",
+        "Phone",
+        "SnowmanCam",
+        "UsbStick",
+        "Phone",
+        "Tablet",
+        "Phone"
+      ],
+      "keysNeeded": 2,
+      "weatherMachine": false
+    },
+    {
+      "name": "MainStreet",
+      "display": "Main Street",
+      "intro": "The shops are buried to the awnings. Three fragments open the school gate.",
+      "devices": [
+        "Laptop",
+        "Phone",
+        "UsbStick",
+        "SmartFridge",
+        "Laptop",
+        "Phone",
+        "GameController",
+        "UsbStick"
+      ],
+      "keysNeeded": 3,
+      "weatherMachine": false
+    },
+    {
+      "name": "School",
+      "display": "The School",
+      "intro": "Clear the doorways and the sports field. The Office Park key card code is hidden in here.",
+      "devices": [
+        "Tablet",
+        "Laptop",
+        "Phone",
+        "RobotVacuum",
+        "Tablet",
+        "Phone",
+        "Laptop",
+        "SmartWatch"
+      ],
+      "keysNeeded": 3,
+      "weatherMachine": false
+    },
+    {
+      "name": "Office",
+      "display": "Office Park",
+      "intro": "Sprinklers and street heaters can be hacked here. Four fragments open the Industrial Yard.",
+      "devices": [
+        "HardDrive",
+        "Laptop",
+        "Phone",
+        "HardDrive",
+        "SmartFridge",
+        "Laptop",
+        "Tablet",
+        "Phone"
+      ],
+      "keysNeeded": 4,
+      "weatherMachine": false
+    },
+    {
+      "name": "Industrial",
+      "display": "Industrial Yard",
+      "intro": "Container stacks and packed snow. Plow bots love it here. Four fragments open the Data Center.",
+      "devices": [
+        "HardDrive",
+        "Phone",
+        "UsbStick",
+        "RobotVacuum",
+        "HardDrive",
+        "Laptop",
+        "GameController",
+        "Phone"
+      ],
+      "keysNeeded": 4,
+      "weatherMachine": false
+    },
+    {
+      "name": "DataCenter",
+      "display": "The Data Center",
+      "intro": "The servers are warm, the snow is not. Dig out the weather machine.",
+      "devices": [
+        "ServerBlade",
+        "ServerBlade",
+        "HardDrive",
+        "ServerBlade",
+        "SmartFridge",
+        "ServerBlade",
+        "Laptop",
+        "ServerBlade"
+      ],
+      "keysNeeded": 1,
+      "weatherMachine": true
+    }
+  ]
+}
