@@ -200,6 +200,7 @@ public class Session : MonoBehaviour
     public void Pickup() => Request(RequestKind.Pickup);
     public void Drop() => Request(RequestKind.Drop);
     public void Deposit() => Request(RequestKind.Deposit);
+    public void Bank() => Request(RequestKind.Bank);
     public void Buy(int tool) => Request(RequestKind.Buy, tool);
     public void ActivateHack(int tool) => Request(RequestKind.ActivateHack, tool);
     public void Sprinkler() => Request(RequestKind.Sprinkler);
@@ -235,7 +236,8 @@ public class Session : MonoBehaviour
             case RequestKind.Pickup: Host.Pickup(s, player); break;
             case RequestKind.Drop: Host.Drop(s, player); break;
             case RequestKind.Deposit: Host.Deposit(s, player); break;
-            case RequestKind.Buy: Host.Buy(s, a); break;
+            case RequestKind.Buy: Host.Buy(s, player, a); break;
+            case RequestKind.Bank: Host.Bank(s, player); break;
             case RequestKind.ActivateHack: Host.ActivateHack(s, a); break;
             case RequestKind.Sprinkler: Host.TriggerSprinkler(s, player); break;
             case RequestKind.Travel: Host.Travel(s, player); break;

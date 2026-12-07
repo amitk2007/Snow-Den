@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Snowblower
   description: Hold to clear a 3-wide strip and throw the snow 4 tiles ahead.
   tier: 2
-  price: 400
+  price: 800
   currency: 0
   behaviour: 2
   shape: 3
@@ -29,6 +29,7 @@ MonoBehaviour:
   crackSlots: 0
   crackSeconds: 0
   moveSpeedFactor: 0.85
+  wadeDepth: 0
   hold: 1
   icon: {fileID: 21300000, guid: 3b7c85c74344df641b6952dc259b6b2f, type: 3}
   inHand: {fileID: 21300000, guid: 3b7c85c74344df641b6952dc259b6b2f, type: 3}

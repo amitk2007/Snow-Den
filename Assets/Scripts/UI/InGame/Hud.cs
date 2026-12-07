@@ -20,7 +20,7 @@ public class Hud : MonoBehaviour
     [Tooltip("Colours the snow map for the minimap (Snow-Den/Minimap shader).")]
     [SerializeField] private Material minimapMaterial;
 
-    Text cash, data, district, cleared, keys, prompt, carry, cracking, hint;
+    Text cash, bank, data, district, cleared, keys, prompt, carry, cracking, hint, goal;
     RawImage minimap;
     RectTransform minimapRect, toolbar, toasts;
     readonly List<RectTransform> dots = new List<RectTransform>();
@@ -42,6 +42,8 @@ public class Hud : MonoBehaviour
         // Top left: wallet and district.
         var tl = kit.Column(root, 6, TextAnchor.UpperLeft, 0);
         Anchor(tl, new Vector2(0, 1), new Vector2(24, -20));
+        var tlFit = tl.gameObject.AddComponent<ContentSizeFitter>();
+        tlFit.horizontalFit = tlFit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
         var panel = kit.Panel(tl, true);
         var col = kit.Column(panel.transform, 4, TextAnchor.UpperLeft, 14);
         UiKit.Fill((RectTransform)col);
@@ -54,10 +56,12 @@ public class Hud : MonoBehaviour
         Destroy(col.gameObject);
         var r1 = kit.Row(panel.transform, 8);
         kit.Icon(r1, cashIcon, 30);
-        cash = kit.Label(r1, "0", 30, kit.cashColour, TextAnchor.MiddleLeft, 140);
+        cash = kit.Label(r1, "0", 30, kit.cashColour, TextAnchor.MiddleLeft, 150);
+        bank = kit.Label(r1, "", 20, kit.cashColour, TextAnchor.MiddleLeft, 190);
         kit.Icon(r1, dataIcon, 30);
-        data = kit.Label(r1, "0", 30, kit.dataColour, TextAnchor.MiddleLeft, 140);
+        data = kit.Label(r1, "0", 30, kit.dataColour, TextAnchor.MiddleLeft, 120);
         district = kit.Label(panel.transform, "", 20, kit.mutedColour);
+        goal = kit.Label(panel.transform, "", 20, kit.cashColour);
         var r2 = kit.Row(panel.transform, 8);
         cleared = kit.Label(r2, "", 20, kit.textColour, TextAnchor.MiddleLeft, 170);
         kit.Icon(r2, keyIcon, 24);
@@ -85,11 +89,16 @@ public class Hud : MonoBehaviour
         prompt = kit.Label(root, "", 26, kit.textColour, TextAnchor.MiddleCenter);
         prompt.horizontalOverflow = HorizontalWrapMode.Overflow;
         Anchor((RectTransform)prompt.transform, new Vector2(0.5f, 0), new Vector2(0, 170));
-        prompt.gameObject.AddComponent<Outline>().effectColor = new Color(0.15f, 0.1f, 0.15f);
+        var promptOutline = prompt.gameObject.AddComponent<Outline>();
+        promptOutline.effectColor = new Color(0.15f, 0.1f, 0.15f);
+        promptOutline.effectDistance = new Vector2(3, -3);
+        var promptShadow = prompt.gameObject.AddComponent<Outline>();
+        promptShadow.effectColor = new Color(0.15f, 0.1f, 0.15f);
+        promptShadow.effectDistance = new Vector2(-3, 3);
         ((RectTransform)prompt.transform).sizeDelta = new Vector2(1200, 40);
         hint = kit.Label(root, "", 18, kit.mutedColour, TextAnchor.LowerRight);
         Anchor((RectTransform)hint.transform, new Vector2(1, 0), new Vector2(-24, 20));
-        ((RectTransform)hint.transform).sizeDelta = new Vector2(520, 160);
+        ((RectTransform)hint.transform).sizeDelta = new Vector2(760, 200);
 
         // Toasts (top centre) and banner (middle).
         toasts = kit.Column(root, 6, TextAnchor.UpperCenter);
@@ -144,7 +153,9 @@ public class Hud : MonoBehaviour
         var me = s.Players[session.LocalId];
         var spec = s.DistrictSpec;
 
-        cash.text = UiKit.Money(s.Cash);
+        cash.text = UiKit.Money(me.Pocket);
+        bank.text = "bank " + UiKit.Money(s.Cash);
+        goal.text = GoalText(s, me, spec);
         data.text = UiKit.Money(s.Data);
         district.text = spec != null ? $"{spec.Index + 1}. {spec.Name}" : "";
         cleared.text = $"Cleared {Mathf.FloorToInt(s.Grid.ClearedShare * 100)}%";
@@ -185,13 +196,30 @@ public class Hud : MonoBehaviour
         if (me.Carry.Count > 0 && nearVan) return "E: put devices in the van";
         if (PlayerController.NearestLooseDevice(s, me) != null)
             return me.Carry.Count < s.CarryCapacity ? "E: pick up" : "Hands full: take it to the van";
-        if (nearVan) return "E: open the van (shop, files, hacks)";
+        switch (Host.NearestStation(s, me))
+        {
+            case Host.Station.Bank:
+                return me.Pocket > 0 ? $"E: bank your pocket (${me.Pocket}) for the whole crew" : "Bank: your pocket is empty";
+            case Host.Station.Shop:
+                return "E: open the shop";
+            case Host.Station.Van:
+                return spec.HasShop ? "E: open the van (files, hacks)" : "E: open the van (shop, files, hacks)";
+        }
         if (spec.HasWeatherMachine && Near(me, spec.MachineX, spec.MachineY, 3f))
             return s.GateOpen ? "E: use the weather machine" : "The weather machine needs its admin login";
         if (s.Has(ToolBehaviour.Sprinklers))
             foreach (var sp in spec.Sprinklers)
                 if (Near(me, sp.X + 0.5f, sp.Y + 0.5f, 2.5f)) return "E: trigger the sprinkler";
         if (Host.NearGate(s, me)) return s.GateOpen ? "E: go to the next district" : $"Gate locked: {s.KeysFound}/{spec.KeysNeeded} password fragments";
+        return "";
+    }
+
+    // What to do next, so the money loop is clear from the first second.
+    static string GoalText(GameState s, PlayerState me, DistrictSpec spec)
+    {
+        if (spec == null) return "";
+        if (me.Pocket > 0) return "Bank your pocket at the $ so the crew can use it";
+        foreach (var l in s.Loot) if (!l.Taken) return spec.HasShop ? "Collect coins and valuables · buy tools at the SHOP" : "Collect coins and valuables";
         return "";
     }
 

@@ -3,6 +3,30 @@
 Every owner decision for Snow-Den, with the date, the owner's words and the reason. Newest first. These override
 `docs/PLAN.md` where they differ. Design decisions made while planning are in the Decisions log in `docs/PLAN.md`.
 
+## 2026-12-08 · Playtest notes: money loop, Steam crew, menus, trees, tools
+
+| Topic | Owner's words / call | What it means | Why |
+|---|---|---|---|
+| Things to collect | "it should be very clear from the start that I need to collect stuff and buy stuff. The first thing … really close … many things to collect, so the price of stuff will not be cheap" | Every district has **valuables** (coin $3, banknote $10, wallet $40, gold ring $120; `Assets/Data/Loot/`): 70 in the Suburb up to 130 in the Data Center, about $9,700 in all. Two coins lie on the start pad and two just past it. Walking over one picks it up once the snow on it is shallow enough to wade into; deeper ones show a sparkle. Cash prices doubled (shovel 120 … flamethrower 4000). | Owner |
+| Pocket and bank | "You can deposit it … that way everyone can use what you collected. If you're not depositing it, no one can use it except you. And instead of the shop, deposit in the bank" | Each player has a **pocket**; pressing E at the **Bank** moves it into the crew's shared cash. This replaces the plan's "one shared wallet" for found cash (device payouts still go straight to the crew). | Owner |
+| Shop and bank buildings | "there should be a clear shop … and the bank … use also text or … symbols … the $ sign and for the shop, just say shop" | Two made pixel-art buildings on the row above every van pad: a bank with a gold **$**, a shop with a **SHOP** sign. E at the shop opens the tool list; the van keeps files and hacks. | Owner |
+| Bigger menu text | "The menus text looks too small … Use the biggest font we have" | Title in **Kenney Blocks** (the boldest Kenney font), main-menu buttons in **Kenney Future** (big clean capitals), every other label 1.35× larger (`UiKit.textScale`). | Owner |
+| Steam multiplayer | "we show that this is multiplayer via Steam … I need the ability to check it … I can see the window for the multiplayer" | Steam hosting was already built (friends-only lobby, AppID 480 for testing). Added a **Crew** window: online Steam friends with **Invite** buttons (pause menu while hosting) and **Join** buttons for friends hosting (Join › Steam friends). Works without the Steam overlay, which does not open inside the editor. Launching from an invite (`+connect_lobby`) joins too. | Owner |
+| Trees | "The trees are cut at their top … they should be in a new layer above everything so we can walk behind" | Trees now have their top half (Tiny Town tile 4) on a **Canopy** tilemap drawn over players; lamp heads moved there too. | Owner |
+| Tool reach | "it should be only the thing that is in front of me … I can shovel the one that is 2 spots in front of me … when I'm going down" | A tool hits only the tile next to the player's own tile in the aimed direction. The old rule allowed any tile within 1.7 of the feet, which reached two tiles down. | Owner |
+| Stepping onto deep snow | "I'm stepping on a tile that I should not be able to step on" | A snow or ice wall now stops the feet `wallTopGap` (0.25 tiles) before its edge, because its raised top is drawn that far into the row above. | Owner |
+| Shovel in hand | "for every other direction, the shovel should rotate and … the brown part, should be towards me" | The tool sprite turns with the facing so the head points away and the handle back to the player. | Owner |
+| Library copies | "why did you not move them to the guidelines assets folder" | Kenney Fonts and monogram moved from Downloads into the shared library (`Assets/Fonts/`), index updated. | Guidelines `03` |
+
+### Claude's calls
+
+| Call | Why |
+|---|---|
+| Buying takes the buyer's own pocket first, then the bank | The finder's money is theirs to spend; the bank tops it up |
+| A player who leaves the game has their pocket banked | "Never destroy progress" pillar; nobody's finds vanish |
+| The crew spawns between the bank and the shop (not under the van) | Both buildings and the first coins are in view at the start |
+| E picks the nearest of van, bank and shop | All three stand on the small start pad |
+
 ## 2026-12-08 · Playtest notes: walls, deep snow, footprints, ice blocks, font
 
 | Topic | Owner's words / call | What it means | Why |

@@ -9,6 +9,8 @@ playtest. Values marked `// TUNE` in code are listed here.
 |---|---|---|---|
 | `baseWadeDepth` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 1 | Deepest snow walkable without boots; deeper is a wall |
 | `wallTopGap` | `GameConfig` | 0.25 tiles | How early a snow or ice wall stops a player walking down onto it (matches the drawn lift, 4 px) |
+| `lootPickupRange` | `GameConfig` | 0.8 tiles | How close a player walks to a valuable to pick it up |
+| `bankRange` | `GameConfig` | 1.5 tiles | Reach of the bank and shop spots (E) |
 | `iceBlockHits` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 6 | Hits to break an ice block (most 7); flamethrower melts it at once |
 | `playerWalkSpeed` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 4 | |
 | `snowSlowPerDepth` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 0.12 | |
@@ -54,12 +56,12 @@ playtest. Values marked `// TUNE` in code are listed here.
 |---|---|---|---|---|---|
 | Bare hands | 0 | cash | 1 | 0.9 | 1 tile |
 | Dustpan | 0 | cash | 1 | 0.45 | 1 tile |
-| Shovel | 60 | cash | 2 | 0.45 | 1 tile |
-| Sled | 120 | cash | 0 | 0.5 | carries 4 |
-| Snowblower | 400 | cash | 2 | 0.2 | 3 wide, throws 4 |
-| Salt spreader | 550 | cash | 0 | 0.5 | 3 wide, salts |
-| Plow truck | 1500 | cash | 4 | 0.12 | 3 wide, pushes 3, speed x1.6 |
-| Flamethrower | 2000 | cash | 4 | 0.25 | cone, reach 3 |
+| Shovel | 120 | cash | 2 | 0.45 | 1 tile |
+| Sled | 240 | cash | 0 | 0.5 | carries 4 |
+| Snowblower | 800 | cash | 2 | 0.2 | 3 wide, throws 4 |
+| Salt spreader | 1100 | cash | 0 | 0.5 | 3 wide, salts |
+| Plow truck | 3000 | cash | 4 | 0.12 | 3 wide, pushes 3, speed x1.6 |
+| Flamethrower | 4000 | cash | 4 | 0.25 | cone, reach 3 |
 | Cracked phone | 0 | data | 0 | 0 | 1 slot, 20 s |
 | Laptop | 40 | data | 0 | 0 | 3 slots, 8 s |
 | Metal detector | 70 | data | 0 | 0 | range in config |
@@ -68,8 +70,22 @@ playtest. Values marked `// TUNE` in code are listed here.
 | Street heaters hack | 900 | data | 0 | 0 | heaterSeconds |
 | Plow bots hack | 1200 | data | 0 | 0 | botCount |
 | Sprinkler hack | 600 | data | 0 | 0 | sprinklerRadius |
-| Tall Boots | 150 | cash | 0 | 0 | wade depth 2 |
-| Snowshoes | 700 | cash | 0 | 0 | wade depth 3 |
+| Tall Boots | 300 | cash | 0 | 0 | wade depth 2 |
+| Snowshoes | 1400 | cash | 0 | 0 | wade depth 3 |
+
+## Valuables (`Assets/Data/Loot/`)
+
+| Valuable | Value | Placement weight |
+|---|---|---|
+| Coin | 3 | 50 |
+| Banknote | 10 | 30 |
+| Wallet | 40 | 14 |
+| Gold ring | 120 | 6 |
+
+Placed by the temporary importer (`MapImporter.PlaceLoot`): 70 per district plus 12 per later district (Suburb 70 =
+$916 … Data Center 130 = $2,376; about $9,700 in all), at least two tiles apart, two coins on the start pad and two
+just past it. Cash in the whole game: valuables ~$9,700 + devices $1,820 + clear bonuses $600; all cash tools cost
+$10,960.
 
 ## Devices (`Assets/Data/Devices/`)
 

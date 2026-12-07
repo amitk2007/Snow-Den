@@ -34,6 +34,8 @@ public static class SaveSystem
         public List<DeviceDto> devices = new List<DeviceDto>();
         public List<Vector2> bots = new List<Vector2>();
         public List<Vector2> boosters = new List<Vector2>();
+        public int[] pockets;
+        public bool[] lootTaken;
     }
 
     public static string Path => System.IO.Path.Combine(Application.persistentDataPath, FileName);
@@ -65,6 +67,10 @@ public static class SaveSystem
         }
         foreach (var b in s.Bots) dto.bots.Add(new Vector2(b.X, b.Y));
         foreach (var b in s.Boosters) dto.boosters.Add(new Vector2(b.X, b.Y));
+        dto.pockets = new int[GameState.MaxPlayers];
+        for (int i = 0; i < GameState.MaxPlayers; i++) dto.pockets[i] = s.Players[i].Pocket;
+        dto.lootTaken = new bool[s.Loot.Count];
+        for (int i = 0; i < s.Loot.Count; i++) dto.lootTaken[i] = s.Loot[i].Taken;
 
         string json = JsonUtility.ToJson(dto, true);
         string temp = Path + ".tmp";
@@ -131,6 +137,9 @@ public static class SaveSystem
         foreach (var b in dto.bots) s.Bots.Add(new BotState { X = b.x, Y = b.y });
         s.Boosters.Clear();
         foreach (var b in dto.boosters) s.Boosters.Add(new BoosterState { X = b.x, Y = b.y });
+        // Pockets belong to player slots (slot 0 is the host); a slot keeps its pocket when its player rejoins.
+        for (int i = 0; i < GameState.MaxPlayers && dto.pockets != null && i < dto.pockets.Length; i++) s.Players[i].Pocket = dto.pockets[i];
+        for (int i = 0; i < s.Loot.Count && dto.lootTaken != null && i < dto.lootTaken.Length; i++) s.Loot[i].Taken = dto.lootTaken[i];
         s.Changed();
         return true;
     }

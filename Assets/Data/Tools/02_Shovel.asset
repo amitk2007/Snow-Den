@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Shovel
   description: Takes off two layers of snow per scoop.
   tier: 1
-  price: 60
+  price: 120
   currency: 0
   behaviour: 0
   shape: 0
@@ -29,6 +29,7 @@ MonoBehaviour:
   crackSlots: 0
   crackSeconds: 0
   moveSpeedFactor: 1
+  wadeDepth: 0
   hold: 0
   icon: {fileID: 21300000, guid: 0248eccea726702449222ba4dcf4e8da, type: 3}
   inHand: {fileID: 21300000, guid: 0248eccea726702449222ba4dcf4e8da, type: 3}

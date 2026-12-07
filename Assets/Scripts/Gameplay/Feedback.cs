@@ -71,6 +71,25 @@ public class Feedback : MonoBehaviour
                 if (e.A == me) cameraFollow.Shake(e.B == 1 ? 0.08f : 0.03f, 0.08f);
                 break;
             }
+            case EventKind.LootPicked:
+            {
+                var at = new Vector2(e.X, e.Y);
+                FxAnim.Spawn(sparkle, at);
+                Play(snd?.coin, at, 0.7f);
+                if (e.A == me)
+                {
+                    var kind = e.C >= 0 && e.C < lib.loot.Count ? lib.loot[e.C].displayName : "Something";
+                    ui.Toast($"{kind}: +${e.B} (in your pocket)");
+                }
+                break;
+            }
+            case EventKind.Banked:
+            {
+                AudioManager.Current?.Play(snd?.payout, 0.8f);
+                var who = e.A == me ? "You" : s.Players[e.A].Name;
+                ui.Toast($"{who} banked ${e.B} for the crew");
+                break;
+            }
             case EventKind.DeviceFound:
             {
                 var d = s.Device(e.A);

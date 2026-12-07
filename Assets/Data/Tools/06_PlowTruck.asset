@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Plow truck
   description: 'Drive it: clears 3 tiles wide and pushes the snow ahead.'
   tier: 3
-  price: 1500
+  price: 3000
   currency: 0
   behaviour: 4
   shape: 3
@@ -29,6 +29,7 @@ MonoBehaviour:
   crackSlots: 0
   crackSeconds: 0
   moveSpeedFactor: 1.6
+  wadeDepth: 0
   hold: 1
   icon: {fileID: 21300000, guid: a84dc9a4ae80c7c42b2479f0234b8349, type: 3}
   inHand: {fileID: 21300000, guid: a84dc9a4ae80c7c42b2479f0234b8349, type: 3}

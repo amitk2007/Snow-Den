@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Tall Boots
   description: Wade through snow two layers deep. Deeper drifts are still a wall.
   tier: 1
-  price: 150
+  price: 300
   currency: 0
   behaviour: 13
   shape: 0

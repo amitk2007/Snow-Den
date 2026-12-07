@@ -16,14 +16,22 @@ owner's.
 - Deep snow and ice blocks stop the player (checked through the controller's own movement step), Tall Boots let them
   through depth 2; buildings and props have their colliders after a district loads; footprints stay in the snow;
   ice blocks crack and break; Tall Boots in the shop; Kenney Mini font on every screen.
-- EditMode tests: 20 of 20 pass. Console clean apart from the editor's own "Access version should be odd when
+- Money loop: coins on the start pad, picking up into the pocket, banking at the $, buying the shovel at the SHOP
+  (pocket first, then bank); pockets and collected valuables sync over the network message.
+- Steam: hosting opens a friends-only lobby; the Crew window lists online friends with Invite buttons, the Join page
+  lists friends with Join buttons (no invite was sent: that would message a real friend).
+- Bigger menus (Kenney Blocks title, Kenney Future buttons); tree tops drawn over the player; the shovel turns with
+  the facing; tools reach only the tile in front.
+- EditMode tests: 27 of 27 pass. Console clean apart from the editor's own "Access version should be odd when
   acquiring lock" assert (see below).
 
 ## Not checked yet
 
 - Real keyboard and mouse play: with the editor unfocused, simulated keys reach the editor and not the game, so the
   checks above drove the same `Session` calls the controls make. Walking, aiming and hold-to-use need a person.
-- Hosting and joining (Steam and local network) with two machines; pranks between two players.
+- Hosting and joining (Steam and local network) with two machines; a real Steam invite accepted by a friend; pranks
+  between two players.
+- The save file with pockets and collected valuables (not run here, so the owner's save was not overwritten).
 - Plow truck driving, sled pulling, signal booster cracking, heaters, plow bots, sprinklers in play.
 - Resolutions other than 1920 x 1080.
 - How walls of deep snow feel with real controls: digging a way out of the start area, corridors between houses,

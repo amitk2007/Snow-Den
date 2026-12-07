@@ -39,6 +39,10 @@ filter, no compression. Sounds are synthesised 44.1 kHz mono WAVs; music is thre
 | `Tools/StreetHeaters.png` | Street heaters hack: radiator with heat waves |
 | `Tools/PlowBots.png` | Plow bots hack: small robot with plow |
 | `Tools/Sprinklers.png` | Sprinkler hack: sprinkler head with water |
+| `Loot/Coin.png`, `Banknote.png`, `Wallet.png`, `GoldRing.png` | Valuables in the snow |
+| `Loot/Sparkle.png` | Sparkle over a buried valuable |
+| `Buildings/Bank.png` | Bank: stone front, columns, gold $ on the roof (32 x 40) |
+| `Buildings/Shop.png` | Shop: SHOP sign, striped awning, window and door (32 x 40) |
 | `Devices/Phone.png` | Phone |
 | `Devices/UsbStick.png` | USB stick |
 | `Devices/Laptop.png` | Laptop |
@@ -90,6 +94,7 @@ filter, no compression. Sounds are synthesised 44.1 kHz mono WAVs; music is thre
 | `Sfx/FlameLoop.wav` | Flamethrower roar loop (2 s) |
 | `Sfx/MeltHiss.wav` | Melt hiss (salt, heater, flame) |
 | `Sfx/IceChip.wav` | Ice block chipped (one hit): glassy tick |
+| `Sfx/Coin.wav` | Valuable picked up: two-note retro chime |
 | `Sfx/IceBreak.wav` | Ice block shatters |
 | `Sfx/DigUp.wav` | A device pops out of the snow |
 | `Sfx/Pickup.wav` | Pick up a device |

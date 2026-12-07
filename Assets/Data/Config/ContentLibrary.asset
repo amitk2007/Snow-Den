@@ -99,3 +99,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 59026a8c96e856741903c68242156c91, type: 2}
   - {fileID: 11400000, guid: 4890893dce9084a4b869513ec3806ab0, type: 2}
   - {fileID: 11400000, guid: 33747e3e70e829c4595467abc1536d8a, type: 2}
+  loot:
+  - {fileID: 11400000, guid: f6dc980ab9a8c01438e4a806aa0732de, type: 2}
+  - {fileID: 11400000, guid: e9c26c516ba3e2b47807d9c3cc81d132, type: 2}
+  - {fileID: 11400000, guid: 135fa8c1b858bf3428fd6246b41c7a6e, type: 2}
+  - {fileID: 11400000, guid: b8f5dbacab6ba71478b23c5658e4b037, type: 2}

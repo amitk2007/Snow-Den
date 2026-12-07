@@ -316,6 +316,138 @@ public static class MapImporter
         }
     }
 
+    /// <summary>
+    /// Districts imported before the money loop: puts a Bank and a Shop building on the row above the van's clear pad
+    /// (facing it), and scatters valuables over the district with a few on and next to the pad, so the first find is
+    /// within a step or two of the start. Rerunning replaces what it placed before.
+    /// </summary>
+    [MenuItem("Snow-Den/Add Bank, Shop And Valuables (temporary)")]
+    public static void AddBankShopLoot()
+    {
+        var list = JsonUtility.FromJson<DistrictList>(File.ReadAllText(Path.Combine(MapsFolder, "districts.json")));
+        var library = AssetDatabase.LoadAssetAtPath<ContentLibrary>("Assets/Data/Config/ContentLibrary.asset");
+        var report = new List<string>();
+        for (int n = 0; n < list.districts.Length; n++)
+        {
+            var e = list.districts[n];
+            var def = AssetDatabase.LoadAssetAtPath<DistrictDef>($"{DefFolder}/{n + 1:00}_{e.name}.asset");
+            string scenePath = $"{SceneFolder}/{e.name}.unity";
+            if (def == null || !File.Exists(scenePath)) { report.Add($"{e.name}: missing, skipped"); continue; }
+            int w = def.size.x, h = def.size.y;
+            int vx = Mathf.FloorToInt(def.van.x), vy = Mathf.FloorToInt(def.van.y);
+
+            // The clear pad around the van.
+            int minX = vx, maxX = vx, minY = vy, maxY = vy;
+            for (int y = vy - 4; y <= vy + 4; y++)
+                for (int x = vx - 4; x <= vx + 4; x++)
+                {
+                    if (x < 0 || y < 0 || x >= w || y >= h) continue;
+                    if ((def.flags[y * w + x] & DistrictDef.FlagProtected) == 0) continue;
+                    minX = Mathf.Min(minX, x); maxX = Mathf.Max(maxX, x);
+                    minY = Mathf.Min(minY, y); maxY = Mathf.Max(maxY, y);
+                }
+            int top = maxY + 1;
+            var bankTile = new Vector2Int(minX, top);
+            var shopTile = new Vector2Int(maxX - 1, top);
+
+            var scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Additive);
+            DistrictScene ds = null;
+            Tilemap props = null, canopy = null;
+            foreach (var sceneRoot in scene.GetRootGameObjects())
+            {
+                if (sceneRoot.TryGetComponent(out DistrictScene found)) ds = found;
+                foreach (var tm in sceneRoot.GetComponentsInChildren<Tilemap>(true))
+                {
+                    if (tm.name == "Props") props = tm;
+                    if (tm.name == CanopyName) canopy = tm;
+                }
+            }
+            if (ds == null) { report.Add($"{e.name}: no DistrictScene"); EditorSceneManager.CloseScene(scene, true); continue; }
+
+            foreach (var b in new[] { bankTile, shopTile })
+            {
+                for (int y = b.y; y < b.y + 2; y++)
+                    for (int x = b.x; x < b.x + 2; x++)
+                    {
+                        if (x < 0 || y < 0 || x >= w || y >= h) continue;
+                        int i = y * w + x;
+                        def.flags[i] = DistrictDef.FlagSolid;
+                        def.startDepth[i] = 0;
+                    }
+                // Props and tree tops under or just above the building go.
+                for (int y = b.y; y < b.y + 3; y++)
+                    for (int x = b.x; x < b.x + 2; x++)
+                    {
+                        props?.SetTile(new Vector3Int(x, y, 0), null);
+                        canopy?.SetTile(new Vector3Int(x, y, 0), null);
+                    }
+            }
+
+            if (ds.bank != null) UnityEngine.Object.DestroyImmediate(ds.bank.gameObject);
+            if (ds.shop != null) UnityEngine.Object.DestroyImmediate(ds.shop.gameObject);
+            ds.bank = Place("Assets/Prefabs/World/Bank.prefab", ds.transform, new Vector3(bankTile.x + 1f, bankTile.y, 0)).transform;
+            ds.shop = Place("Assets/Prefabs/World/Shop.prefab", ds.transform, new Vector3(shopTile.x + 1f, shopTile.y, 0)).transform;
+            def.hasBank = true;
+            def.bank = new Vector2(bankTile.x + 1f, top - 0.6f);
+            def.hasShop = true;
+            def.shop = new Vector2(shopTile.x + 1f, top - 0.6f);
+
+            int placed = PlaceLoot(def, library, n, minX, maxX, minY, maxY, vx, vy);
+            EditorUtility.SetDirty(def);
+            EditorUtility.SetDirty(ds);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            EditorSceneManager.CloseScene(scene, true);
+            report.Add($"{e.name}: bank {bankTile}, shop {shopTile}, {placed} valuables");
+        }
+        AssetDatabase.SaveAssets();
+        Debug.Log("Bank, shop and valuables: " + string.Join(", ", report));
+    }
+
+    static int PlaceLoot(DistrictDef def, ContentLibrary library, int index, int minX, int maxX, int minY, int maxY, int vx, int vy)
+    {
+        def.loot.Clear();
+        if (library.loot.Count == 0) return 0;
+        int w = def.size.x, h = def.size.y;
+        var rnd = new System.Random(1000 + index * 17);
+        var taken = new HashSet<Vector2Int>();
+        bool Free(int x, int y) => x >= 0 && y >= 0 && x < w && y < h &&
+                                   (def.flags[y * w + x] & (DistrictDef.FlagSolid | DistrictDef.FlagIceBlock)) == 0 &&
+                                   !taken.Contains(new Vector2Int(x, y));
+        void Add(LootDef kind, int x, int y)
+        {
+            def.loot.Add(new DistrictDef.LootSpot { kind = kind, tile = new Vector2Int(x, y) });
+            taken.Add(new Vector2Int(x, y));
+        }
+        var coin = library.loot[0];
+        var note = library.loot.Count > 1 ? library.loot[1] : coin;
+
+        // Right at the start: two coins on the clear pad, a banknote and a coin just past its edge.
+        var padSpots = new[] { new Vector2Int(minX, minY), new Vector2Int(maxX, minY + 1) };
+        foreach (var p in padSpots) if (Free(p.x, p.y) && (p.x != vx || p.y != vy)) Add(coin, p.x, p.y);
+        var edge = new[] { new Vector2Int(maxX + 1, minY), new Vector2Int(minX + 1, minY - 1) };
+        if (Free(edge[0].x, edge[0].y)) Add(note, edge[0].x, edge[0].y);
+        if (Free(edge[1].x, edge[1].y)) Add(coin, edge[1].x, edge[1].y);
+
+        // The rest spread over the district by weight, at least two tiles apart.
+        float total = 0;
+        foreach (var l in library.loot) total += l.weight;
+        int want = 70 + index * 12; // TUNE: valuables per district (Suburb 70, Data Center 130)
+        for (int tries = 0; def.loot.Count < want && tries < want * 60; tries++)
+        {
+            int x = rnd.Next(1, w - 1), y = rnd.Next(1, h - 1);
+            if (!Free(x, y)) continue;
+            bool crowded = false;
+            foreach (var t in taken) if (Mathf.Abs(t.x - x) <= 1 && Mathf.Abs(t.y - y) <= 1) { crowded = true; break; }
+            if (crowded) continue;
+            float pick = (float)rnd.NextDouble() * total;
+            LootDef kind = library.loot[library.loot.Count - 1];
+            foreach (var l in library.loot) { if (pick < l.weight) { kind = l; break; } pick -= l.weight; }
+            Add(kind, x, y);
+        }
+        return def.loot.Count;
+    }
+
     const string CanopyName = "Canopy";
     const int CanopyOrder = 100; // above players, snow and props; below the HUD
 

@@ -8,9 +8,12 @@ public static class VanScreens
     public static void Shop(UiKit kit, RectTransform list, Session session)
     {
         var s = session.State;
+        int me = session.LocalId;
+        int spendable = s.Spendable(me);
         var head = kit.Row(list, 16, TextAnchor.MiddleLeft);
-        kit.Label(head, $"Cash {UiKit.Money(s.Cash)}", 26, kit.cashColour, TextAnchor.MiddleLeft, 260);
-        kit.Label(head, $"Data {UiKit.Money(s.Data)}", 26, kit.dataColour, TextAnchor.MiddleLeft, 260);
+        kit.Label(head, $"Pocket ${UiKit.Money(s.Players[me].Pocket)}", 26, kit.cashColour, TextAnchor.MiddleLeft, 340);
+        kit.Label(head, $"Bank ${UiKit.Money(s.Cash)}", 26, kit.cashColour, TextAnchor.MiddleLeft, 340);
+        kit.Label(head, $"Data {UiKit.Money(s.Data)}", 26, kit.dataColour, TextAnchor.MiddleLeft, 300);
         for (int tier = 0; tier <= 3; tier++)
         {
             string[] names = { "Start", "Early", "Mid", "Late" };
@@ -32,8 +35,8 @@ public static class VanScreens
                     continue;
                 }
                 bool cash = t.currency == Currency.Cash;
-                bool afford = cash ? s.Cash >= t.price : s.Data >= t.price;
-                var b = kit.Button(row, $"Buy {UiKit.Money(t.price)} {(cash ? "cash" : "data")}", () => session.Buy(id), 300);
+                bool afford = cash ? spendable >= t.price : s.Data >= t.price;
+                var b = kit.Button(row, cash ? $"Buy ${UiKit.Money(t.price)}" : $"Buy {UiKit.Money(t.price)} data", () => session.Buy(id), 300);
                 b.Interactable = afford;
                 b.Label.color = !afford ? new Color(0.35f, 0.38f, 0.48f) : cash ? kit.cashColour : kit.dataColour;
             }

@@ -68,6 +68,22 @@ namespace Core
     }
 
     /// <summary>Everything the host needs to start a district.</summary>
+    /// <summary>A valuable lying in the snow at the start of a district.</summary>
+    public struct LootSpawn
+    {
+        public int Kind;
+        public int X;
+        public int Y;
+    }
+
+    /// <summary>A kind of valuable (coin, banknote, wallet...): what it is worth.</summary>
+    public sealed class LootSpec
+    {
+        public int Id;
+        public string Name;
+        public int Value;
+    }
+
     public sealed class DistrictSpec
     {
         public int Index;
@@ -89,6 +105,13 @@ namespace Core
         public bool HasWeatherMachine;
         public float MachineX;
         public float MachineY;
+        public List<LootSpawn> Loot = new List<LootSpawn>();
+        public bool HasBank;
+        public float BankX;
+        public float BankY;
+        public bool HasShop;
+        public float ShopX;
+        public float ShopY;
     }
 
     /// <summary>Game-rule numbers the Core needs, copied from GameConfig.</summary>
@@ -123,6 +146,8 @@ namespace Core
         public float MaxPlayerSpeed = 12f;
         public int BaseWadeDepth = 1;
         public int IceBlockHits = 6;
+        public float LootPickupRange = 0.8f;
+        public float BankRange = 1.5f;
     }
 
     /// <summary>The full game content: tools, devices, districts and rule numbers.</summary>
@@ -132,6 +157,7 @@ namespace Core
         public List<ToolSpec> Tools = new List<ToolSpec>();
         public List<DeviceSpec> Devices = new List<DeviceSpec>();
         public List<DistrictSpec> Districts = new List<DistrictSpec>();
+        public List<LootSpec> Loot = new List<LootSpec>();
         public int FileCount;
     }
 }

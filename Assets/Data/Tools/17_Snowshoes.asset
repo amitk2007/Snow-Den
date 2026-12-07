@@ -16,7 +16,7 @@ MonoBehaviour:
   description: Walk on top of snow three layers deep. Only the biggest drifts stop
     you.
   tier: 2
-  price: 700
+  price: 1400
   currency: 0
   behaviour: 13
   shape: 0

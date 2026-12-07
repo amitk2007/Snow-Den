@@ -34,7 +34,18 @@ namespace Core
         public float FrozenLeft;
         public readonly Dictionary<int, float> ToolReadyAt = new Dictionary<int, float>();
         public float SnowballReadyAt;
+        /// <summary>Cash this player picked up and has not banked yet: only they can spend it.</summary>
+        public int Pocket;
         public readonly Dictionary<int, float> PrankReadyAt = new Dictionary<int, float>(); // key = prank * 8 + target
+    }
+
+    /// <summary>A valuable in the current district; picked up by walking over it, into that player's pocket.</summary>
+    public sealed class LootState
+    {
+        public int Kind;
+        public float X;
+        public float Y;
+        public bool Taken;
     }
 
     public sealed class BotState
@@ -77,6 +88,8 @@ namespace Core
         Sprinkler,       // X, Y = tile
         Ending,          // A = choice (0 = off, 1 = aim elsewhere)
         IceChipped,      // X, Y = tile; A = player; B = 1 when the block broke
+        LootPicked,      // A = player, B = value, C = kind, X, Y = where
+        Banked,          // A = player, B = amount
     }
 
     public struct GameEvent
@@ -104,6 +117,7 @@ namespace Core
         public int District = -1;
         public SnowGrid Grid;
         public readonly List<DeviceState> Devices = new List<DeviceState>();
+        public readonly List<LootState> Loot = new List<LootState>();
         public readonly PlayerState[] Players = new PlayerState[MaxPlayers];
         public int KeysFound;
         public bool GateOpen;
@@ -137,6 +151,9 @@ namespace Core
         }
 
         public void Changed() => Version++;
+
+        /// <summary>Cash a player can spend: the crew's bank plus their own pocket.</summary>
+        public int Spendable(int id) => Cash + (id >= 0 && id < MaxPlayers ? Players[id].Pocket : 0);
 
         public DeviceState Device(int id)
         {

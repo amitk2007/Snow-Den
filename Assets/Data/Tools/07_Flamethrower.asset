@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Flamethrower
   description: A 5-tile cone that clears to the ground at once and thaws devices.
   tier: 3
-  price: 2000
+  price: 4000
   currency: 0
   behaviour: 5
   shape: 2
@@ -29,6 +29,7 @@ MonoBehaviour:
   crackSlots: 0
   crackSeconds: 0
   moveSpeedFactor: 0.9
+  wadeDepth: 0
   hold: 1
   icon: {fileID: 21300000, guid: 79b68bae9a33b4e4697fd9b9d3f3e1c3, type: 3}
   inHand: {fileID: 21300000, guid: 79b68bae9a33b4e4697fd9b9d3f3e1c3, type: 3}

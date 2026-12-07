@@ -231,10 +231,18 @@ public class PlayerController : MonoBehaviour
             session.Pickup();
             return;
         }
-        if (nearVan)
+        switch (Host.NearestStation(s, me))
         {
-            ui.OpenVan();
-            return;
+            case Host.Station.Bank:
+                if (me.Pocket > 0) session.Bank();
+                else ui.Toast("Your pocket is empty. Pick up coins and valuables in the snow.");
+                return;
+            case Host.Station.Shop:
+                ui.OpenShop();
+                return;
+            case Host.Station.Van:
+                ui.OpenVan();
+                return;
         }
         if (spec.HasWeatherMachine && Near(me, spec.MachineX, spec.MachineY, 3f))
         {

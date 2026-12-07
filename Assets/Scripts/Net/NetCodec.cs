@@ -23,6 +23,7 @@ public static class Msg
 public enum RequestKind : byte
 {
     UseTool, SelectTool, Pickup, Drop, Deposit, Buy, ActivateHack, Sprinkler, Travel, Prank, Struggle, Ending, Pranks,
+    Bank,
 }
 
 /// <summary>Writes and reads the game state for the network. The host's state is the truth; clients mirror it.</summary>
@@ -57,6 +58,7 @@ public static class NetCodec
             w.Write(p.StuckLeft);
             w.Write(p.FrozenLeft);
             w.Write(p.ScrambleLeft);
+            w.Write(p.Pocket);
             w.Write((byte)p.Carry.Count);
             foreach (var c in p.Carry) w.Write(c);
         }
@@ -75,6 +77,11 @@ public static class NetCodec
             w.Write((short)d.File);
             w.Write(d.Thawed);
         }
+
+        var taken = new bool[s.Loot.Count];
+        for (int i = 0; i < taken.Length; i++) taken[i] = s.Loot[i].Taken;
+        w.Write((short)taken.Length);
+        WriteBits(w, taken);
 
         w.Write((byte)s.Bots.Count);
         foreach (var b in s.Bots) { w.Write(b.X); w.Write(b.Y); }
@@ -114,6 +121,7 @@ public static class NetCodec
             p.StuckLeft = r.ReadSingle();
             p.FrozenLeft = r.ReadSingle();
             p.ScrambleLeft = r.ReadSingle();
+            p.Pocket = r.ReadInt32();
             int n = r.ReadByte();
             p.Carry.Clear();
             for (int k = 0; k < n; k++) p.Carry.Add(r.ReadInt32());
@@ -136,6 +144,10 @@ public static class NetCodec
             d.File = r.ReadInt16();
             d.Thawed = r.ReadBoolean();
         }
+
+        var lootTaken = new bool[r.ReadInt16()];
+        ReadBits(r, lootTaken);
+        for (int i = 0; i < lootTaken.Length && i < s.Loot.Count; i++) s.Loot[i].Taken = lootTaken[i];
 
         int bots = r.ReadByte();
         s.Bots.Clear();

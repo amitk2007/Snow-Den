@@ -128,7 +128,28 @@ public class UiRoot : MonoBehaviour
 
     // ------------------------------------------------------------------ van
 
-    public void OpenVan() => OpenVanTab(0);
+    /// <summary>The van holds files and hacks; tools are bought at the Shop building (the van keeps a shop tab only
+    /// in a district without one).</summary>
+    public void OpenVan() => OpenVanTab(HasShopBuilding ? 1 : 0);
+
+    static bool HasShopBuilding => Session.Current?.State?.DistrictSpec?.HasShop ?? false;
+
+    /// <summary>The Shop building: every tool for sale.</summary>
+    public void OpenShop()
+    {
+        var session = Session.Current;
+        OpenModal("Shop", 1300, 900, body =>
+        {
+            kit.Label(body, "Pay from your pocket first, then from the crew's bank. Everything you buy is for the whole crew.", 20, kit.mutedColour, TextAnchor.MiddleCenter);
+            var content = kit.List(body, 1240, 680);
+            refresh = () =>
+            {
+                UiKit.Clear(content);
+                VanScreens.Shop(kit, content, session);
+            };
+            refreshVersion = -1;
+        });
+    }
 
     void OpenVanTab(int tab)
     {
@@ -137,7 +158,7 @@ public class UiRoot : MonoBehaviour
         OpenModal("The van", 1300, 860, body =>
         {
             var tabs = kit.Row(body, 8, TextAnchor.MiddleCenter);
-            kit.Button(tabs, tab == 0 ? "> Shop <" : "Shop", () => OpenVanTab(0), 240);
+            if (!HasShopBuilding) kit.Button(tabs, tab == 0 ? "> Shop <" : "Shop", () => OpenVanTab(0), 240);
             kit.Button(tabs, tab == 1 ? "> Files <" : "Files", () => OpenVanTab(1), 240);
             kit.Button(tabs, tab == 2 ? "> Hacks <" : "Hacks", () => OpenVanTab(2), 240);
             var content = kit.List(body, 1240, 640);

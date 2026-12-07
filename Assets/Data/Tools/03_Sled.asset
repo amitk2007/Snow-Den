@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Sled
   description: Carry four devices at once. Pull it behind you.
   tier: 1
-  price: 120
+  price: 240
   currency: 0
   behaviour: 1
   shape: 0
@@ -29,6 +29,7 @@ MonoBehaviour:
   crackSlots: 0
   crackSeconds: 0
   moveSpeedFactor: 1
+  wadeDepth: 0
   hold: 0
   icon: {fileID: 21300000, guid: a89bb38c4d50cdc459776bbb7aa46fb5, type: 3}
   inHand: {fileID: 21300000, guid: a89bb38c4d50cdc459776bbb7aa46fb5, type: 3}

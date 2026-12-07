@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Salt spreader
   description: Salted tiles melt one layer every few seconds until clear.
   tier: 2
-  price: 550
+  price: 1100
   currency: 0
   behaviour: 3
   shape: 3
@@ -29,6 +29,7 @@ MonoBehaviour:
   crackSlots: 0
   crackSeconds: 0
   moveSpeedFactor: 1
+  wadeDepth: 0
   hold: 0
   icon: {fileID: 21300000, guid: c33c254c09d11c24980dd3748ace9e4e, type: 3}
   inHand: {fileID: 21300000, guid: c33c254c09d11c24980dd3748ace9e4e, type: 3}

@@ -11,6 +11,7 @@ public class AudioLibrary : ScriptableObject
     public AudioClip meltHiss;
     public AudioClip iceChip;
     public AudioClip iceBreak;
+    public AudioClip coin;
 
     [Header("Devices")]
     public AudioClip digUp;

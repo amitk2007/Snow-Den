@@ -55,6 +55,10 @@ namespace Core
                 s.Devices.Add(d);
             }
 
+            s.Loot.Clear();
+            foreach (var l in spec.Loot)
+                s.Loot.Add(new LootState { Kind = l.Kind, X = l.X + 0.5f, Y = l.Y + 0.5f });
+
             s.KeysFound = 0;
             s.GateOpen = spec.KeysNeeded == 0 && !spec.HasWeatherMachine;
             s.ClearBonusPaid = false;
@@ -65,8 +69,7 @@ namespace Core
             s.IceLeft.Clear();
             foreach (var p in s.Players)
             {
-                p.X = spec.VanX + p.Id * 0.6f - 0.9f;
-                p.Y = spec.VanY - 1.5f;
+                Spawn(spec, p);
                 p.Driving = false;
             }
             s.Changed();
@@ -80,20 +83,32 @@ namespace Core
             p.Active = true;
             p.Name = name ?? "";
             var spec = s.DistrictSpec;
-            if (spec != null)
-            {
-                p.X = spec.VanX + id * 0.6f - 0.9f;
-                p.Y = spec.VanY - 1.5f;
-            }
+            if (spec != null) Spawn(spec, p);
             p.Tool = FirstOwnedDigTool(s);
             s.Changed();
             return true;
+        }
+
+        /// <summary>Where a player starts in a district: next to the van, or between the bank and shop when there are
+        /// both, so they are in view from the first second.</summary>
+        static void Spawn(DistrictSpec spec, PlayerState p)
+        {
+            p.X = spec.VanX + p.Id * 0.6f - 0.9f;
+            p.Y = spec.VanY - 1.5f;
+            if (spec.HasBank && spec.HasShop)
+            {
+                p.X = (spec.BankX + spec.ShopX) * 0.5f + p.Id * 0.6f - 0.9f;
+                p.Y = Math.Min(spec.BankY, spec.ShopY) - 0.3f;
+            }
         }
 
         public static void RemovePlayer(GameState s, int id)
         {
             var p = s.Players[id];
             DropAll(s, p);
+            // Nobody loses money by leaving: an unbanked pocket goes to the crew's bank.
+            s.Cash += p.Pocket;
+            p.Pocket = 0;
             p.Active = false;
             s.Changed();
         }
@@ -359,14 +374,25 @@ namespace Core
             return true;
         }
 
-        public static bool Buy(GameState s, int tool)
+        public static bool Buy(GameState s, int tool) => Buy(s, -1, tool);
+
+        /// <summary>
+        /// Buys a tool for the crew. Cash comes from the buyer's own pocket first, then from the crew's bank.
+        /// </summary>
+        public static bool Buy(GameState s, int buyer, int tool)
         {
             if (tool < 0 || tool >= s.Owned.Length || s.Owned[tool]) return false;
             var t = s.Content.Tools[tool];
             if (t.Currency == Currency.Cash)
             {
-                if (s.Cash < t.Price) return false;
-                s.Cash -= t.Price;
+                if (s.Spendable(buyer) < t.Price) return false;
+                int fromPocket = 0;
+                if (buyer >= 0 && buyer < GameState.MaxPlayers)
+                {
+                    fromPocket = Math.Min(s.Players[buyer].Pocket, t.Price);
+                    s.Players[buyer].Pocket -= fromPocket;
+                }
+                s.Cash -= t.Price - fromPocket;
             }
             else
             {
@@ -541,6 +567,7 @@ namespace Core
             s.Time += dt;
             if (s.Grid == null) return;
             TickPlayers(s, dt);
+            TickLoot(s);
             TickBoosters(s);
             TickCracking(s, dt);
             TickSalt(s, dt);
@@ -562,6 +589,80 @@ namespace Core
                 bool now = p.StuckLeft > 0 || p.FrozenLeft > 0 || p.ScrambleLeft > 0;
                 if (was != now) s.Changed();
             }
+        }
+
+        // Walking over a valuable picks it up, once the snow on it is shallow enough to wade into.
+        static void TickLoot(GameState s)
+        {
+            if (s.Loot.Count == 0) return;
+            float range = s.Rules.LootPickupRange;
+            int wade = s.WadeDepth;
+            foreach (var p in s.Players)
+            {
+                if (!p.Active || p.StuckLeft > 0) continue;
+                foreach (var l in s.Loot)
+                {
+                    if (l.Taken) continue;
+                    float dx = l.X - p.X, dy = l.Y - p.Y;
+                    if (dx * dx + dy * dy > range * range) continue;
+                    if (s.Grid.Get((int)Math.Floor(l.X), (int)Math.Floor(l.Y)) > wade) continue;
+                    l.Taken = true;
+                    int value = l.Kind >= 0 && l.Kind < s.Content.Loot.Count ? s.Content.Loot[l.Kind].Value : 0;
+                    p.Pocket += value;
+                    s.Changed();
+                    s.Emit(EventKind.LootPicked, p.Id, value, l.Kind, l.X, l.Y);
+                }
+            }
+        }
+
+        public static bool NearBank(GameState s, PlayerState p)
+        {
+            var spec = s.DistrictSpec;
+            if (spec == null || !spec.HasBank) return false;
+            float dx = p.X - spec.BankX, dy = p.Y - spec.BankY;
+            return dx * dx + dy * dy <= s.Rules.BankRange * s.Rules.BankRange;
+        }
+
+        public static bool NearShop(GameState s, PlayerState p)
+        {
+            var spec = s.DistrictSpec;
+            if (spec == null || !spec.HasShop) return false;
+            float dx = p.X - spec.ShopX, dy = p.Y - spec.ShopY;
+            return dx * dx + dy * dy <= s.Rules.BankRange * s.Rules.BankRange;
+        }
+
+        public enum Station { None, Van, Bank, Shop }
+
+        /// <summary>The closest of the van, bank and shop the player is in reach of (they stand close together).</summary>
+        public static Station NearestStation(GameState s, PlayerState p)
+        {
+            var spec = s.DistrictSpec;
+            if (spec == null) return Station.None;
+            var best = Station.None;
+            float bestDist = float.MaxValue;
+            void Try(Station st, bool has, float x, float y, float range)
+            {
+                if (!has) return;
+                float dx = p.X - x, dy = p.Y - y, d = dx * dx + dy * dy;
+                if (d <= range * range && d < bestDist) { bestDist = d; best = st; }
+            }
+            Try(Station.Van, true, spec.VanX, spec.VanY, s.Rules.VanRange);
+            Try(Station.Bank, spec.HasBank, spec.BankX, spec.BankY, s.Rules.BankRange);
+            Try(Station.Shop, spec.HasShop, spec.ShopX, spec.ShopY, s.Rules.BankRange);
+            return best;
+        }
+
+        /// <summary>Puts a player's pocket into the crew's bank, so everyone can spend it.</summary>
+        public static bool Bank(GameState s, int id)
+        {
+            var p = s.Players[id];
+            if (!p.Active || p.Pocket <= 0 || !NearBank(s, p)) return false;
+            int amount = p.Pocket;
+            s.Cash += amount;
+            p.Pocket = 0;
+            s.Changed();
+            s.Emit(EventKind.Banked, id, amount);
+            return true;
         }
 
         static void TickBoosters(GameState s)

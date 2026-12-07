@@ -29,6 +29,10 @@ public class GameConfig : ScriptableObject
     public int reSnowMax = 2; // TUNE
     [Tooltip("Hits an ice block takes to break (most 7). The flamethrower melts one at once.")]
     [Range(1, 7)] public int iceBlockHits = 6; // TUNE
+    [Tooltip("How close (tiles) a player walks to a valuable to pick it up.")]
+    [Min(0.1f)] public float lootPickupRange = 0.8f; // TUNE
+    [Tooltip("How close (tiles) to the bank or shop spot E banks the pocket or opens the shop.")]
+    [Min(0.5f)] public float bankRange = 1.5f; // TUNE
     [Tooltip("Cash paid once when a district reaches 100% cleared.")]
     public int clearBonusCash = 100; // TUNE
 
@@ -88,6 +92,7 @@ public class GameConfig : ScriptableObject
             RingtoneCooldown = ringtoneCooldown, RingtoneSeconds = ringtoneSeconds, ScrambleCooldown = scrambleCooldown,
             ScrambleSeconds = scrambleSeconds, MaxPlayerSpeed = Mathf.Max(playerWalkSpeed, iceSlideSpeed) * 3f,
             BaseWadeDepth = baseWadeDepth, IceBlockHits = iceBlockHits,
+            LootPickupRange = lootPickupRange, BankRange = bankRange,
         };
     }
 }

@@ -69,6 +69,25 @@ B = salt, A = ice block hit points x 36), and hands it to the `Snow-Den/Snow Lay
 - Network and save: a tile packs into one byte, bits 0-2 depth, bits 3-5 ice block hit points, bit 6 ice, bit 7 salt
   (older saves load unchanged, depth never used bit 3).
 
+## Money: valuables, pockets, bank, shop
+
+- `DistrictDef.loot` lists valuables (`LootDef`: name, value, sprite). `Host.StartDistrict` turns them into
+  `GameState.Loot`; `Host.TickLoot` gives one to a player who walks within `lootPickupRange` once the snow on it is no
+  deeper than the wade depth. The value goes to `PlayerState.Pocket`.
+- `Host.Bank` (E at the bank spot) moves the pocket into `GameState.Cash`, the crew's bank. `Host.Buy(s, buyer, tool)`
+  spends the buyer's pocket first, then the bank. Leaving the game banks the pocket. Device payouts go to the bank.
+- The bank and shop are prefabs (`Assets/Prefabs/World/Bank.prefab`, `Shop.prefab`) in each district scene
+  (`DistrictScene.bank`, `.shop`); their spots are `DistrictDef.bank` and `.shop`. `Host.NearestStation` picks the
+  closest of van, bank and shop for E and the prompt.
+- `LootView` (Game scene, "Valuables") shows one `Loot` prefab per valuable: the item, bobbing, when reachable; a
+  sparkle when buried deeper. Pockets and taken flags are in the network state and the save file.
+
+## Steam crew
+
+- `SteamService` hosts a friends-only lobby; `CrewWindow` lists online friends (`SteamFriends`) with Invite
+  (`InviteUserToLobby`, no overlay needed) or Join (the friend's lobby from `GetFriendGamePlayed`). A game started from
+  an invite joins through `+connect_lobby`.
+
 ## Districts and maps
 
 - Each district is an additive scene in `Assets/Scenes/Districts/` with a `DistrictScene` root: a `Grid` with the

@@ -41,7 +41,7 @@ The game is one hand-built town of six districts, finished in four to six hours 
 
 **In scope**
 
-- Co-op only, 1-4 players, one shared wallet for cash and data.
+- Co-op only, 1-4 players, one shared bank for cash and data; cash a player picks up stays in their pocket until they bank it (owner, 2026-12-08).
 - Six districts, each a single tile map of roughly 96 x 96 tiles.
 - Four tiers of snow tools and four tiers of tech tools.
 - About 90 device finds with readable joke files, and one ending.
@@ -52,7 +52,7 @@ The game is one hand-built town of six districts, finished in four to six hours 
 **Out of scope (do not build)**
 
 - Traffic, cars with AI, traffic lights, or any road simulation.
-- Competitive mode, separate wallets, or stealing money.
+- Competitive mode, stealing money, or wallets that can never be shared (pockets are always bankable).
 - Anything shared with the other snow game: no shared code, assets, world or accounts.
 - Procedural maps, falling-snow simulation that refills cleared areas, NPC schedules.
 - Voice chat, dedicated servers, matchmaking with strangers.

@@ -24,6 +24,13 @@ public class DistrictDef : ScriptableObject
         public FileDef file;
     }
 
+    [Serializable]
+    public struct LootSpot
+    {
+        public LootDef kind;
+        public Vector2Int tile;
+    }
+
     public string displayName = "District";
     [Tooltip("Scene loaded on top of the Game scene for this district.")]
     public string sceneName = "";
@@ -37,10 +44,18 @@ public class DistrictDef : ScriptableObject
     public int keysNeeded = 2; // TUNE
     public bool hasWeatherMachine;
     public Vector2 machine;
+    [Tooltip("Valuables lying in the snow at the start; picked up by walking over them.")]
+    public List<LootSpot> loot = new List<LootSpot>();
+    public bool hasBank;
+    [Tooltip("Where players stand to bank their pocket (in front of the bank building).")]
+    public Vector2 bank;
+    public bool hasShop;
+    [Tooltip("Where players stand to open the shop (in front of the shop building).")]
+    public Vector2 shop;
     public AudioClip music;
     [TextArea] public string intro = "";
 
-    public DistrictSpec ToSpec(int index, Func<DeviceDef, int> deviceIndex, Func<FileDef, int> fileIndex)
+    public DistrictSpec ToSpec(int index, Func<DeviceDef, int> deviceIndex, Func<FileDef, int> fileIndex, Func<LootDef, int> lootIndex = null)
     {
         int n = size.x * size.y;
         var spec = new DistrictSpec
@@ -50,6 +65,7 @@ public class DistrictDef : ScriptableObject
             IceBlock = new bool[n],
             VanX = van.x, VanY = van.y, GateX = gate.x, GateY = gate.y, KeysNeeded = keysNeeded,
             HasWeatherMachine = hasWeatherMachine, MachineX = machine.x, MachineY = machine.y,
+            HasBank = hasBank, BankX = bank.x, BankY = bank.y, HasShop = hasShop, ShopX = shop.x, ShopY = shop.y,
         };
         for (int i = 0; i < n; i++)
         {
@@ -69,6 +85,12 @@ public class DistrictDef : ScriptableObject
             });
         }
         foreach (var s in sprinklers) spec.Sprinklers.Add(new GridPos(s.x, s.y));
+        if (lootIndex != null)
+            foreach (var l in loot)
+            {
+                int kind = l.kind != null ? lootIndex(l.kind) : -1;
+                if (kind >= 0) spec.Loot.Add(new LootSpawn { Kind = kind, X = l.tile.x, Y = l.tile.y });
+            }
         return spec;
     }
 }

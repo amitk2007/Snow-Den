@@ -8,4 +8,6 @@ public class DistrictScene : MonoBehaviour
     public Transform van;
     public Transform machine;
     public Transform[] sprinklers;
+    public Transform bank;
+    public Transform shop;
 }
