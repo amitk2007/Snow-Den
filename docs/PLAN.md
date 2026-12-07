@@ -326,6 +326,9 @@ Assets/
   Scenes/          Boot, MainMenu, Game, and one scene per district (District_Suburb, ...) loaded additively.
   Scripts/
     Core/          Pure C# rules: SnowGrid, tool shapes, economy, gates, save format. No UnityEngine, no network types.
+    Boot/          The boot holder (GameBoot) and GameAssets.
+    Config/        GameConfig and the per-item data asset types.
+    Input/         GameInput, the static wrapper over the runtime copy of the input actions.
     Net/           Transport interface, Steam and local transports, messages, lobby, host "apply" layer.
     Gameplay/      One folder per feature: Player, Tools, Carrying, Van, Devices, Pranks.
     World/         District loading, snow view, Y-sort helpers.

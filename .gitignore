@@ -1,0 +1,60 @@
+# Unity generated
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Art and sound packs come from the Asset Store / downloads on each PC (see docs/asset-intake-checklist.md)
+/[Aa]ssets/ThirdParty/
+/[Aa]ssets/ThirdParty.meta
+
+# Asset Store tools
+/[Aa]ssets/AssetStoreTools*
+
+# IDE and solution files
+.vs/
+.vscode/
+.idea/
+.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# Crash reports and builds
+sysinfo.txt
+crashlytics-build.properties
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+# Steam: the test App ID file Steamworks.NET writes for the editor; never committed or shipped
+steam_appid.txt
+
+# Secrets stay outside the repo
+.env
+*.keystore
+
+# OS
+.DS_Store
+Thumbs.db

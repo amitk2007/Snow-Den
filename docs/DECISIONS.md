@@ -3,6 +3,14 @@
 Every owner decision for Snow-Den, with the date, the owner's words and the reason. Newest first. These override
 `docs/PLAN.md` where they differ. Design decisions made while planning are in the Decisions log in `docs/PLAN.md`.
 
+## 2026-12-07 · Plan approved, milestone 0 started
+
+| Topic | Owner's answer / call | What it means | Why |
+|---|---|---|---|
+| Plan | "Start implementing the plan" | The updated `docs/PLAN.md` and Claude's calls below are approved; milestone 0 starts. | |
+| Editor version (Claude's call) | Unity 6000.4.0f1 | The project uses the Unity 6 editor already installed on the owner's PC instead of downloading a 6.3 LTS editor. Move to the next LTS when one is installed. | Unity 6 is what the guidelines require; installing another editor costs gigabytes and time for no gain at this stage. |
+| Project location (Claude's call) | Created by the Unity CLI in a scratch folder, then moved into the repo | The CLI refuses an existing folder; the move keeps the repo's history and docs. | |
+
 ## 2026-12-07 · Planning against the Unity guidelines
 
 The plan says the team's Unity guidelines win on Unity matters. These are the owner's answers where the plan and the
@@ -19,7 +27,7 @@ guidelines disagreed, plus project setup.
 | Project | Claude creates it | Claude creates a Unity 6 project with the Universal 2D (URP) template in this folder and adds the Pipeline package; the owner opens it once so the MCP connects. | Guidelines `10` step 1. |
 | Plan home | Repo is master | Superseded by the Repo answer above: the repo is the only home. | |
 
-### Claude's calls in the updated plan (waiting for the owner's OK on the plan)
+### Claude's calls in the updated plan (approved with the plan)
 
 | Topic | Call | Why |
 |---|---|---|
