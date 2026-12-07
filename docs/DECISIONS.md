@@ -1,0 +1,20 @@
+# Decisions
+
+Every owner decision for Snow-Den, with the date, the owner's words and the reason. Newest first. These override
+`docs/PLAN.md` where they differ. Design decisions made while planning are in the Decisions log in `docs/PLAN.md`.
+
+## 2026-12-07 · Planning against the Unity guidelines
+
+The plan says the team's Unity guidelines win on Unity matters. These are the owner's answers where the plan and the
+guidelines disagreed, plus project setup.
+
+| Topic | Owner's answer | What it means | Why |
+|---|---|---|---|
+| Repo | "Everything should be in one place, including the plan, copy it. The repo is https://github.com/amitk2007/Snow-Den" | This repo is the one home for the plan, the decisions and the game. `docs/PLAN.md` is a copy of the planning doc; the doc is no longer the source of truth. | One place to look, for the owner and every session. |
+| Maps | One-off importer | Claude draws each district as PNG layers; a temporary importer turns them into Unity Tilemaps (ground, snow depth, objects) once. After the owner approves the result, the importer is deleted and the tilemaps are hand-owned. | Keeps the speed of text-made maps while following guidelines `03` (no rebuilders; generators are temporary). |
+| Autonomy | Full autonomy | Claude creates and changes anything in the project without asking per write. Claude still stops for the plan's list: money, accounts, anything public, scope. | Owner's choice: keep the work moving. Replaces `01` › Ask first for this game. |
+| Imports | Registry yes, packs no | Claude adds Unity registry packages (Input System, 2D Pixel Perfect, Test Framework) and Steamworks.NET by git URL. The owner gets and imports Asset Store and downloaded art and sound packs. | Packs use the owner's account and licences. |
+| Art | "Pack first any size up to 32x32" | Search ready packs first and write `docs/asset-intake-checklist.md`; the owner picks. Tile and character size follow the chosen pack, up to 32 x 32. The plan's 16 x 16 tiles, 16 x 24 characters and 320 x 180 camera change to fit. AI art only fills gaps. | Guidelines `02`/`03`: a game planned around packs that exist gets built. |
+| Controls | Follow guidelines | Keyboard and mouse only, with key rebinding saved as overrides, and on-screen hints showing the current key. Gamepad support and the Steam Deck check move to an after-launch list. | Guidelines `12`; gamepad was already on the plan's cut list. |
+| Project | Claude creates it | Claude creates a Unity 6 project with the Universal 2D (URP) template in this folder and adds the Pipeline package; the owner opens it once so the MCP connects. | Guidelines `10` step 1. |
+| Plan home | Repo is master | Superseded by the Repo answer above: the repo is the only home. | |
