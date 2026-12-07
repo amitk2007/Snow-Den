@@ -33,6 +33,12 @@ copy of the asset, enables maps by context, and saves rebinds as overrides in Pl
 
 ## Snow look
 
+**Only ground-tile snow is game state.** `SnowGrid` holds depth for ground tiles only; snow on props (trees, roofs,
+cars) is part of their art and never counts, syncs or gets cleared.
+
+**The shader look below was rejected (2026-12-07).** The ground snow will be hand-drawn 16 px tiles (style reference
+Core Keeper, Stardew Valley); this section is rewritten once that is settled. The shader stays as a test until then.
+
 `Assets/Art/Shaders/PixelSnow.shader` (`Snow-Den/Pixel Snow`, 2D renderer pass) draws snow over any sprite or tilemap.
 
 - **Ground:** "Use Snow Map" on. The snow map is a texture with one pixel per tile (red = depth 0..1), placed by

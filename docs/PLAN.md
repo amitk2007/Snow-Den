@@ -148,7 +148,7 @@ The game is built in Unity 6 with the 2D URP renderer and peer-to-peer networkin
 | Engine | Unity 6 LTS, Universal 2D (URP) template | Connected to the Unity CLI and MCP (Pipeline package) |
 | Packages | Input System, 2D Pixel Perfect, 2D Tilemap Extras, Test Framework, Steamworks.NET (git URL) | Claude adds these; art and sound packs are imported by the owner |
 | Tiles | Unity Tilemap; 16 x 16 px Kenney Tiny City + Tiny Town, which set the art style and palette | Characters follow the same style |
-| Snow look | One shader, `Snow-Den/Pixel Snow` (`Assets/Art/Shaders/`), draws snow over any art | Ground: from a snow map, one pixel per tile, written from `SnowGrid`; props: flat amount plus top caps under the outline. Pixel-locked, palette colours only; settings live on materials |
+| Snow look | Hand-drawn tiles (being settled, see `docs/DECISIONS.md`); the `Snow-Den/Pixel Snow` shader stays only as a test | Only ground-tile snow is game state; prop snow is visual |
 | Camera | Pixel Perfect Camera with integer scaling; one camera per computer | Reference resolution follows the tile size: 320 x 180 for 16 px tiles, 640 x 360 for 32 px tiles |
 | Depth | Y-sorting on a single sorting layer | Gives the 2.5D look without 3D |
 | UI | uGUI, Canvas Scaler Scale With Screen Size, reference 1920 x 1080, match 0.5 | Checked at 1280 x 720, 1920 x 1080, 2560 x 1440, 1920 x 1200 and 3440 x 1440 |
@@ -176,7 +176,7 @@ The loop is: clear snow, find devices, carry them to the van, crack them for cas
 
 | System | What it does | Key rules |
 | --- | --- | --- |
-| SnowGrid | Holds one byte of depth per tile for the active district | Pure C# in `Core`; only the host changes it; clients send requests. Its starting depths are read from the district's snow Tilemap |
+| SnowGrid | Holds one byte of depth per tile for the active district | Pure C# in `Core`; only the host changes it; clients send requests. Only ground tiles have snow that counts; snow on props (trees, roofs, cars) is visual only and never in the grid. Its starting depths are read from the district's snow Tilemap |
 | Tool use | Turns a player action into a list of affected tiles and a depth change | Shape, power, cooldown and stamina cost come from the tool's data asset |
 | Snow displacement | Hand tools remove snow; blowers and plows move it to landing tiles | A landing tile gains depth, capped at 4 |
 | Snow view | Shows each tile's depth on the snow Tilemap | Swaps tiles at runtime from the SnowGrid; the tiles themselves are hand-made assets |
@@ -418,7 +418,7 @@ stand out against the snow, and one red for warnings.
 | Asset | Amount | Notes |
 | --- | --- | --- |
 | Ground tiles | About 40 | Road, pavement, grass, building floor, walls, doorways |
-| Snow | Drawn by the Pixel Snow shader, no tiles | Deeper snow covers more of the ground and shows drift lines when full; depth must be readable at a glance. Only snowbanks and piles (things with height) need sprites |
+| Snow | Hand-drawn flat 16 px tiles in the Kenney palette, one tile at a time (style reference: Core Keeper, Stardew Valley); the Pixel Snow shader look was rejected | Only ground-tile snow counts for play; depth must be readable at a glance. Snow on props is drawn on as decoration (winter versions) and never counts. Snowbanks and piles need sprites |
 | Buildings and props | About 30 | Houses, shops, office blocks, server racks, fences, lamp posts, the van |
 | Player character | 4 colour variants | Walk, swing, carry, stuck, slide, embarrassed; four directions; height follows the pack |
 | Tools | 8 snow, 8 tech | In-hand sprite and shop icon each |

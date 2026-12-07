@@ -3,6 +3,13 @@
 Every owner decision for Snow-Den, with the date, the owner's words and the reason. Newest first. These override
 `docs/PLAN.md` where they differ. Design decisions made while planning are in the Decisions log in `docs/PLAN.md`.
 
+## 2026-12-07 · Only tile snow counts; shader look rejected
+
+| Topic | Owner's answer | What it means | Why |
+|---|---|---|---|
+| What snow counts | "the snow on things like trees, houses, cars, etc. does not count. It's only visual, and the only snow that counts is on the tiles" | Only ground tiles have depth in `SnowGrid`; only they can be cleared, hide devices and count towards progress and the cleared percentage. Snow on trees, roofs, cars and other props is decoration: never in `SnowGrid`, never sent over the network, never cleared by tools. | Tile snow is what uncovers things, and one kind of game snow is simpler to build and sync. |
+| Snow look | "The shaders right now do not look good. Think about stuff like the grass or tiles in Core Keeper … or Stardew Valley" | The Pixel Snow shader look is rejected. Core Keeper and Stardew Valley are the style reference: snow drawn by hand as flat 16 px pixel-art files, one tile or object at a time, each approved by the owner. How the tiles are drawn (an overlay set with edges and corners, winter copies of props) is still being settled. | The procedural look did not read as hand-drawn pixel art. |
+
 ## 2026-12-07 · Art style and the snow shader
 
 | Topic | Owner's answer | What it means | Why |
