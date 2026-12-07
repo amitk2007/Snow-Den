@@ -57,6 +57,14 @@ public class DistrictLoader : MonoBehaviour
         foreach (var root in scene.GetRootGameObjects())
         {
             if (root.TryGetComponent(out DistrictScene ds)) Current = ds;
+            // Walls, trees and cars block the player. The tilemap colliders in the imported scenes load without their
+            // shapes; switching each one off and on makes it build them, then the merged collider is rebuilt.
+            foreach (var tiles in root.GetComponentsInChildren<UnityEngine.Tilemaps.TilemapCollider2D>())
+            {
+                tiles.enabled = false;
+                tiles.enabled = true;
+            }
+            foreach (var composite in root.GetComponentsInChildren<CompositeCollider2D>()) composite.GenerateGeometry();
         }
         loaded = index;
         loadedScene = def.sceneName;
