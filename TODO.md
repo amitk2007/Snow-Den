@@ -4,6 +4,16 @@ Things only a person can do or check.
 
 ## Owner
 
+- [ ] **Restart the Unity editor** (it is stuck logging an internal assert; see `docs/STATUS.md`).
+- [ ] **MVP playtest:** open `Assets/Scenes/Boot.unity`, press Play, New game. Check walking (WASD), aiming and
+      digging (mouse), carrying, the van (E), buying, travelling through the gate, and the ending.
+- [ ] Check the made assets in `docs/MADE_ASSETS.md` and the six maps (`docs/maps/<District>/preview.png`, and the
+      scenes in `Assets/Scenes/Districts/`). Say which to redraw or replace.
+- [ ] Two-machine test: Host a crew on one PC, Join on another (Steam invite, or local network address, port 7777;
+      Windows Firewall will ask the first time).
+- [ ] When the districts are approved, tell Claude to delete the temporary map importer.
+- [ ] Optional cleanup: the template's `Assets/Scenes/SampleScene.unity` and `Assets/InputSystem_Actions.inputactions`
+      are unused (removed from the build list, not deleted).
 - [ ] Open the project in Unity 6000.4.0f1 once (`unity open "C:\Users\Kalan\Desktop\New folder (2)\Snow-Den"`) so
       the Unity MCP connects, then restart the Claude session (`/mcp`).
 - [ ] In the Game view, set the play dropdown to **Play Unfocused**.

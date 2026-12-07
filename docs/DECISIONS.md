@@ -3,6 +3,18 @@
 Every owner decision for Snow-Den, with the date, the owner's words and the reason. Newest first. These override
 `docs/PLAN.md` where they differ. Design decisions made while planning are in the Decisions log in `docs/PLAN.md`.
 
+## 2026-12-07 · Claude's calls while finishing the MVP
+
+| Topic | Call | Why |
+|---|---|---|
+| District sizes | Suburb 48x48, Main Street 64x48, School 64x64, Office Park 72x64, Industrial Yard 80x64, Data Center 64x64 (plan said ~96x96) | Smaller maps reach the plan's 30-60 minutes per district with today's tool speeds; easy to grow in the editor |
+| Devices and files | 8 devices per district, 48 files (plan said ~90) | Enough for the story and every key; more can be added as data |
+| Keys per district | 2, 3, 3, 4, 4, then 1 to unlock the weather machine (plan's table) | Plan |
+| Local network play | TCP on port 7777 (`LocalTransport`) next to Steam | Simple, reliable for LAN tests without Steam |
+| UI | Screens built at runtime from widget prefabs through one `UiKit` asset | One place for the look of every widget; screens stay data-light |
+| Fake popup prank | A harmless in-game popup panel, never a real OS window | Pranks must stay slapstick (plan) |
+| Lighting | One Global Light 2D in the Game scene instead of switching every material to unlit | Kenney tiles and prefabs use the default lit sprite material; one light keeps them at full colour |
+
 ## 2026-12-07 · Shader again, finish the game
 
 | Topic | Owner's answer / call | What it means | Why |

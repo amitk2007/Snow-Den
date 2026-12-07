@@ -1,35 +1,36 @@
 # Status
 
-**Milestone 0 (project setup): in progress.**
+**Milestones 1-8 built; ready for the owner's first full MVP playtest.** Milestone 9 (Steam app and store) is the
+owner's.
 
-## Done
+## Works (checked in Play Mode through the MCP)
 
-- Unity 6 project (6000.4.0f1, Universal 2D URP) with the Pipeline package, Input System, Tilemap Extras, Test
-  Framework and Steamworks.NET.
-- Git: `.gitignore` (ignores `Assets/ThirdParty/`, `steam_appid.txt`), Git LFS for binaries.
-- Docs: `CLAUDE.md`, `docs/ARCHITECTURE.md`, `docs/BALANCE.md`, `docs/STATUS.md`, `docs/TEMPLATE_CHANGES.md`,
-  `TODO.md`, `docs/asset-intake-checklist.md`.
-- Feature folders under `Assets/`.
-- `Core` assembly (no Unity references) with `GridPos` and 5 EditMode tests, all passing (batch-mode run).
-- Scripts: `GameConfig`, `GameBoot` (boot holder), `GameAssets` (editor fallback), `GameInput` (runtime copy, rebinds
-  saved as overrides), `Controls.inputactions` (Player and UI maps, keyboard and mouse).
-- Asset search written to `docs/asset-intake-checklist.md`.
+- Boot → main menu → new game, continue (save and load), settings (display, audio, screen shake, key rebinding).
+- The Suburb loads with its tiles, van, gate, sprinklers and the Snow Layer shader; HUD (wallet, district, cleared %,
+  keys, cracking, minimap, toolbar, prompt, toasts, district banner).
+- The loop: dig a tile to 0 → the device pops out (key devices glow) → pick up → deposit at the van → cracks (20 s with
+  the phone) → cash, data, file unlocked, key counted → second key opens the gate → travel to Main Street.
+- Van screen: shop (buy the shovel), files (read a file), hacks.
+- Snowblower, salt spreader, flamethrower and drone used once each; Data Center weather machine and the "Off" ending
+  (town melts, credits, back to menu).
+- EditMode tests: 13 of 13 pass. Console clean apart from the editor's own "Access version should be odd when
+  acquiring lock" assert (see below).
 
-- Editor open, MCP connected; tests pass through the MCP; console clean.
-- Kenney packs imported (20, CC0); trial art recoloured to the Tiny City / Tiny Town palette.
-- Snow shader `Snow-Den/Pixel Snow` with a test scene (`Assets/Scenes/Tests/SnowShaderTest.unity`, capture in
-  `docs/images/snow-shader-test.png`).
+## Not checked yet
 
-## Next (needs the editor open with the MCP connected)
+- Real keyboard and mouse play: with the editor unfocused, simulated keys reach the editor and not the game, so the
+  checks above drove the same `Session` calls the controls make. Walking, aiming and hold-to-use need a person.
+- Hosting and joining (Steam and local network) with two machines; pranks between two players.
+- Plow truck driving, sled pulling, signal booster cracking, heaters, plow bots, sprinklers in play.
+- Resolutions other than 1920 x 1080.
 
-- Import City Pack - Top Down - Pixel Art from My Assets.
+## Known issues
 
-- Create `Assets/Data/Config/GameConfig.asset`.
-- Make the `Boot` scene with the boot root (`GameBoot` wired to `GameConfig` and `Controls`), set it as the first
-  scene in the build list; remove the template's `SampleScene` and `InputSystem_Actions`.
-- Set Active Input Handling to the Input System only, the UI Input Module to use `Controls`.
-- Check the console is clean and run the tests through the MCP.
+- The editor keeps logging "Access version should be odd when acquiring lock" (a Unity-internal assert, about 10
+  per second, also with an empty scene). It has grown `%LOCALAPPDATA%\Unity\Editor\Editor.log` to about 14 GB.
+  Restarting the editor should clear it; the log file is rewritten on the next start.
 
-## Waiting on the owner
+## Next
 
-See `TODO.md`: open the project once, Play Unfocused, pick and import packs.
+- Owner playtest (see `TODO.md`), then tune `docs/BALANCE.md` numbers and the made assets.
+- After the owner approves the six districts: delete `Assets/Scripts/Editor/MapImporter.cs` (temporary).

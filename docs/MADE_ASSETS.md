@@ -1,0 +1,123 @@
+# Made assets
+
+Everything Claude made for Snow-Den because no pack covered it. Each one is a stand-in the owner can check and
+replace: swap the file in place (same name, same size) and every prefab and data asset that uses it picks it up.
+
+Art uses the Kenney Tiny Town / Tiny City palette with the dark plum outline (`#3f2631`), 16 px per tile, Point
+filter, no compression. Sounds are synthesised 44.1 kHz mono WAVs; music is three 8-bar chiptune loops.
+
+| Look at | What |
+|---|---|
+| `docs/maps/<District>/preview.png` | One picture per district map (6) |
+| `docs/images/snow-styles/` | The three snow shader styles tried; C was chosen |
+
+## Shaders and materials
+
+| File | What | Replace by |
+|---|---|---|
+| `Assets/Art/Shaders/SnowLayer.shader`, `Assets/Art/Materials/SnowLayer.mat` | The ground snow: tiered layers, rounded edges, shaded faces, ice and salt | Tune colours and lift on the material; swap `Assets/Art/Snow/SnowEdgeMasks.png` (edge shapes) and `SnowSurface.png` (top texture) |
+| `Assets/Art/Shaders/Minimap.shader`, `Assets/Art/Materials/Minimap.mat` | Colours the snow map for the HUD minimap | Colours on the material |
+| `Assets/Art/Snow/SnowEdgeMasks.png`, `SnowSurface.png`, `White16.png` | Snow edge shapes, snow surface texture, the white quad the snow is drawn on | Same size PNGs |
+
+## Sprites
+
+| File (under `Assets/Art/Made/`) | What |
+|---|---|
+| `Tools/Hands.png` | Bare hands: orange mitten |
+| `Tools/Dustpan.png` | Dustpan: grey pan, brown handle |
+| `Tools/Shovel.png` | Shovel: wooden shaft, steel blade |
+| `Tools/Sled.png` | Sled: red wooden sled |
+| `Tools/Snowblower.png` | Snowblower: orange body, chute |
+| `Tools/SaltSpreader.png` | Salt spreader: green hopper on wheels |
+| `Tools/PlowTruck.png` | Plow truck: yellow cab, steel plow |
+| `Tools/Flamethrower.png` | Flamethrower: red tank, flame tip |
+| `Tools/CrackedPhone.png` | Cracked phone: dark phone, cracked teal screen |
+| `Tools/Laptop.png` | Laptop: grey laptop, teal screen |
+| `Tools/MetalDetector.png` | Metal detector: grey pole, orange coil |
+| `Tools/Drone.png` | Drone: grey quadcopter, teal eye |
+| `Tools/SignalBooster.png` | Signal booster: antenna with teal signal |
+| `Tools/StreetHeaters.png` | Street heaters hack: radiator with heat waves |
+| `Tools/PlowBots.png` | Plow bots hack: small robot with plow |
+| `Tools/Sprinklers.png` | Sprinkler hack: sprinkler head with water |
+| `Devices/Phone.png` | Phone |
+| `Devices/UsbStick.png` | USB stick |
+| `Devices/Laptop.png` | Laptop |
+| `Devices/HardDrive.png` | Hard drive |
+| `Devices/ServerBlade.png` | Server blade |
+| `Devices/SmartFridge.png` | Smart fridge (oddity) |
+| `Devices/RobotVacuum.png` | Robot vacuum (oddity) |
+| `Devices/SnowmanCam.png` | Snowman with a webcam (oddity) |
+| `Devices/GameController.png` | Game controller (oddity) |
+| `Devices/SmartWatch.png` | Smart watch |
+| `Devices/Tablet.png` | Tablet |
+| `UI/Cash.png` | Cash coin |
+| `UI/Data.png` | Data chip |
+| `UI/Key.png` | Password fragment key |
+| `World/Van.png` | The crew van (32x24): white van, teal stripe |
+| `World/GateClosed.png` | District gate barrier, closed (48x24) |
+| `World/GateOpen.png` | District gate barrier, open (48x24) |
+| `World/WeatherMachine.png` | The weather machine (48x48) |
+| `World/Sprinkler.png` | Town sprinkler |
+| `World/PlowBot.png` | Plow bot |
+| `World/Booster.png` | Signal booster antenna (16x32) |
+| `World/Snowball.png` | Snowball |
+| `World/BuriedMark.png` | Marker over a buried device (drone, detector) |
+| `World/KeyGlow.png` | Glow ring round a key device |
+| `World/BuriedPile.png` | Snow pile over a buried player (24x16) |
+| `World/RingNote.png` | Music note over a ringing player |
+| `World/Scramble.png` | Question mark over a scrambled player |
+| `World/SledBehind.png` | Sled behind a player (16x8) |
+| `World/PlowTruck.png` | Plow truck while driving (32x24) |
+| `FX/Steam.png` | Steam puff, 5 frames |
+
+## Font
+
+| File | What |
+|---|---|
+| `Assets/Art/Fonts/SnowDenPixel.ttf` | Pixel font, 5x7 glyphs, 97 characters (used by every UI label) |
+
+## Sounds and music
+
+| File (under `Assets/Audio/Made/`) | What |
+|---|---|
+| `Sfx/Crunch1.wav` | Snow crunch 1 (dig, footstep-like) |
+| `Sfx/Crunch2.wav` | Snow crunch 2 (dig, footstep-like) |
+| `Sfx/Crunch3.wav` | Snow crunch 3 (dig, footstep-like) |
+| `Sfx/Crunch4.wav` | Snow crunch 4 (dig, footstep-like) |
+| `Sfx/BlowerLoop.wav` | Snowblower engine loop (2 s) |
+| `Sfx/FlameLoop.wav` | Flamethrower roar loop (2 s) |
+| `Sfx/MeltHiss.wav` | Melt hiss (salt, heater, flame) |
+| `Sfx/DigUp.wav` | A device pops out of the snow |
+| `Sfx/Pickup.wav` | Pick up a device |
+| `Sfx/Drop.wav` | Drop a device |
+| `Sfx/CrackLoop.wav` | Cracking a device: computer chirps loop (1 s) |
+| `Sfx/Payout.wav` | Cash and data paid out |
+| `Sfx/Buy.wav` | Bought a tool |
+| `Sfx/GateOpen.wav` | District gate opens |
+| `Sfx/FileUnlocked.wav` | A file was unlocked |
+| `Sfx/DetectorBeep.wav` | Metal detector beep |
+| `Sfx/SnowballThrow.wav` | Snowball whoosh |
+| `Sfx/SnowballHit.wav` | Snowball splat |
+| `Sfx/BuryThump.wav` | Buried under snow thump |
+| `Sfx/Slide.wav` | Slide on ice |
+| `Sfx/Ringtone.wav` | Prank ringtone |
+| `Sfx/Popup.wav` | Prank popup on screen |
+| `Sfx/Click.wav` | UI click |
+| `Sfx/Error.wav` | UI error / cannot do that |
+| `Music/MenuTheme.wav` | Main menu music loop (chiptune, 8 bars) |
+| `Music/GameTheme.wav` | In-game district music loop (chiptune, 8 bars) |
+| `Music/EndingTheme.wav` | Ending and credits music (chiptune, 8 bars) |
+
+## Text
+
+| Where | What |
+|---|---|
+| `Assets/Data/Files/<District>/` | 48 device files (8 per district): jokes, the weather-machine story, and password fragments on key devices |
+| `docs/maps/districts.json` | District names, intro lines, device types per spawn, keys needed |
+| `Assets/Data/Tools/`, `Assets/Data/Devices/` | Tool and device names and shop descriptions |
+
+## Also from packs (not made, listed for the swap check)
+
+- Characters: `Assets/Art/Trial/Characters/Player_*.png` (our trial art, 4 colours).
+- Snow effects: `Assets/Art/Trial/SnowFX/` (puff, sparkle, burst; our trial art).
+- Tiles: Kenney Tiny Town, Tiny City, Tiny Factory (CC0); UI 9-slices: Kenney Pixel UI Pack (CC0).
