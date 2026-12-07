@@ -147,7 +147,8 @@ The game is built in Unity 6 with the 2D URP renderer and peer-to-peer networkin
 | --- | --- | --- |
 | Engine | Unity 6 LTS, Universal 2D (URP) template | Connected to the Unity CLI and MCP (Pipeline package) |
 | Packages | Input System, 2D Pixel Perfect, 2D Tilemap Extras, Test Framework, Steamworks.NET (git URL) | Claude adds these; art and sound packs are imported by the owner |
-| Tiles | Unity Tilemap; tile size set by the chosen art pack, at most 32 x 32 px | Characters follow the same pack |
+| Tiles | Unity Tilemap; 16 x 16 px Kenney Tiny City + Tiny Town, which set the art style and palette | Characters follow the same style |
+| Snow look | One shader, `Snow-Den/Pixel Snow` (`Assets/Art/Shaders/`), draws snow over any art | Ground: from a snow map, one pixel per tile, written from `SnowGrid`; props: flat amount plus top caps under the outline. Pixel-locked, palette colours only; settings live on materials |
 | Camera | Pixel Perfect Camera with integer scaling; one camera per computer | Reference resolution follows the tile size: 320 x 180 for 16 px tiles, 640 x 360 for 32 px tiles |
 | Depth | Y-sorting on a single sorting layer | Gives the 2.5D look without 3D |
 | UI | uGUI, Canvas Scaler Scale With Screen Size, reference 1920 x 1080, match 0.5 | Checked at 1280 x 720, 1920 x 1080, 2560 x 1440, 1920 x 1200 and 3440 x 1440 |
@@ -386,7 +387,7 @@ The build runs in ten milestones, each ending in something playable; the first f
 | # | Milestone | Build | Done when |
 | --- | --- | --- | --- |
 | 0 | Project setup | Unity 6 project (Universal 2D) in this repo; Pipeline package; Unity `.gitignore` (also ignoring `Assets/ThirdParty/`) and Git LFS `.gitattributes`; the docs set and `CLAUDE.md`; folders; packages; `.inputactions` with Player and UI maps and its wrapper; `GameConfig`; boot scene; `Core` assembly with one EditMode test; **asset search** written to `docs/asset-intake-checklist.md` | The project opens with the MCP connected, one EditMode test passes, the console is clean, and the owner has picked and imported the art and sound packs (or chosen placeholders) |
-| 1 | Snow you can clear | Tile size and pixel camera set from the chosen pack; `SnowGrid` in Core with tests; the temporary map importer; one 32 x 32 test district; player walks with Y-sorting; dustpan and shovel lower snow; four snow-depth tile visuals | A solo player can clear the test map and the cleared percentage reads 100% |
+| 1 | Snow you can clear | 16 px tiles and a 320 x 180 pixel camera; `SnowGrid` in Core with tests; the temporary map importer; one 32 x 32 test district; player walks with Y-sorting; dustpan and shovel lower snow; the snow view writes `SnowGrid` into the Pixel Snow shader's snow map | A solo player can clear the test map and the cleared percentage reads 100% |
 | 2 | The full loop, solo | Buried devices, carrying, van with cracking timer, wallet, shop, tool data assets, HUD | A solo player can find a device, crack it, buy the shovel, and feel faster |
 | 3 | All tools | Sled, snowblower with snow displacement, salt spreader, flamethrower, plow truck; laptop, metal detector, drone, signal booster | Every tool in the tier tables works solo on the test map |
 | 4 | Fun check | Tune prices on the test map; add swing, crunch and pickup sounds, screen shake, snow particles | 15 minutes on the test map is enjoyable for someone who has not seen the game. If not, fix this before continuing |
@@ -417,7 +418,7 @@ stand out against the snow, and one red for warnings.
 | Asset | Amount | Notes |
 | --- | --- | --- |
 | Ground tiles | About 40 | Road, pavement, grass, building floor, walls, doorways |
-| Snow overlay tiles | 4 depths, each with edge pieces | Deeper snow is brighter and covers more of the tile beneath; depth must be readable at a glance |
+| Snow | Drawn by the Pixel Snow shader, no tiles | Deeper snow covers more of the ground and shows drift lines when full; depth must be readable at a glance. Only snowbanks and piles (things with height) need sprites |
 | Buildings and props | About 30 | Houses, shops, office blocks, server racks, fences, lamp posts, the van |
 | Player character | 4 colour variants | Walk, swing, carry, stuck, slide, embarrassed; four directions; height follows the pack |
 | Tools | 8 snow, 8 tech | In-hand sprite and shop icon each |
@@ -425,8 +426,8 @@ stand out against the snow, and one red for warnings.
 | Effects | About 10 | Snow puff, thrown snow arc, melt steam, ice sheen, data sparkle, flame |
 | UI | One set | HUD, shop, file reader styled as an old phone screen, pop-up pranks |
 
-**Production:** what no pack covers starts as a placeholder inside its prefab. Snow overlay tiles are the most likely
-gap and may be drawn or AI-generated, then cleaned up by hand so they line up on the grid and share the palette.
+**Production:** what no pack covers starts as a placeholder inside its prefab. Anything we draw uses only the Tiny
+City / Tiny Town palette (`Assets/Art/Palette/Palette.png`) and their dark outline, so it sits with the packs.
 
 **Audio list**
 

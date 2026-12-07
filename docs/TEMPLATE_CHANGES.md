@@ -13,7 +13,14 @@ Packs the game needs (so a fresh copy can get them back) and any change made to 
 - **City Pack - Top Down - Pixel Art** (NYKNCK, Asset Store): Package Manager › My Assets › Download › Import, then
   move it under `Assets/ThirdParty/NYKNCK/`. *(Not imported yet.)*
 
-Import settings changed on pack files: none yet (pixel sprites will need Point filter; list each change here).
+Import settings changed on pack files (redo on a fresh copy): Sprite, 16 pixels per unit, Point filter, no
+compression, no mipmaps, Full Rect mesh, Clamp:
+
+- `Kenney/TinyCity/Sample.png` (pivot bottom-left; used by the snow shader test scene)
+- `Kenney/TinyTown/Tiles/tile_0004.png`, `tile_0005.png`, `tile_0016.png`, `tile_0017.png`,
+  `Kenney/TinyCity/Tiles/tile_0060.png`, `tile_0061.png` (pivot bottom-centre; test scene props)
+
+Milestone 1 replaces this list with one import preset for all Kenney sprites.
 
 ## Changes to template files
 

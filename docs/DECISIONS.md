@@ -3,6 +3,14 @@
 Every owner decision for Snow-Den, with the date, the owner's words and the reason. Newest first. These override
 `docs/PLAN.md` where they differ. Design decisions made while planning are in the Decisions log in `docs/PLAN.md`.
 
+## 2026-12-07 · Art style and the snow shader
+
+| Topic | Owner's answer | What it means | Why |
+|---|---|---|---|
+| Base art style | "Yes" (to Claude's proposal) | Kenney **Tiny City + Tiny Town** set the style: 16 px, dark plum outline, their 46-colour palette (`Assets/Art/Palette/Palette.png`). Everything we draw uses only that palette. Roguelike Modern City (a different style) is not mixed in. | Owner: "make sure the images that we are creating fits the style of the [Kenney] assets". Tiny City is modern and comes with matching people. |
+| Snow look | "I think adding a shader for this will give us the best results" — then "Yes" | Snow is drawn by one shader, `Snow-Den/Pixel Snow`, over any Kenney art: from a snow map (one pixel per tile, written from the snow grid) for the ground, or a flat amount plus top caps for props. This replaces the four snow-depth overlay tiles in the plan. Like the moss-near-water idea, a mask decides where snow may settle. | Owner's idea; it fills the one art gap no pack covered and lets shovelled snow thin out smoothly. |
+| Shader rules (Claude's call) | Whole world pixels only, palette colours only, no smooth blending; every look value is a material setting | Keeps the shader's output looking like hand-drawn pixel art. | A smooth filter over pixel art breaks the style. |
+
 ## 2026-12-07 · First packs
 
 | Topic | Owner's answer | What it means | Why |

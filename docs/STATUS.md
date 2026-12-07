@@ -15,7 +15,14 @@
   saved as overrides), `Controls.inputactions` (Player and UI maps, keyboard and mouse).
 - Asset search written to `docs/asset-intake-checklist.md`.
 
+- Editor open, MCP connected; tests pass through the MCP; console clean.
+- Kenney packs imported (20, CC0); trial art recoloured to the Tiny City / Tiny Town palette.
+- Snow shader `Snow-Den/Pixel Snow` with a test scene (`Assets/Scenes/Tests/SnowShaderTest.unity`, capture in
+  `docs/images/snow-shader-test.png`).
+
 ## Next (needs the editor open with the MCP connected)
+
+- Import City Pack - Top Down - Pixel Art from My Assets.
 
 - Create `Assets/Data/Config/GameConfig.asset`.
 - Make the `Boot` scene with the boot root (`GameBoot` wired to `GameConfig` and `Controls`), set it as the first
