@@ -18,3 +18,18 @@ guidelines disagreed, plus project setup.
 | Controls | Follow guidelines | Keyboard and mouse only, with key rebinding saved as overrides, and on-screen hints showing the current key. Gamepad support and the Steam Deck check move to an after-launch list. | Guidelines `12`; gamepad was already on the plan's cut list. |
 | Project | Claude creates it | Claude creates a Unity 6 project with the Universal 2D (URP) template in this folder and adds the Pipeline package; the owner opens it once so the MCP connects. | Guidelines `10` step 1. |
 | Plan home | Repo is master | Superseded by the Repo answer above: the repo is the only home. | |
+
+### Claude's calls in the updated plan (waiting for the owner's OK on the plan)
+
+| Topic | Call | Why |
+|---|---|---|
+| Decision log | Choices go in this file, not `docs/CHANGELOG.md`; session notes go in `docs/STATUS.md` and `TODO.md` | Guidelines `01` › The docs every project has |
+| Scenes | Boot, MainMenu, Game, and one additive scene per district, all hand-owned; no bootstrap script builds them | Guidelines `03`/`04`; a district made by the importer lands as its own scene |
+| Importer lifetime | The map importer lives from milestone 1 to the end of milestone 7, only creates new scenes, then is deleted | It is needed for the test map and all six districts; never overwriting keeps hand edits safe |
+| Map PNGs | Kept in `docs/maps/`, outside `Assets/`, for reference only | After import the scene is the source; PNGs inside `Assets/` would look like live data |
+| Folders | Guidelines `06` layout directly under `Assets/`, no `SnowDen/` root | Guidelines `06` |
+| Steam App ID | Test ID 480 only in the editor; no App ID built into the game; Playtest the same day the app exists | Guidelines `12` › Steam |
+| Camera | One camera per computer, no split-screen; pixel camera resolution follows the tile size | The plan's "one camera per local player" read as one per machine; co-op is online |
+| UI | uGUI at 1920 x 1080 reference with the PC settings screen | Guidelines `07` and `12` |
+| Saves | Temp file then swap, keep a `.bak`, versioned format | A lost save is the worst bug a player can meet |
+| Guidelines | Linked from `CLAUDE.md` by path, not copied into this repo | A copy would drift from the shared guidelines repo |

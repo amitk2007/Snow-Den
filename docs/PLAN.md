@@ -1,10 +1,8 @@
 # Snow-Den — Build Plan
 
-> Copied from the planning doc (https://claude.ai/artifact/Wp1BGm22pm4nwJC14E8jNG) on 2026-12-07. This repo is now
-> the one home for the plan. Owner decisions made after this copy are in `docs/DECISIONS.md` and override this file
-> where they differ.
-
-Dec 7, 2026 · @Amit
+This file is the single source of truth for building Snow-Den. It lives in the game's repo
+(https://github.com/amitk2007/Snow-Den) next to the code; the planning doc it started from is no longer kept up to
+date. Owner decisions, with their words and reasons, are in `docs/DECISIONS.md`.
 
 ## Overview
 
@@ -19,12 +17,23 @@ Snow-Den is a 4-6 hour, low-price, 1-4 player co-op job simulator for Steam. A c
 
 **Look:** pixel art, top-down 2.5D with Y-sorting, in the style of Pokemon and Core Keeper.
 
-**How to use this plan with Claude Code**
+## How we work
 
-1. This document is the single source of truth. Give Claude Code its link. If Claude Code cannot open the link, export it as Markdown to `docs/PLAN.md` and re-export after each change here.
-2. Work one milestone per session, in the order given in Milestones. Do not start a milestone until the previous one passes its acceptance check.
-3. Claude Code writes code and data files. Scenes are built from code and from PNG map files, so nothing depends on hand-editing in the Unity editor.
-4. Numbers in this plan (costs, timers, sizes) are starting values. They live in data files and are tuned by playtest.
+1. **Rules, in order of who wins:** the team's Unity guidelines
+   (`C:\Users\Kalan\Desktop\New folder (2)\_UnityGameMakingGuidlines\`), except where `docs/DECISIONS.md` records a
+   Snow-Den exception; then `docs/DECISIONS.md`; then the Decisions log below; then the rest of this plan; then the
+   defaults under "Working without stopping".
+2. **One milestone at a time,** in the order given in Milestones. A milestone starts only when the previous one passes
+   its "Done when" check.
+3. **Claude works with full autonomy** inside the project: it writes code, data, scenes, prefabs and settings without
+   asking per change. It stops only for the list under "Stop and ask only for these".
+4. **Unity work goes through the Unity MCP.** Every session starts with the editor status; Claude looks and checks in
+   the live editor rather than reading scene files.
+5. **One task per commit**, with the task id in the message (`M1.3 Snow depth tiles`), pushed to GitHub.
+6. **Checks after each task:** the code compiles, EditMode tests pass, the console is clean, no required reference is
+   empty, and in Play Mode every changed button, tool and effect is used once.
+7. **Numbers are starting values.** Game-rule numbers live in the config asset and the per-item data assets, and are
+   tuned by playtest (`docs/BALANCE.md`).
 
 ## Scope and non-goals
 
@@ -38,6 +47,7 @@ The game is one hand-built town of six districts, finished in four to six hours 
 - About 90 device finds with readable joke files, and one ending.
 - Pranks between players, limited to slapstick and small setbacks.
 - Host save file, so a crew can stop and continue later.
+- Keyboard and mouse, with key rebinding and a PC settings screen.
 
 **Out of scope (do not build)**
 
@@ -45,7 +55,8 @@ The game is one hand-built town of six districts, finished in four to six hours 
 - Competitive mode, separate wallets, or stealing money.
 - Anything shared with the other snow game: no shared code, assets, world or accounts.
 - Procedural maps, falling-snow simulation that refills cleared areas, NPC schedules.
-- Voice chat, dedicated servers, matchmaking with strangers, controller remapping UI.
+- Voice chat, dedicated servers, matchmaking with strangers.
+- Gamepad support and split-screen (gamepad is on the after-launch list).
 - Real hacking puzzles. Cracking a device is a timer, not a minigame, in the first version.
 
 ## Reference games
@@ -70,12 +81,13 @@ Snow-Den belongs to the short incremental job-simulator genre: start out doing o
 
 ## Decisions log
 
-Every design question raised during planning has an answer below, and where an answer changed, the latest one applies.
+The game-design answers from planning. Answers about how the game is built (Unity guidelines, tools, workflow) are
+in `docs/DECISIONS.md`.
 
 | Topic | Question | Answer |
 | --- | --- | --- |
 | Genre | What kind of game? | A pixel-art 2.5D job simulator in the style of A Game About Digging A Hole: do a job badly, then buy upgrades and tools to do it faster and cleaner |
-| Length | How long from start to credits? | 4 to 6 hours for one or two players playing efficiently. Larger crews finish faster. (An earlier answer of 1-3 hours was replaced) |
+| Length | How long from start to credits? | 4 to 6 hours for one or two players playing efficiently. Larger crews finish faster |
 | Price | Price level? | Low price. Exact price is still open |
 | Multiplayer | How do players relate to each other? | Co-op only, with ways to mess with friends. No competitive mode, no separate wallets |
 | Networking | Which networking? | Steam networking, because the game ships on Steam |
@@ -93,55 +105,60 @@ Every design question raised during planning has an answer below, and where an a
 
 ## Working without stopping
 
-When this plan does not answer a question, Claude Code picks the default below, writes the choice in `docs/CHANGELOG.md`, and keeps going.
-
-**Which source wins, in order**
-
-1. The team's Unity guidelines, for anything about Unity, code structure or style.
-2. The Decisions log above.
-3. The rest of this plan.
-4. The defaults below.
+When this plan does not answer a question, Claude picks the default below, writes the choice in `docs/DECISIONS.md`
+marked as Claude's call, and keeps going.
 
 **Defaults for open choices**
 
+- Decide by the reference games first, then by Unity best practice.
 - Pick the simpler option that keeps the game playable today. A small feature that works beats a big one half done.
 - If a choice changes how a feature feels to play, pick the option that gives clearer, faster feedback to the player.
-- If a number is missing, add it as a data field with a sensible starting value and mark it `// TUNE` in a comment.
-- If art or sound is missing, use a placeholder (a coloured square, a short beep) and add it to `docs/ASSETS_TODO.md`.
-- If a feature would need more than one milestone's worth of work and is not in this plan, skip it and list it under "Ideas" in the changelog.
+- If a number is missing, add it as a field on the config or data asset with a sensible starting value and a `// TUNE`
+  comment, and list it in `docs/BALANCE.md`.
+- If art or sound is missing, check `docs/asset-intake-checklist.md` first. If nothing there covers it, use a
+  placeholder (primitive sprite or a short beep) inside the thing's own prefab, so the real asset later replaces only
+  the prefab's content, and list the swap in `TODO.md`.
+- If a feature would need more than one milestone's worth of work and is not in this plan, skip it and list it under
+  "Ideas" in `TODO.md`.
 - If two players could act on the same thing at once, the host processes requests in arrival order and the second request fails quietly.
 - If something could feel unfair to a friend, make it shorter or weaker. Pranks are for laughs.
 - Text in the game (file contents, shop names, jokes) is original, light and avoids real people, real companies and real events.
+- A harmless bug players could enjoy: ask the owner once; if it is fine, mark it in `docs/DECISIONS.md` and leave it.
 
 **Stop and ask only for these**
 
 - Anything that spends money, or creates or changes accounts (Steam, stores, services).
-- Changing the Steam app ID, store page, or anything public.
+- Changing the Steam app ID, store page, or anything public. The owner presses every publish and release button.
+- Importing Asset Store or downloaded art and sound packs: the owner gets and imports them.
 - Deleting work that is already committed, or rewriting a finished milestone.
+- Changing something the owner set by hand in the editor.
 - Adding anything on the out-of-scope list, or changing a Decisions log answer.
 - A milestone 4 fun check that fails: report what feels wrong and wait.
+- Opening a new window on the owner's PC (a build, a standalone player): only when the owner says it is a good time.
 
-**End of each session:** update the changelog with what was built, the choices made under these defaults, and the next step.
+**End of each session:** update `docs/STATUS.md` (what was built, what is next), `TODO.md` (checks only a person can
+do) and `docs/DECISIONS.md` (calls made under these defaults).
 
 ## Tech stack
 
-The game is built in Unity with a 2D renderer and peer-to-peer networking over Steam, where one player hosts and no paid servers are needed.
+The game is built in Unity 6 with the 2D URP renderer and peer-to-peer networking over Steam, where one player hosts and no paid servers are needed.
 
 | Area | Choice | Notes |
 | --- | --- | --- |
-| Engine | Unity, 2D URP | Version, packages, folder layout and code style follow the team's Unity guidelines |
-| Camera | Pixel Perfect Camera, 320 x 180 reference resolution | Integer scaling; one camera per local player |
-| Tiles | 16 x 16 px tiles, Unity Tilemap | Characters are 16 x 24 px, four directions |
+| Engine | Unity 6 LTS, Universal 2D (URP) template | Connected to the Unity CLI and MCP (Pipeline package) |
+| Packages | Input System, 2D Pixel Perfect, 2D Tilemap Extras, Test Framework, Steamworks.NET (git URL) | Claude adds these; art and sound packs are imported by the owner |
+| Tiles | Unity Tilemap; tile size set by the chosen art pack, at most 32 x 32 px | Characters follow the same pack |
+| Camera | Pixel Perfect Camera with integer scaling; one camera per computer | Reference resolution follows the tile size: 320 x 180 for 16 px tiles, 640 x 360 for 32 px tiles |
 | Depth | Y-sorting on a single sorting layer | Gives the 2.5D look without 3D |
+| UI | uGUI, Canvas Scaler Scale With Screen Size, reference 1920 x 1080, match 0.5 | Checked at 1280 x 720, 1920 x 1080, 2560 x 1440, 1920 x 1200 and 3440 x 1440 |
 | Networking | Steam Networking Sockets through Steamworks.NET | Host-authoritative; Steam relay carries the traffic; no third-party netcode framework |
-| Steam | Steam lobbies and friend invites | Use test app ID 480 until the real app ID exists |
+| Steam | Steam lobbies and friend invites | Test app ID 480 only in the editor; no App ID built into the game; Steam code switched off by a define in non-Steam builds |
 | Local testing | A local transport behind the same interface as the Steam transport | Lets two editor instances connect on one computer without Steam |
-| Input | Unity Input System | Keyboard and mouse first, gamepad second |
-| Data | ScriptableObjects for tools, devices, districts | All balance numbers live here |
-| Maps | One PNG per district layer, read by an importer script | Pixel colour = tile type, snow depth or device spawn |
-| Saves | One JSON file on the host | Written at the van and on quit |
-
-**Unity guidelines come first:** the team's Unity guidelines apply to everything in this plan. Where this plan and the guidelines disagree on Unity version, packages, folder layout, naming, architecture or code style, the guidelines win. The game design, systems and milestones in this plan stay the same.
+| Input | Unity Input System, keyboard and mouse only | One `.inputactions` asset (Player and UI maps), used through a runtime copy; rebinds saved as overrides; key hints show the current binding |
+| Data | One `GameConfig` ScriptableObject for game-rule numbers; one ScriptableObject asset per tool, device type, district and file | A new tool or device is a new asset, not a code change |
+| Maps | District layouts drawn as PNG layers, turned into Tilemaps once by a temporary importer | After the owner approves a district, its Tilemaps are edited by hand; see "Map workflow" |
+| Saves | One JSON file on the host, with a version number | Written at the van and on quit; written to a temp file then swapped in, keeping a `.bak` |
+| Display settings | Resolution, window mode (default borderless fullscreen at desktop resolution), V-Sync or frame cap, quality, volumes | Saved and applied at start; Esc opens pause and closes the top dialog; alt-tab releases the cursor |
 
 ## Core loop and systems
 
@@ -158,20 +175,21 @@ The loop is: clear snow, find devices, carry them to the van, crack them for cas
 
 | System | What it does | Key rules |
 | --- | --- | --- |
-| SnowGrid | Holds one byte of depth per tile for the active district | Only the host changes it; clients send requests |
-| Tool use | Turns a player action into a list of affected tiles and a depth change | Shape, power, cooldown and stamina cost come from the tool's data file |
+| SnowGrid | Holds one byte of depth per tile for the active district | Pure C# in `Core`; only the host changes it; clients send requests. Its starting depths are read from the district's snow Tilemap |
+| Tool use | Turns a player action into a list of affected tiles and a depth change | Shape, power, cooldown and stamina cost come from the tool's data asset |
 | Snow displacement | Hand tools remove snow; blowers and plows move it to landing tiles | A landing tile gains depth, capped at 4 |
-| Devices | Buried pickups with a type, value and optional file text | Cannot be destroyed or lost; a dropped device stays where it falls |
+| Snow view | Shows each tile's depth on the snow Tilemap | Swaps tiles at runtime from the SnowGrid; the tiles themselves are hand-made assets |
+| Devices | Buried pickups with a type, value and optional file text | Cannot be destroyed or lost; a dropped device stays where it falls. Spawn points are placed in the district scene |
 | Carrying | One device in hands; the sled holds four | A carrying player cannot use a two-handed tool |
 | Van | Cracking slots, shop, save point | Slots and crack speed improve with tech tools |
 | Wallet | Shared cash and data | Host-owned, shown on every player's HUD |
 | Gates | Password fragments per district | The gate opens for everyone at once |
-| Files | Short readable text found on devices | Stored as plain text in data, shown in a simple reader panel |
+| Files | Short readable text found on devices | One data asset per file, shown exactly as written in a simple reader panel |
 | Progress | Percentage of each district cleared | Shown on the HUD; 100% gives a cash bonus |
 
 **Tool data fields:** id, name, tier, price, currency, shape (single, line, cone, wide), reach in tiles, depth removed per hit, cooldown, whether it moves snow, throw distance, two-handed flag, sprite and sound references.
 
-**Device data fields:** id, name, cash value, data value, crack time, whether it is a key device, file text, sprite.
+**Device data fields:** id, name, cash value, data value, crack time, whether it is a key device, file, sprite.
 
 **Solo play:** every tool, carry and gate must work with one player. Nothing may require two players at once.
 
@@ -299,39 +317,64 @@ One player hosts and owns all game state; the other players send requests and re
 
 ## Project structure and conventions
 
-The project is organised so that game rules are plain C# that can be tested without Unity scenes, and so that Claude Code can create everything from text files.
+Game rules are plain C# that can be tested without scenes; everything the game shows is a hand-owned asset (scene,
+prefab, Tilemap, data asset) that can be opened and tuned in the editor. Folders follow guidelines `06`: by feature,
+directly under `Assets/`, no project prefix in names.
 
 ```
 Assets/
-  SnowDen/
-    Core/          Pure C# rules: SnowGrid, tool shapes, economy, gates. No Unity or network types.
-    Net/           Networked wrappers: NetSnowGrid, NetWallet, NetPlayer, lobby and transport setup.
-    Gameplay/      MonoBehaviours: player controller, tool use, carrying, van, devices, pranks.
-    World/         Map importer, district loader, tile rendering, Y-sort helpers.
-    UI/            HUD, shop, file reader, lobby, settings, prank pop-ups.
-    Data/          ScriptableObjects: Tools, Devices, Districts, Files.
-    Maps/          PNG map layers per district.
-    Art/  Audio/   Sprites, tiles, sounds, music.
-    Editor/        Importers and build scripts.
-    Tests/         EditMode tests for Core.
+  Scenes/          Boot, MainMenu, Game, and one scene per district (District_Suburb, ...) loaded additively.
+  Scripts/
+    Core/          Pure C# rules: SnowGrid, tool shapes, economy, gates, save format. No UnityEngine, no network types.
+    Net/           Transport interface, Steam and local transports, messages, lobby, host "apply" layer.
+    Gameplay/      One folder per feature: Player, Tools, Carrying, Van, Devices, Pranks.
+    World/         District loading, snow view, Y-sort helpers.
+    UI/            Core/, Components/, Menus/<Screen>/, InGame/<Part>/, Shared/ (guidelines 07).
+    Consts/        Shared constants.
+    Extensions/    Helper extension methods.
+    Editor/        Editor tools, including the temporary map importer while it exists.
+  Prefabs/         <Feature>/ for gameplay, UI/ (Menus, InGame, Components), FX/ and FX/Particles/.
+  Data/            ScriptableObject assets: Config/, Tools/, Devices/, Districts/, Files/.
+  Tiles/           Tile assets and palettes: Ground/, Snow/, Objects/.
+  Art/  Audio/     Our own sprites and sounds, sorted by use.
+  Settings/        Input/ (the .inputactions asset), URP and other settings assets.
+  Mocks/           Mockups of each screen before it is built.
+  ThirdParty/      Art and sound packs, one folder per publisher and pack; git-ignored, never edited.
+  Tests/EditMode/  Tests for Core.
 docs/
-  PLAN.md          This document.
-CLAUDE.md          Short rules for Claude Code, copied from the list below.
+  PLAN.md  DECISIONS.md  ARCHITECTURE.md  STATUS.md  BALANCE.md  asset-intake-checklist.md  TEMPLATE_CHANGES.md
+  maps/            District PNG layers (the importer's input; kept for reference after import).
+CLAUDE.md          The Unity MCP rule, a pointer to the guidelines, commands, and Snow-Den's own rules.
+TODO.md            Checks only a person can do, ideas, placeholder swaps.
 ```
 
-**Map files:** each district has three PNG images of the same size, one pixel per tile. `ground.png` sets the tile type by colour (road, pavement, grass, wall, building floor). `snow.png` sets starting depth by brightness in five steps. `objects.png` marks device spawns, the van, gates and sprinklers by colour. An importer turns the three images into a district asset.
+**Boot scene:** a boot root holds the game-wide assets (input actions, `GameConfig`, audio library) and hands them to
+the systems first thing; it also holds the effects pool prefab and the UI root prefab. Scenes are made and kept by
+hand; no script assembles them at runtime.
 
-**Unity guidelines:** the folder layout above is a default. If the team's Unity guidelines define a different layout, naming scheme or architecture pattern, use theirs and keep the same separation: pure rules, networking, gameplay, world, UI, data. Add the guidelines file to the repository and link it from `CLAUDE.md` so every Claude Code session reads it first.
+**Map workflow**
 
-**Rules for Claude Code (put these in `CLAUDE.md`)**
+1. Claude draws each district as three PNG layers in `docs/maps/<District>/`, one pixel per tile: `ground.png` (tile
+   type by colour), `snow.png` (starting depth by brightness, five steps) and `objects.png` (device spawns, the van,
+   gates, sprinklers by colour).
+2. A temporary importer, run by hand, creates the district scene from them: a ground Tilemap, a snow Tilemap and
+   placed prefabs for spawns, the van and gates. It only creates new scenes and never overwrites an existing one.
+3. The owner looks at the result. Once approved, the district is a normal hand-owned scene; later changes are made in
+   the editor, not by re-importing.
+4. The importer is written in milestone 1 and deleted at the end of milestone 7, in the same commit that keeps the
+   last district.
 
-1. Game rules go in `Core` as plain C# with EditMode tests. `Core` never references Unity networking.
-2. Only the host changes game state. Client code sends a request and waits for the result.
-3. No balance number is written in code. Every price, timer, range and cap is a field on a ScriptableObject.
-4. Scenes are assembled by a bootstrap script from prefabs and data. There is one scene for the menu and one for the game.
-5. Every feature must work with one player and with four.
-6. Do not add systems that this plan lists as out of scope. Ask before adding any new system.
-7. After each milestone, run the tests, then write a short note in `docs/CHANGELOG.md` listing what was built and what was left out.
+**Rules for Claude (copied into `CLAUDE.md`)**
+
+1. Game rules go in `Core` as plain C# with EditMode tests. `Core` never references Unity or networking.
+2. Only the host changes game state. Client code sends a request and waits for the result. In milestones 1-4 every
+   state change already goes through one host-style "apply" function.
+3. No game-rule number is written in code. Every price, timer, range and cap is a field on `GameConfig` or a data asset.
+4. Looks live in prefabs and materials, not in code. Spawned things are prefabs.
+5. Scenes, prefabs, Tilemaps and data assets are hand-owned. Nothing builds them on its own; the only generator is the
+   temporary map importer.
+6. Every feature must work with one player and with four.
+7. Do not add systems that this plan lists as out of scope. Ask before adding any new system.
 
 ## Milestones
 
@@ -339,24 +382,32 @@ The build runs in ten milestones, each ending in something playable; the first f
 
 | # | Milestone | Build | Done when |
 | --- | --- | --- | --- |
-| 0 | Project setup | Unity project, folders, packages, pixel camera, `CLAUDE.md`, empty test passing | The project opens, builds for Windows, one EditMode test passes, and the Unity guidelines are in the repository and linked from CLAUDE.md |
-| 1 | Snow you can clear | `SnowGrid` in Core with tests; map importer; one grey-box test map; player walks with Y-sorting; dustpan and shovel lower snow; four snow-depth tile visuals | A solo player can clear a 32 x 32 test map and the cleared percentage reads 100% |
-| 2 | The full loop, solo | Buried devices, carrying, van with cracking timer, wallet, shop, tool data files, HUD | A solo player can find a device, crack it, buy the shovel, and feel faster |
-| 3 | All tools, placeholder art | Sled, snowblower with snow displacement, salt spreader, flamethrower, plow truck; laptop, metal detector, drone, signal booster | Every tool in the tier tables works solo on the test map |
+| 0 | Project setup | Unity 6 project (Universal 2D) in this repo; Pipeline package; Unity `.gitignore` (also ignoring `Assets/ThirdParty/`) and Git LFS `.gitattributes`; the docs set and `CLAUDE.md`; folders; packages; `.inputactions` with Player and UI maps and its wrapper; `GameConfig`; boot scene; `Core` assembly with one EditMode test; **asset search** written to `docs/asset-intake-checklist.md` | The project opens with the MCP connected, one EditMode test passes, the console is clean, and the owner has picked and imported the art and sound packs (or chosen placeholders) |
+| 1 | Snow you can clear | Tile size and pixel camera set from the chosen pack; `SnowGrid` in Core with tests; the temporary map importer; one 32 x 32 test district; player walks with Y-sorting; dustpan and shovel lower snow; four snow-depth tile visuals | A solo player can clear the test map and the cleared percentage reads 100% |
+| 2 | The full loop, solo | Buried devices, carrying, van with cracking timer, wallet, shop, tool data assets, HUD | A solo player can find a device, crack it, buy the shovel, and feel faster |
+| 3 | All tools | Sled, snowblower with snow displacement, salt spreader, flamethrower, plow truck; laptop, metal detector, drone, signal booster | Every tool in the tier tables works solo on the test map |
 | 4 | Fun check | Tune prices on the test map; add swing, crunch and pickup sounds, screen shake, snow particles | 15 minutes on the test map is enjoyable for someone who has not seen the game. If not, fix this before continuing |
 | 5 | Networking | Transport interface with Steam and local implementations, message layer, lobby, Steam invite, host-owned grid with delta sync, synced players, devices, van, wallet, upgrades; late join; local-transport test mode | Two machines play milestone 3 together for 20 minutes without the grid or wallet going out of sync |
 | 6 | Pranks | Snowball, bury, re-snow caps, sled shove, ice slide, fake pop-up, ringtone, scrambled controls; lobby toggle | Each prank works between two players and every limit in the Pranks table holds |
-| 7 | The town | Six district maps, gates and password fragments, late-tier hacks (heaters, plow bots, sprinklers), device files, save and continue | The game can be played from the first tile to the weather machine |
-| 8 | Ending and polish | Ending choice and two short scenes, credits, menu, settings, final art and audio swapped in, gamepad support | A full run takes four to six hours for one or two players playing efficiently and has no placeholder art |
-| 9 | Steam release prep | Real app ID, store page assets, achievements (about 12), Steam Deck check, four-player soak test | A four-player session of two hours completes on a release build downloaded from Steam |
+| 7 | The town | Six district maps through the importer, then the importer deleted; gates and password fragments; late-tier hacks (heaters, plow bots, sprinklers); device files; save and continue | The game can be played from the first tile to the weather machine |
+| 8 | Ending and polish | Ending choice and two short scenes, credits, menu, settings screen (display, audio, key rebinding), final art and audio swapped in, checks at every listed resolution | A full run takes four to six hours for one or two players playing efficiently and has no placeholder art |
+| 9 | Steam release prep | Real app ID; the Steam Playtest set up the same day the app exists; store page assets; achievements (about 12); four-player soak test | A four-player session of two hours completes on a release build downloaded from Steam |
 
 **Order rule:** milestones 1 to 4 use no networking code in gameplay, but all state changes already go through one host-style "apply" function. This makes milestone 5 a wrapping job, not a rewrite.
 
-**Cut list, in order, if time runs short:** plow bots, salt spreader, scrambled controls, the second ending scene, the signal booster, gamepad support.
+**Cut list, in order, if time runs short:** plow bots, salt spreader, scrambled controls, the second ending scene, the signal booster.
+
+**After launch:** gamepad support, Steam Deck check, an optional cracking minigame.
 
 ## Art and audio
 
-All art is 16 x 16 pixel tiles with a limited cold palette, and one warm orange reserved for technology so devices and hacked machines stand out against the snow.
+Art comes from ready packs first. Before anything is drawn or recorded, Claude searches for packs and writes
+`docs/asset-intake-checklist.md`; the owner picks and imports them, and the art below is fitted to what was found.
+
+**What we look for in a pack:** top-down pixel art at 32 x 32 px or smaller; a winter or snow set, or one that
+recolours well to a cold palette; a licence that allows a commercial game. The look target stays: a limited cold
+palette (blues, greys, white) with one warm orange, and teal, reserved for technology so devices and hacked machines
+stand out against the snow, and one red for warnings.
 
 **Art list**
 
@@ -365,15 +416,14 @@ All art is 16 x 16 pixel tiles with a limited cold palette, and one warm orange 
 | Ground tiles | About 40 | Road, pavement, grass, building floor, walls, doorways |
 | Snow overlay tiles | 4 depths, each with edge pieces | Deeper snow is brighter and covers more of the tile beneath; depth must be readable at a glance |
 | Buildings and props | About 30 | Houses, shops, office blocks, server racks, fences, lamp posts, the van |
-| Player character | 4 colour variants | 16 x 24 px; walk, swing, carry, stuck, slide, embarrassed; four directions |
+| Player character | 4 colour variants | Walk, swing, carry, stuck, slide, embarrassed; four directions; height follows the pack |
 | Tools | 8 snow, 8 tech | In-hand sprite and shop icon each |
 | Devices | 6 types plus about 6 oddities | Ground sprite and icon each |
 | Effects | About 10 | Snow puff, thrown snow arc, melt steam, ice sheen, data sparkle, flame |
 | UI | One set | HUD, shop, file reader styled as an old phone screen, pop-up pranks |
 
-**Palette:** about 24 colours. Blues, greys and white for the world; orange and teal for technology; one red for warnings.
-
-**Production:** placeholder art is coloured squares until milestone 4. Final art may be AI-generated and then cleaned up by hand in a pixel editor so tiles line up on the grid and share the palette.
+**Production:** what no pack covers starts as a placeholder inside its prefab. Snow overlay tiles are the most likely
+gap and may be drawn or AI-generated, then cleaned up by hand so they line up on the grid and share the palette.
 
 **Audio list**
 
@@ -394,12 +444,13 @@ The largest risk is that clearing snow is not fun on its own, which is why miles
 | Pranks become griefing | Friends stop playing | Hard caps in the Pranks table and the lobby toggle |
 | Solo play is slow or lonely | Many buyers play alone first | Tune pacing for one or two players; larger crews finishing faster is intended |
 | Scope grows | The game is meant to be small | The out-of-scope list and the cut list are binding |
-| Unity editor work that code cannot do | Slows a Claude Code workflow | PNG maps, bootstrap-built scenes, and data files keep hand editing to art import only |
+| No pack fits the cold look or the snow overlays | Art becomes the slow part | Pick packs that recolour well; plan the snow overlays as our own art from the start |
+| Districts drift from their PNGs after hand edits | Re-importing would wipe hand work | The importer never overwrites; after approval the scene is the source, and the PNGs are kept only for reference |
 
 **Open decisions**
 
 - [ ] Name check: search Steam and trademark listings for "Snow-Den" and close variants before making store assets. The name plays on a real person's surname, so keep that person and real events out of the game's text and marketing.
 - [ ] Price point and whether to publish a free demo of the Suburb district.
-- [ ] Whether cracking stays a timer or gains a small optional minigame after release.
 - [ ] Whether the plow truck seats a second player as a passenger.
 - [ ] Languages at launch.
+- [ ] Which art and sound packs to use (milestone 0, from the asset-intake checklist).
