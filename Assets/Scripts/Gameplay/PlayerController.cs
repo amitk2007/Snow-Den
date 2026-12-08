@@ -18,12 +18,16 @@ public class PlayerController : MonoBehaviour
     Vector2 facing = Vector2.down;
     Vector2 knock;
     Vector2 slide;
-    float nextUse;
+    // When each tool may be used again (the host keeps the same per tool): a long drone cooldown must not hold up the
+    // shovel.
+    readonly System.Collections.Generic.Dictionary<int, float> nextUse = new System.Collections.Generic.Dictionary<int, float>();
+    bool Ready(int tool) => !nextUse.TryGetValue(tool, out float t) || Time.time >= t;
     float nextThrow;
     bool usingTool;
     InputAction move, aim, use, interact, drop, switchTool, pause, throwAction, prank, struggle, toolSlot;
 
     public Vector2 AimWorld { get; private set; }
+    float nextHandsToast;
     public Vector2 Facing => facing;
     public bool IsUsing => usingTool;
 
@@ -59,10 +63,23 @@ public class PlayerController : MonoBehaviour
             knock = new Vector2(e.X, e.Y) * config.snowballKnockback;
         if (e.Kind == EventKind.DistrictChanged)
         {
-            var p = Session.Current.State.Players[Session.Current.LocalId];
-            body.position = new Vector2(p.X, p.Y);
-            transform.position = body.position;
+            // Every machine works out the new start spot itself and reports it at once: the pose this body last
+            // reported (by the old gate) must not win over the new district's start.
+            var s = Session.Current.State;
+            var spec = s.DistrictSpec;
+            Vector2 at;
+            if (spec != null)
+            {
+                Host.SpawnPoint(spec, Session.Current.LocalId, out float x, out float y);
+                at = new Vector2(x, y);
+            }
+            else at = new Vector2(s.Players[Session.Current.LocalId].X, s.Players[Session.Current.LocalId].Y);
+            body.position = at;
+            transform.position = at;
+            body.linearVelocity = Vector2.zero;
             slide = Vector2.zero;
+            knock = Vector2.zero;
+            Report();
         }
     }
 
@@ -106,10 +123,21 @@ public class PlayerController : MonoBehaviour
 
         var tool = session.Library.tools[me.Tool];
         usingTool = use.IsPressed() && me.FrozenLeft <= 0 && IsUsable(tool.behaviour);
-        if (usingTool && Time.time >= nextUse)
+        if (usingTool && Ready(me.Tool))
         {
-            nextUse = Time.time + Mathf.Max(0.05f, tool.cooldown);
-            session.UseTool(AimWorld);
+            nextUse[me.Tool] = Time.time + Mathf.Max(0.05f, tool.cooldown);
+            if (tool.twoHanded && Host.HandsFull(session.State, me))
+            {
+                // The host refuses it too; say why instead of doing nothing.
+                if (Time.time >= nextHandsToast)
+                {
+                    nextHandsToast = Time.time + 3f;
+                    ui.Toast($"The {tool.displayName} needs both hands. Put the device down first (Q) or take it to the van.");
+                }
+            }
+            // Aim at the tile shown in front (the facing), not the raw mouse point: with the mouse on the player's own
+            // tile the two could differ.
+            else session.UseTool(tileCentre + facing);
         }
 
         if (interact.WasPressedThisFrame()) Interact();
@@ -169,9 +197,9 @@ public class PlayerController : MonoBehaviour
         body.linearVelocity = v;
 
         // Plow truck: clears as it drives.
-        if (me.Driving && v.sqrMagnitude > 0.1f && Time.time >= nextUse)
+        if (me.Driving && v.sqrMagnitude > 0.1f && Ready(me.Tool))
         {
-            nextUse = Time.time + Mathf.Max(0.05f, tool.cooldown);
+            nextUse[me.Tool] = Time.time + Mathf.Max(0.05f, tool.cooldown);
             session.UseTool(body.position + v.normalized * 1.2f);
         }
     }
@@ -183,8 +211,22 @@ public class PlayerController : MonoBehaviour
         float r = feet != null ? feet.radius * 0.9f : 0.25f;
         Vector2 from = body.position + (feet != null ? feet.offset : Vector2.zero);
         float dt = Time.fixedDeltaTime, gap = config.wallTopGap;
-        if (v.x != 0 && g.BlocksMove(from.x + v.x * dt, from.y, r, from.x, from.y, wade, gap)) { v.x = 0; slide.x = 0; }
-        if (v.y != 0 && g.BlocksMove(from.x + v.x * dt, from.y + v.y * dt, r, from.x, from.y, wade, gap)) { v.y = 0; slide.y = 0; }
+        // A wall only grazed (a corner, or the wall above a one-tile corridor the feet poke into) steers the walk round
+        // it instead of stopping it.
+        float nudgeX = 0f, nudgeY = 0f;
+        if (v.x != 0 && g.BlocksMove(from.x + v.x * dt, from.y, r, from.x, from.y, wade, gap))
+        {
+            if (v.y == 0) nudgeY = g.NudgeAround(from.x, from.y, r, v.x * dt, 0f, wade, gap, config.cornerNudge);
+            v.x = 0; slide.x = 0;
+        }
+        if (v.y != 0 && g.BlocksMove(from.x + v.x * dt, from.y + v.y * dt, r, from.x, from.y, wade, gap))
+        {
+            if (v.x == 0 && nudgeY == 0) nudgeX = g.NudgeAround(from.x, from.y, r, 0f, v.y * dt, wade, gap, config.cornerNudge);
+            v.y = 0; slide.y = 0;
+        }
+        float walk = config.playerWalkSpeed;
+        if (nudgeY != 0) v.y = Mathf.Sign(nudgeY) * Mathf.Min(walk, Mathf.Abs(nudgeY) / dt);
+        if (nudgeX != 0) v.x = Mathf.Sign(nudgeX) * Mathf.Min(walk, Mathf.Abs(nudgeX) / dt);
         return v;
     }
 
@@ -269,7 +311,7 @@ public class PlayerController : MonoBehaviour
             session.Board();
             return;
         }
-        if (spec.HasWeatherMachine && Near(me, spec.MachineX, spec.MachineY, 3f))
+        if (spec.HasWeatherMachine && Near(me, spec.MachineX, spec.MachineY, s.Rules.MachineRange))
         {
             if (s.GateOpen) ui.OpenEndingChoice();
             else ui.Toast("The weather machine is locked. Find its admin login.");
@@ -279,7 +321,7 @@ public class PlayerController : MonoBehaviour
         {
             foreach (var sp in spec.Sprinklers)
             {
-                if (Near(me, sp.X + 0.5f, sp.Y + 0.5f, 2.5f))
+                if (Near(me, sp.X + 0.5f, sp.Y + 0.5f, s.Rules.SprinklerReach))
                 {
                     session.Sprinkler();
                     return;
@@ -327,7 +369,7 @@ public class PlayerController : MonoBehaviour
             float dist = to.magnitude;
             if (dist > config.snowballRange || dist < 0.01f) continue;
             float angle = Vector2.Angle(dir, to);
-            if (angle > 35f) continue;
+            if (angle > config.snowballAimAngle) continue;
             float score = dist + angle * 0.05f;
             if (score < bestScore) { bestScore = score; best = i; }
         }

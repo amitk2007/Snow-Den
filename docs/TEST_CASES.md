@@ -77,3 +77,4 @@ These are things a normal player will do without trying to break anything. Each 
 | B4 | `Host.TriggerSprinkler`, `ChooseEnding`, `Board`, `PlayerController.Interact` | Ranges 2.5, 3 and the 1-tile step out are written in code, not `GameConfig` (rule 3) |
 | B5 | `Host.Spawn` | The start spot is worked out from the bank and shop; may land in deep snow in a district (case M3) |
 | B6 | Clear bonus | Needs 99.9 %; a snowy tile no one can reach would make it impossible (case M4) |
+| B9 | `PlayerController` tool timer | One timer for every tool: a long cooldown (drone, booster) blocks all tools (found in the trailer run, fixed) |

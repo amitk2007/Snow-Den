@@ -69,7 +69,7 @@ namespace Core
     public enum EventKind : byte
     {
         Toast,           // A = message id (see EventText), B = value
-        Dug,             // X, Y = tile; A = player; B = tool
+        Dug,             // X, Y = tile; A = player; B = tool; C = facing (dx + 1) + (dy + 1) * 3
         DeviceFound,     // A = device
         DevicePicked,    // A = device, B = player
         DeviceDropped,   // A = device
@@ -93,6 +93,8 @@ namespace Core
         LootPicked,      // A = player, B = value, C = kind, X, Y = where
         Banked,          // A = player, B = amount
         Boarded,         // A = passenger, B = driver (B = -1: got out)
+        Salted,          // X, Y = tile; A = player
+        Placed,          // X, Y = where; A = player, B = tool (signal booster)
     }
 
     public struct GameEvent
@@ -182,7 +184,8 @@ namespace Core
             }
         }
 
-        public int CarryCapacity => Rules.HandCapacity + (Has(ToolBehaviour.Sled) ? Rules.SledCapacity : 0);
+        /// <summary>Devices one player can carry: in the hands, or on the sled once the crew owns one.</summary>
+        public int CarryCapacity => Has(ToolBehaviour.Sled) ? Rules.SledCapacity : Rules.HandCapacity;
 
         /// <summary>Cracking slots and seconds per device from the best cracker owned.</summary>
         public void Cracker(out int slots, out float seconds)

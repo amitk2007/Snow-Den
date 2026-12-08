@@ -15,7 +15,7 @@ using UnityEngine.UI;
 public static class Bot
 {
     // ---------------------------------------------------------------- settings
-    const float CaptureEvery = 0.1f;   // seconds of real time per recorded frame
+    static float CaptureEvery = 0.1f;  // seconds of real time per recorded frame (the trailer records every 0.05 s)
     const int VideoFps = 20;           // played back at 20 fps = 2x speed
 
     // ---------------------------------------------------------------- state
@@ -72,6 +72,7 @@ public static class Bot
         disabled.Clear();
         if (origSettings != null) { InputSystem.settings = origSettings; origSettings = null; }
         log?.Dispose(); log = null;
+        shots?.Dispose(); shots = null;
         results?.Dispose(); results = null;
         return "stopped after " + frames + " frames";
     }
@@ -565,6 +566,10 @@ public static class Bot
     // ---------------------------------------------------------------- the run
 
     static bool edges;
+    static bool trailer;
+    static bool prankOnly;
+
+    public static string RunPrankTest(string runName) { prankOnly = true; return RunTrailer(runName); }
 
     public static string RunEdges(string runName)
     {
@@ -577,7 +582,7 @@ public static class Bot
         Log(edges ? "Playtest bot: edge cases and likely mistakes, solo, real input. Test money is added where a case needs a tool."
                   : "Playtest bot: normal play in the Suburb, solo, real input (virtual keyboard and mouse).");
         yield return Wait(1f);
-        yield return Phase(edges ? EdgePlay() : NormalPlay());
+        yield return Phase(prankOnly ? PrankShot() : trailer ? TrailerPlay() : edges ? EdgePlay() : NormalPlay());
         Log("Run finished.");
         results?.WriteLine();
         foreach (var v in verdicts) results?.WriteLine(v);
@@ -1208,5 +1213,252 @@ public static class Bot
         int left = 0;
         for (int y = y0; y <= y1; y++) for (int x = x0; x <= x1; x++) if (!g.IsSolid(x, y) && g.Get(x, y) > 0) left++;
         Verdict("N14", left == 0, $"area ({x0},{y0})-({x1},{y1}) cleared: {left} snowy tiles left; district {g.ClearedShare * 100:0.0}% cleared");
+    }
+
+    // ---------------------------------------------------------------- trailer: every tool, shot by shot
+
+    static StreamWriter shots;
+
+    /// <summary>Records a showcase of every tool for the trailer, at 20 frames a second. Shots are marked in
+    /// shots.txt (name, first and last frame) for tools/playtest/make_trailer.py. The bot moves the player between
+    /// shots (a cut in the trailer) and gives itself test money; everything on screen is real play through real input.</summary>
+    public static string RunTrailer(string runName)
+    {
+        trailer = true;
+        CaptureEvery = 0.05f;
+        var r = Run(runName);
+        shots = new StreamWriter(Path.Combine(dir, "shots.txt"), false, Encoding.UTF8) { AutoFlush = true };
+        return r;
+    }
+
+    static string shotName;
+    static void ShotStart(string name) { shotName = name; shots?.WriteLine($"START {name} {frames}"); Log("SHOT " + name); }
+    static void ShotEnd() { shots?.WriteLine($"END {shotName} {frames}"); }
+
+    static IEnumerator Shot(string name, float seconds) { ShotStart(name); yield return Wait(seconds); ShotEnd(); }
+
+    static void Teleport(float x, float y)
+    {
+        var pc = UnityEngine.Object.FindAnyObjectByType<PlayerController>();
+        var rb = pc.GetComponent<Rigidbody2D>();
+        rb.position = new Vector2(x, y);
+        rb.linearVelocity = Vector2.zero;
+        pc.transform.position = new Vector3(x, y, pc.transform.position.z);
+        Host.SetPosition(G, S.LocalId, x, y);
+        var camf = UnityEngine.Object.FindAnyObjectByType<CameraFollow>();
+        if (camf != null) camf.transform.position = new Vector3(x, y, camf.transform.position.z);
+    }
+
+    /// <summary>Holds a move key and the mouse button with the aim kept just in front of the player.</summary>
+    static IEnumerator UseWhileMoving(Key? move, Vector2 aim, float seconds)
+    {
+        float end = Time.time + seconds;
+        if (move.HasValue) held.Add(move.Value);
+        lmb = true;
+        while (Time.time < end)
+        {
+            AimAt(Me.X + aim.x * 1.3f, Me.Y + 0.3f + aim.y * 1.3f);
+            yield return null;
+        }
+        lmb = false;
+        if (move.HasValue) held.Remove(move.Value);
+        yield return Wait(0.1f);
+    }
+
+    static IEnumerator Hold(Key k, float seconds) { held.Add(k); yield return Wait(seconds); held.Remove(k); }
+
+    static IEnumerator TrailerPlay()
+    {
+        if (S.InGame) { S.Leave(); yield return Wait(2f); }
+        mousePos = new Vector2(-50, -50);
+        yield return Shot("menu", 2.5f);
+        yield return Click("New game");
+        yield return Wait(3f);
+        G.PranksOn = true;
+
+        // ---- the start: a dustpan and a lot of snow
+        AimAt(Me.X + 2, Me.Y);
+        yield return Wait(0.6f);
+        ShotStart("dustpan");
+        Teleport(5.5f, 27.5f);
+        yield return UseWhileMoving(Key.D, Vector2.right, 4f);
+        ShotEnd();
+
+        // ---- shop: test money, buy the shovel by hand
+        G.Cash += 40000; G.Data += 5000; G.Changed();
+        Teleport(5.6f, 28.4f);
+        yield return Wait(0.5f);
+        ShotStart("shop");
+        yield return OpenShop();
+        yield return Wait(0.6f);
+        yield return BuyInShop(2);
+        yield return Wait(0.8f);
+        yield return BuyInShop(4);
+        yield return Wait(0.8f);
+        yield return BuyInShop(7);
+        yield return Wait(1.0f);
+        ShotEnd();
+        yield return Press(Key.Escape);
+        foreach (int id in new[] { 5, 6, 9, 11, 12, 15 }) { S.Buy(id); yield return Wait(0.15f); }
+        yield return Wait(0.5f);
+
+        // ---- shovel
+        yield return SelectByKey(2);
+        Teleport(10.5f, 26.5f);
+        yield return Wait(0.6f);
+        ShotStart("shovel");
+        yield return UseWhileMoving(Key.D, Vector2.right, 4.5f);
+        ShotEnd();
+
+        // ---- snowblower
+        yield return SelectByKey(4);
+        Teleport(14.5f, 13.5f);
+        yield return Wait(0.6f);
+        ShotStart("blower");
+        yield return UseWhileMoving(Key.D, Vector2.right, 4.2f);
+        ShotEnd();
+
+        // ---- salt
+        yield return SelectByKey(5);
+        Teleport(15.5f, 33.5f);
+        yield return Wait(0.6f);
+        ShotStart("salt");
+        yield return UseWhileMoving(Key.D, Vector2.right, 3.5f);
+        yield return Wait(1.5f);
+        ShotEnd();
+
+        // ---- flamethrower through ice
+        yield return SelectByKey(7);
+        Teleport(19.5f, 20.5f);
+        yield return Wait(0.6f);
+        ShotStart("flame");
+        yield return UseWhileMoving(Key.D, Vector2.right, 4.5f);
+        ShotEnd();
+
+        // ---- plow truck down the main street
+        Teleport(2.5f, 23.5f);
+        yield return SelectByKey(6);
+        yield return Wait(0.8f);
+        ShotStart("plow");
+        yield return Hold(Key.D, 4.5f);
+        ShotEnd();
+        yield return SelectByKey(7);
+
+        // ---- heaters on the streets
+        Teleport(8.5f, 30.5f);
+        yield return Wait(0.6f);
+        ShotStart("heaters");
+        S.Buy(13);
+        yield return Wait(5f);
+        ShotEnd();
+
+        // ---- plow bots
+        Teleport(5.5f, 26.5f);
+        yield return Wait(0.4f);
+        ShotStart("bots");
+        S.Buy(14);
+        yield return Wait(5f);
+        ShotEnd();
+
+        // ---- sprinklers
+        Teleport(22.5f, 26.6f);
+        yield return Wait(0.6f);
+        ShotStart("sprinkler");
+        yield return Press(Key.E);
+        yield return Wait(2.5f);
+        ShotEnd();
+
+        // ---- drone scan
+        yield return SelectByKey(11);
+        Teleport(30.5f, 12.5f);
+        yield return Wait(0.6f);
+        ShotStart("drone");
+        AimAt(Me.X + 1, Me.Y);
+        lmb = true; yield return Frames(4); lmb = false;
+        yield return Wait(2.5f);
+        ShotEnd();
+
+        // ---- signal booster
+        yield return SelectByKey(12);
+        Teleport(27.5f, 12.5f);
+        yield return Wait(0.6f);
+        ShotStart("booster");
+        AimAt(Me.X + 1, Me.Y);
+        lmb = true; yield return Frames(4); lmb = false;
+        yield return Wait(3f);
+        ShotEnd();
+
+        yield return PrankShot();
+
+        // ---- key devices: flame them out, carry them to the van, crack them
+        yield return SelectByKey(7);
+        foreach (var at in new[] { new Vector2(46.5f, 6.5f), new Vector2(43.5f, 13.5f) })
+        {
+            Teleport(at.x, at.y);
+            yield return Wait(0.6f);
+            ShotStart("dig-device");
+            yield return UseWhileMoving(null, Vector2.down, 1.0f);
+            yield return Hold(Key.S, 0.45f);
+            yield return Wait(0.3f);
+            yield return Press(Key.E);
+            yield return Wait(1.2f);
+            ShotEnd();
+            Teleport(4.5f, 27.0f);
+            yield return Wait(0.7f);
+            ShotStart("van");
+            yield return Press(Key.E);
+            yield return Wait(2.5f);
+            ShotEnd();
+        }
+
+        // ---- the gate
+        float waitUntil = Time.time + 60f;
+        ShotStart("cracking");
+        while (!G.GateOpen && Time.time < waitUntil) yield return Wait(0.5f);
+        yield return Wait(2.5f);
+        ShotEnd();
+        Log($"  gate open {G.GateOpen}");
+        Teleport(9.5f, 45.2f);
+        yield return Wait(0.7f);
+        ShotStart("gate");
+        yield return Press(Key.E);
+        yield return Wait(4f);
+        ShotEnd();
+    }
+
+    static IEnumerator PrankShot()
+    {
+        // ---- pranks: a friend joins; snowball, then bury them with the blower
+        if (prankOnly)
+        {
+            if (S.InGame) { S.Leave(); yield return Wait(2f); }
+            yield return Click("New game");
+            yield return Wait(3f);
+            G.Owned[4] = true; G.Changed();
+        }
+        G.PranksOn = true;
+        var blower = G.Content.Tools[4];
+        Teleport(26.5f, 37.5f);
+        Host.AddPlayer(G, 1, "Sam");
+        Host.SetPosition(G, 1, 26.5f + 1 + Math.Max(1, blower.ThrowDistance), 37.5f);
+        G.Changed();
+        yield return SelectByKey(4);
+        yield return Wait(0.8f);
+        ShotStart("prank");
+        AimAt(G.Players[1].X, G.Players[1].Y + 0.3f);
+        yield return Wait(0.2f);
+        yield return Press(Key.F);
+        yield return Wait(0.9f);
+        yield return Press(Key.F);
+        yield return Wait(0.9f);
+        G.Players[1].BuryImmuneLeft = 0;
+        Log($"  before blow: me ({Me.X:0.00},{Me.Y:0.00}) tool {G.Content.Tools[Me.Tool].Name} carry {Me.Carry.Count} sam ({G.Players[1].X:0.00},{G.Players[1].Y:0.00}) front depth {G.Grid.Get(Tx + 1, Ty)} sam depth {G.Grid.Get((int)G.Players[1].X, (int)G.Players[1].Y)}");
+        yield return UseWhileMoving(null, Vector2.right, 1.6f);
+        Log($"  after blow: front depth {G.Grid.Get(Tx + 1, Ty)} sam depth {G.Grid.Get((int)G.Players[1].X, (int)G.Players[1].Y)} sam stuck {G.Players[1].StuckLeft:0.0}");
+        yield return Wait(1.5f);
+        ShotEnd();
+        Host.RemovePlayer(G, 1);
+        G.Changed();
+
     }
 }

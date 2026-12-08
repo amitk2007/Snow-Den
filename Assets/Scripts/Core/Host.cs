@@ -20,7 +20,8 @@ namespace Core
             foreach (var d in s.Devices)
             {
                 if (d.Status == DeviceStatus.Queued || d.Status == DeviceStatus.Cracking) keep.Add(d);
-                else if (d.Status == DeviceStatus.Carried)
+                // Carried and found-but-left devices go into the van's queue: nothing found is ever lost.
+                else if (d.Status == DeviceStatus.Carried || d.Status == DeviceStatus.Loose)
                 {
                     d.Status = DeviceStatus.Queued;
                     d.Carrier = -1;
@@ -92,14 +93,18 @@ namespace Core
 
         /// <summary>Where a player starts in a district: next to the van, or between the bank and shop when there are
         /// both, so they are in view from the first second.</summary>
-        static void Spawn(DistrictSpec spec, PlayerState p)
+        static void Spawn(DistrictSpec spec, PlayerState p) => SpawnPoint(spec, p.Id, out p.X, out p.Y);
+
+        /// <summary>Where player <paramref name="id"/> starts in a district. Every machine can work it out, so a client
+        /// moves its own player there when the district changes.</summary>
+        public static void SpawnPoint(DistrictSpec spec, int id, out float x, out float y)
         {
-            p.X = spec.VanX + p.Id * 0.6f - 0.9f;
-            p.Y = spec.VanY - 1.5f;
+            x = spec.VanX + id * 0.6f - 0.9f;
+            y = spec.VanY - 1.5f;
             if (spec.HasBank && spec.HasShop)
             {
-                p.X = (spec.BankX + spec.ShopX) * 0.5f + p.Id * 0.6f - 0.9f;
-                p.Y = Math.Min(spec.BankY, spec.ShopY) - 0.3f;
+                x = (spec.BankX + spec.ShopX) * 0.5f + id * 0.6f - 0.9f;
+                y = Math.Min(spec.BankY, spec.ShopY) - 0.3f;
             }
         }
 
@@ -181,7 +186,7 @@ namespace Core
             if (p.RidingWith >= 0)
             {
                 p.RidingWith = -1;
-                p.X += 1f; // step out beside the truck
+                p.X += s.Rules.BoardStepOut; // step out beside the truck
                 s.Emit(EventKind.Boarded, id, -1);
                 s.Changed();
                 return true;
@@ -201,7 +206,7 @@ namespace Core
             {
                 if (!r.Active || r.RidingWith != driver) continue;
                 r.RidingWith = -1;
-                r.X += 1f;
+                r.X += s.Rules.BoardStepOut;
                 s.Emit(EventKind.Boarded, r.Id, -1);
             }
         }
@@ -246,7 +251,7 @@ namespace Core
                     used = Dig(s, p, tool, front, dx, dy);
                     break;
                 case ToolBehaviour.Salt:
-                    used = Salt(s, tool, front, dx, dy);
+                    used = Salt(s, p, tool, front, dx, dy);
                     break;
                 case ToolBehaviour.Drone:
                     s.Emit(EventKind.DroneScan, id);
@@ -256,6 +261,7 @@ namespace Core
                     s.Boosters.Clear();
                     s.Boosters.Add(new BoosterState { X = p.X, Y = p.Y });
                     s.Changed();
+                    s.Emit(EventKind.Placed, id, tool.Id, 0, p.X, p.Y);
                     used = true;
                     break;
                 default:
@@ -266,7 +272,8 @@ namespace Core
             return used;
         }
 
-        static bool HandsFull(GameState s, PlayerState p) =>
+        /// <summary>True when the player's hands are taken by a device (no sled to put it on): two-handed tools wait.</summary>
+        public static bool HandsFull(GameState s, PlayerState p) =>
             p.Carry.Count > 0 && !s.Has(ToolBehaviour.Sled);
 
         static bool Dig(GameState s, PlayerState p, ToolSpec tool, GridPos front, int dx, int dy)
@@ -296,7 +303,7 @@ namespace Core
                 if (removed > 0)
                 {
                     any = true;
-                    s.Emit(EventKind.Dug, p.Id, tool.Id, 0, t.X, t.Y);
+                    s.Emit(EventKind.Dug, p.Id, tool.Id, (dx + 1) + (dy + 1) * 3, t.X, t.Y);
                     if (tool.MovesSnow && tool.ThrowDistance > 0) Throw(s, p, t, dx, dy, tool.ThrowDistance, removed);
                 }
                 if (g.Get(t.X, t.Y) == 0) Reveal(s, t.X, t.Y, tool.Behaviour == ToolBehaviour.Flame);
@@ -326,7 +333,7 @@ namespace Core
             }
         }
 
-        static bool Salt(GameState s, ToolSpec tool, GridPos front, int dx, int dy)
+        static bool Salt(GameState s, PlayerState p, ToolSpec tool, GridPos front, int dx, int dy)
         {
             shapeTiles.Clear();
             ToolShapes.Tiles(tool.Shape, front, dx, dy, tool.Reach, shapeTiles);
@@ -334,7 +341,9 @@ namespace Core
             foreach (var t in shapeTiles)
             {
                 if (!s.Grid.IsInside(t) || s.Grid.Get(t.X, t.Y) == 0) continue;
-                s.Grid.SetSalt(s.Grid.Index(t.X, t.Y), true);
+                int i = s.Grid.Index(t.X, t.Y);
+                if (!s.Grid.IsSalted(i)) s.Emit(EventKind.Salted, p.Id, 0, 0, t.X, t.Y);
+                s.Grid.SetSalt(i, true);
                 any = true;
             }
             return any;
@@ -476,8 +485,15 @@ namespace Core
             s.Changed();
             s.Emit(EventKind.Bought, tool);
             if (t.Behaviour == ToolBehaviour.Heaters || t.Behaviour == ToolBehaviour.Bots) Activate(s, t);
+            // A new snow tool goes straight into the buyer's hands, so they feel it at once. The plow truck waits:
+            // taking it out starts driving.
+            if (buyer >= 0 && buyer < GameState.MaxPlayers && s.Players[buyer].Active && IsHandTool(t.Behaviour))
+                SelectTool(s, buyer, tool);
             return true;
         }
+
+        static bool IsHandTool(ToolBehaviour b) =>
+            b == ToolBehaviour.Dig || b == ToolBehaviour.Blower || b == ToolBehaviour.Salt || b == ToolBehaviour.Flame;
 
         /// <summary>Turns on a bought hack (heaters, plow bots) in the current district.</summary>
         public static bool ActivateHack(GameState s, int tool)
@@ -500,7 +516,7 @@ namespace Core
             {
                 if (s.Bots.Count > 0) return false;
                 for (int i = 0; i < s.Rules.BotCount; i++)
-                    s.Bots.Add(new BotState { X = spec.VanX + 1.5f + i, Y = spec.VanY - 1f });
+                    s.Bots.Add(new BotState { X = spec.VanX + s.Rules.BotStartX + i, Y = spec.VanY + s.Rules.BotStartY });
             }
             else return false;
             s.Changed();
@@ -516,7 +532,7 @@ namespace Core
             foreach (var sp in spec.Sprinklers)
             {
                 float dx = sp.X + 0.5f - p.X, dy = sp.Y + 0.5f - p.Y;
-                if (dx * dx + dy * dy > 2.5f * 2.5f) continue;
+                if (dx * dx + dy * dy > s.Rules.SprinklerReach * s.Rules.SprinklerReach) continue;
                 int r = s.Rules.SprinklerRadius;
                 for (int y = sp.Y - r; y <= sp.Y + r; y++)
                 for (int x = sp.X - r; x <= sp.X + r; x++)
@@ -561,7 +577,7 @@ namespace Core
             if (spec == null || !spec.HasWeatherMachine || s.Ending >= 0) return false;
             if (!s.GateOpen) return false;
             float dx = p.X - spec.MachineX, dy = p.Y - spec.MachineY;
-            if (dx * dx + dy * dy > 3f * 3f) return false;
+            if (dx * dx + dy * dy > s.Rules.MachineRange * s.Rules.MachineRange) return false;
             s.Ending = choice == 0 ? 0 : 1;
             s.Changed();
             s.Emit(EventKind.Ending, s.Ending);
@@ -705,7 +721,10 @@ namespace Core
 
         public enum Station { None, Van, Bank, Shop }
 
-        /// <summary>The closest of the van, bank and shop the player is in reach of (they stand close together).</summary>
+        /// <summary>
+        /// Which station E uses here. The bank and shop have small spots at their doors and win when the player stands at
+        /// one (the closer of the two); the van, with its wider reach, is used otherwise.
+        /// </summary>
         public static Station NearestStation(GameState s, PlayerState p)
         {
             var spec = s.DistrictSpec;
@@ -718,9 +737,10 @@ namespace Core
                 float dx = p.X - x, dy = p.Y - y, d = dx * dx + dy * dy;
                 if (d <= range * range && d < bestDist) { bestDist = d; best = st; }
             }
-            Try(Station.Van, true, spec.VanX, spec.VanY, s.Rules.VanRange);
             Try(Station.Bank, spec.HasBank, spec.BankX, spec.BankY, s.Rules.BankRange);
             Try(Station.Shop, spec.HasShop, spec.ShopX, spec.ShopY, s.Rules.BankRange);
+            if (best != Station.None) return best;
+            Try(Station.Van, true, spec.VanX, spec.VanY, s.Rules.VanRange);
             return best;
         }
 

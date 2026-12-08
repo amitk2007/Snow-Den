@@ -3,6 +3,17 @@
 Every owner decision for Snow-Den, with the date, the owner's words and the reason. Newest first. These override
 `docs/PLAN.md` where they differ. Design decisions made while planning are in the Decisions log in `docs/PLAN.md`.
 
+## 2026-12-08 · Playtest bugs fixed, tool effects, trailer
+
+| Topic | Owner's words / call | What it means | Why |
+|---|---|---|---|
+| Bugs | "fix all the bugs" | The nine bugs in `docs/PLAYTEST_REPORT.md` are fixed, each with a test or a recorded check | Owner |
+| Found devices on travel (Claude's call, the owner left it open) | | A found device still on the ground goes into the van's queue on travel, like a carried one, with no warning needed | The plan: devices are never lost; a warning would still lose it if ignored |
+| New tool in hand (Claude's call, the owner left it open) | | Buying a shovel, snowblower, salt spreader or flamethrower puts it in the buyer's hands; the plow truck waits for the player | The first use is the fun; the truck would start driving on its own |
+| Corridors (Claude's call) | | A walk that only grazes a wall is steered round it by up to `cornerNudge` (0.3 tiles) instead of stopping | Walls stay walls, but nothing catches on a corner or the wall above a corridor |
+| Tool effects | "we need other effects for every tool that fits this tool" | Fire for the flamethrower, thrown snow chunks for the blower and plow (plus exhaust), salt grains, ice shards, drone radar, booster waves, heat shimmer on heated streets, water for sprinklers, puffs and chunks for plow bots, a scoop toss for dig tools. Steam stays only where snow melts. Drawn by `tools/art/draw_tool_fx.py`, listed in `docs/MADE_ASSETS.md` | Owner |
+| Trailer | "recreate the small, let's say 1 minute video, and make it look like a trailer" | `Bot.RunTrailer` records every tool at real speed; `tools/playtest/make_trailer.py` cuts it with title, labels, district music and tool sounds: `Recordings/trailer3/trailer.mp4` (55 s, git-ignored). The end card says "Coming soon"; it is for the owner, not published | Owner |
+
 ## 2026-12-08 · Test cases and recorded playtest
 
 | Topic | Owner's words / call | What it means | Why |

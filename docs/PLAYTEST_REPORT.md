@@ -19,6 +19,7 @@ videos.
 |---|---|---|---|
 | run2 | **Normal play**: new game → coins → bank → shop → first device → cracking → clearing the yard → read a file → shovel → both key devices → gate → Main Street | `Recordings/run2/playtest.mp4` (2:19) | `docs/playtest/run2-normal-play-timeline.md` |
 | run5 | **Edge cases** (with $6000 of test money for the tools) | `Recordings/run5-edges/playtest.mp4` (0:36) | `docs/playtest/run5-edge-cases-timeline.md` |
+| trailer3 | **Trailer run** after the fixes: every tool with its effect, a friend buried, both keys, the gate. Frames every 0.05 s (real speed), cut by `tools/playtest/make_trailer.py` (`Bot.RunTrailer`) | `Recordings/trailer3/trailer.mp4` (0:55) | `Recordings/trailer3/log.txt`, `shots.txt` |
 | run1 | First try of normal play, stopped early: it shows the corridor stops (B7) | `Recordings/run1/playtest.mp4` (0:45) | `docs/playtest/run1-corridor-stops-timeline.md` |
 
 Each folder also has `playtest_clean.mp4` (no captions), `playtest.srt` (captions on their own), `log.txt` (every
@@ -30,9 +31,25 @@ To run again: open `Assets/Scenes/Boot.unity`, enter Play Mode, then `script_run
 `python tools/playtest/make_video.py Recordings/<run name>`. `Bot.Stop` gives the keyboard and mouse back if a run is
 stopped half way.
 
-## Bugs found (to fix)
+## Bugs found
 
-Times are **video time** in the named run.
+Times are **video time** in the named run. **All nine are fixed** (M9.7); each fix has an EditMode test in
+`Assets/Tests/EditMode/PlaytestBugTests.cs` or was checked in the recorded trailer run (`Recordings/trailer3`).
+
+| # | Fix |
+|---|---|
+| 1 | Every machine works out the new start spot itself (`Host.SpawnPoint`) and the controller moves its body there and reports it when the district changes |
+| 2 | Found devices left on the ground go into the van's queue on travel, like carried ones (owner's rule: devices are never lost). Seen in trailer3: the two left behind cracked in Main Street |
+| 3 | A walk that only grazes a wall (a corner, or the wall above a one-tile corridor) is steered round it (`SnowGrid.NudgeAround`, `GameConfig.cornerNudge`) |
+| 4 | E uses the bank or shop when standing at its door; the van only otherwise |
+| 5 | The tool is used on the tile shown in front (the facing), not the raw mouse point |
+| 6 | Toast: "The Snowblower needs both hands. Put the device down first (Q) or take it to the van." |
+| 7 | The sled carries four (`Rules.SledCapacity`), hands one |
+| 8 | Sprinkler reach, weather machine reach, the step out of the plow truck, the bots' start spot and the snowball aim cone are `GameConfig` fields, listed in `docs/BALANCE.md` |
+| 9 | Found while recording the trailer: after the drone or booster (long cooldowns), **no tool worked** until that cooldown ended, because the controls kept one timer for all tools. Each tool now has its own, like the host |
+
+Also from the report: a newly bought snow tool (shovel, snowblower, salt spreader, flamethrower) goes straight into the
+buyer's hands (case M8). The plow truck does not, because taking it out starts driving.
 
 | # | Bug | Seen at | What happens | Likely cause |
 |---|---|---|---|---|

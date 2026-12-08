@@ -16,6 +16,8 @@ public class FxAnim : MonoBehaviour
     Vector3 to;
     bool arc;
     float arcSeconds;
+    float arcHeight;
+    bool landed;
 
     public static FxAnim Spawn(FxAnim prefab, Vector2 at)
     {
@@ -31,12 +33,14 @@ public class FxAnim : MonoBehaviour
         fx.transform.position = at;
         fx.time = 0;
         fx.arc = false;
+        fx.landed = false;
         fx.gameObject.SetActive(true);
         return fx;
     }
 
-    /// <summary>Flies from one point to another in an arc, then plays its frames at the end (thrown snowball).</summary>
-    public static void Throw(FxAnim prefab, Vector2 from, Vector2 to, float seconds)
+    /// <summary>Flies from one point to another in an arc showing its first frame, then plays the rest of its frames
+    /// where it lands (a thrown snowball or snow chunk splatting).</summary>
+    public static void Throw(FxAnim prefab, Vector2 from, Vector2 to, float seconds, float height = 0.8f)
     {
         var fx = Spawn(prefab, from);
         if (fx == null) return;
@@ -44,6 +48,7 @@ public class FxAnim : MonoBehaviour
         fx.from = from;
         fx.to = to;
         fx.arcSeconds = Mathf.Max(0.05f, seconds);
+        fx.arcHeight = height;
     }
 
     void Update()
@@ -53,11 +58,15 @@ public class FxAnim : MonoBehaviour
         {
             float t = Mathf.Clamp01(time / arcSeconds);
             var p = Vector3.Lerp(from, to, t);
-            p.y += Mathf.Sin(t * Mathf.PI) * 0.8f;
+            p.y += Mathf.Sin(t * Mathf.PI) * arcHeight;
             transform.position = p;
             sprite.sprite = frames.Length > 0 ? frames[0] : null;
-            if (t >= 1f) Release();
-            return;
+            if (t < 1f) return;
+            if (frames.Length <= 1) { Release(); return; }
+            // Landed: play the remaining frames on the spot.
+            arc = false;
+            landed = true;
+            time = frameSeconds;
         }
         int f = (int)(time / frameSeconds);
         if (f >= frames.Length)
@@ -66,7 +75,7 @@ public class FxAnim : MonoBehaviour
             return;
         }
         sprite.sprite = frames[f];
-        transform.position += (Vector3)(drift * Time.deltaTime);
+        if (!landed) transform.position += (Vector3)(drift * Time.deltaTime);
     }
 
     void Release()

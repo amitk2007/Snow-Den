@@ -20,6 +20,10 @@ public class GameConfig : ScriptableObject
     [Min(0)] public int baseWadeDepth = 1; // TUNE
     [Tooltip("How far (in tiles) a deep-snow or ice wall stops a player walking down onto it, so their feet stay off its raised top. Match the snow's drawn lift (4 px = 0.25).")]
     [Range(0f, 0.5f)] public float wallTopGap = 0.25f; // TUNE
+    [Tooltip("How far (in tiles) a walk is steered round a snow or ice wall it only grazes (a corner, or the wall above a one-tile corridor), instead of stopping dead.")]
+    [Range(0f, 0.5f)] public float cornerNudge = 0.3f; // TUNE
+    [Tooltip("How far (in degrees) from the aim a friend may stand and still be hit by a snowball.")]
+    [Range(5f, 90f)] public float snowballAimAngle = 35f; // TUNE
     [Tooltip("Struggle presses needed to cut a bury short: seconds removed per press.")]
     [Min(0f)] public float strugglePerPress = 0.35f; // TUNE
 
@@ -44,6 +48,12 @@ public class GameConfig : ScriptableObject
     [Min(0f)] public float pickupRange = 1.5f; // TUNE
     [Min(0f)] public float vanRange = 3f; // TUNE
     [Min(0f)] public float gateRange = 2.5f; // TUNE
+    [Tooltip("How close (tiles) to the weather machine E opens the ending choice.")]
+    [Min(0.5f)] public float machineRange = 3f; // TUNE
+    [Tooltip("How close (tiles) to a sprinkler E turns it on (with the sprinkler hack).")]
+    [Min(0.5f)] public float sprinklerReach = 2.5f; // TUNE
+    [Tooltip("How far (tiles) a passenger steps away from the plow truck when getting out.")]
+    [Min(0.5f)] public float boardStepOut = 1f; // TUNE
 
     [Header("Tech")]
     [Min(0f)] public float saltMeltSeconds = 5f; // TUNE
@@ -51,6 +61,8 @@ public class GameConfig : ScriptableObject
     public int sprinklerRadius = 3; // TUNE
     [Min(0f)] public float heaterSeconds = 120f; // TUNE
     public int botCount = 2; // TUNE
+    [Tooltip("Where the plow bots start, in tiles from the van (each next bot one tile further right).")]
+    public Vector2 botStart = new Vector2(1.5f, -1f); // TUNE
     [Min(0f)] public float botStepSeconds = 1.5f; // TUNE
     [Min(0f)] public float botSpeed = 2f; // TUNE
     [Min(0f)] public float boosterRange = 8f; // TUNE
@@ -97,6 +109,8 @@ public class GameConfig : ScriptableObject
             ScrambleSeconds = scrambleSeconds, MaxPlayerSpeed = Mathf.Max(playerWalkSpeed, iceSlideSpeed) * 3f,
             BaseWadeDepth = baseWadeDepth, IceBlockHits = iceBlockHits,
             LootPickupRange = lootPickupRange, BankRange = bankRange, BoardRange = boardRange,
+            MachineRange = machineRange, SprinklerReach = sprinklerReach, BoardStepOut = boardStepOut,
+            BotStartX = botStart.x, BotStartY = botStart.y,
         };
     }
 }

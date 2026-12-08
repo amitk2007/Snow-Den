@@ -87,6 +87,31 @@ namespace Core
             return false;
         }
 
+        /// <summary>
+        /// When a step along one axis is blocked by a wall the circle only grazes (a corner, or a corridor wall the feet
+        /// poke into), the smallest sideways shift (across the step, at most <paramref name="maxNudge"/>) that lets the
+        /// step through. 0 when the step is free or no shift that small helps. The caller steers that way, so walking
+        /// into a corridor or past a corner slides round it instead of stopping dead.
+        /// </summary>
+        public float NudgeAround(float x, float y, float radius, float stepX, float stepY, int wadeDepth, float topGap,
+            float maxNudge)
+        {
+            if (!BlocksMove(x + stepX, y + stepY, radius, x, y, wadeDepth, topGap)) return 0f;
+            bool horizontal = System.Math.Abs(stepX) >= System.Math.Abs(stepY);
+            const float step = 0.02f;
+            for (float o = step; o <= maxNudge + 1e-4f; o += step)
+            {
+                for (int sign = -1; sign <= 1; sign += 2)
+                {
+                    float ox = horizontal ? 0f : o * sign, oy = horizontal ? o * sign : 0f;
+                    if (BlocksMove(x + ox, y + oy, radius, x, y, wadeDepth, topGap)) continue;
+                    if (BlocksMove(x + ox + stepX, y + oy + stepY, radius, x + ox, y + oy, wadeDepth, topGap)) continue;
+                    return o * sign;
+                }
+            }
+            return 0f;
+        }
+
         /// <summary>How far a circle reaches into a tile's box (its top raised by gap); 0 or less when apart.</summary>
         static float Overlap(float cx, float cy, float r, int tx, int ty, float gap)
         {

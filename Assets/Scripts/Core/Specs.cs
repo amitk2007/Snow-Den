@@ -149,6 +149,11 @@ namespace Core
         public float LootPickupRange = 0.8f;
         public float BankRange = 1.5f;
         public float BoardRange = 1.5f;
+        public float MachineRange = 3f;
+        public float SprinklerReach = 2.5f;
+        public float BoardStepOut = 1f;
+        public float BotStartX = 1.5f;
+        public float BotStartY = -1f;
     }
 
     /// <summary>The full game content: tools, devices, districts and rule numbers.</summary>

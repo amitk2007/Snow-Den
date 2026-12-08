@@ -10,6 +10,21 @@ public class Feedback : MonoBehaviour
     [SerializeField] private FxAnim sparkle;
     [SerializeField] private FxAnim steam;
     [SerializeField] private FxAnim snowballArc;
+    [Header("Tool effects")]
+    [SerializeField] private FxAnim fire;
+    [SerializeField] private FxAnim smoke;
+    [SerializeField] private FxAnim snowChunk;
+    [SerializeField] private FxAnim salt;
+    [SerializeField] private FxAnim radar;
+    [SerializeField] private FxAnim signal;
+    [SerializeField] private FxAnim water;
+    [SerializeField] private FxAnim heat;
+    [SerializeField] private FxAnim iceShards;
+    [Tooltip("Seconds between the running effects: booster waves, heater shimmer on the streets, plow bot puffs.")]
+    [SerializeField] private float boosterPulseSeconds = 1.2f;
+    [SerializeField] private float heaterPulseSeconds = 0.12f;
+    [SerializeField] private float botPuffSeconds = 0.35f;
+    float nextBooster, nextHeat, nextBot;
     [SerializeField] private CameraFollow cameraFollow;
     [SerializeField] private UiRoot ui;
     [SerializeField] private SnowView snowView;
@@ -50,8 +65,8 @@ public class Feedback : MonoBehaviour
             {
                 var at = new Vector2(e.X + 0.5f, e.Y + 0.5f);
                 var tool = lib.tools[e.B];
-                var fx = tool.behaviour == ToolBehaviour.Flame ? steam : snowPuff;
-                FxAnim.Spawn(fx, at);
+                var dir = new Vector2(e.C % 3 - 1, e.C / 3 - 1);
+                ToolLooks(tool, e.A >= 0 && e.A < GameState.MaxPlayers ? s.Players[e.A] : null, at, dir);
                 if (snd != null)
                 {
                     if (tool.behaviour == ToolBehaviour.Blower || tool.behaviour == ToolBehaviour.Plow)
@@ -66,7 +81,8 @@ public class Feedback : MonoBehaviour
             case EventKind.IceChipped:
             {
                 var at = new Vector2(e.X + 0.5f, e.Y + 0.5f);
-                FxAnim.Spawn(e.B == 1 ? snowPuff : sparkle, at);
+                FxAnim.Spawn(iceShards != null ? iceShards : sparkle, at);
+                if (e.B == 1) FxAnim.Spawn(snowPuff, at);
                 Play(e.B == 1 ? snd?.iceBreak : snd?.iceChip, at, 0.8f);
                 if (e.A == me) cameraFollow.Shake(e.B == 1 ? 0.08f : 0.03f, 0.08f);
                 break;
@@ -162,7 +178,20 @@ public class Feedback : MonoBehaviour
                 if (e.A == me) ui.Toast("Your controls are scrambled!");
                 break;
             case EventKind.DroneScan:
+            {
+                var p = s.Players[e.A];
+                var at = new Vector2(p.X, p.Y + 0.5f);
+                FxAnim.Spawn(radar, at);
+                FxAnim.Spawn(signal, at + Vector2.up * 0.8f);
                 if (e.A == me) ui.Toast("Drone scan: buried devices marked");
+                break;
+            }
+            case EventKind.Salted:
+                FxAnim.Spawn(salt, new Vector2(e.X + 0.5f, e.Y + 0.6f));
+                break;
+            case EventKind.Placed:
+                FxAnim.Spawn(signal, new Vector2(e.X, e.Y + 0.8f));
+                FxAnim.Spawn(sparkle, new Vector2(e.X, e.Y + 0.3f));
                 break;
             case EventKind.HackOn:
                 ui.Toast(lib.tools[e.A].displayName + " is running");
@@ -170,7 +199,8 @@ public class Feedback : MonoBehaviour
                 break;
             case EventKind.Sprinkler:
                 Play(snd?.meltHiss);
-                for (int k = 0; k < 6; k++) FxAnim.Spawn(steam, new Vector2(e.X + 0.5f, e.Y + 0.5f) + Random.insideUnitCircle * 2.5f);
+                for (int k = 0; k < 8; k++) FxAnim.Spawn(water, new Vector2(e.X + 0.5f, e.Y + 0.5f) + Random.insideUnitCircle * 2.5f);
+                for (int k = 0; k < 4; k++) FxAnim.Spawn(sparkle, new Vector2(e.X + 0.5f, e.Y + 0.5f) + Random.insideUnitCircle * 2.5f);
                 break;
             case EventKind.Ending:
                 ui.PlayEnding(e.A, snowView);
@@ -178,6 +208,95 @@ public class Feedback : MonoBehaviour
             case EventKind.Toast:
                 ui.Toast(ToastText((ToastId)e.A, e.B, s));
                 break;
+        }
+    }
+
+    /// <summary>What each tool's hit looks like: the shovel scoops, the blower and plow throw chunks, the salt rains
+    /// grains (its own event), the flamethrower burns and melts.</summary>
+    void ToolLooks(ToolDef tool, PlayerState by, Vector2 at, Vector2 dir)
+    {
+        switch (tool.behaviour)
+        {
+            case ToolBehaviour.Flame:
+                FxAnim.Spawn(fire, at);
+                FxAnim.Spawn(steam, at + Random.insideUnitCircle * 0.3f);
+                if (by != null)
+                {
+                    // A tongue of fire from the nozzle to the tile.
+                    var from = new Vector2(by.X, by.Y + 0.4f);
+                    FxAnim.Spawn(fire, Vector2.Lerp(from, at, 0.5f));
+                }
+                break;
+            case ToolBehaviour.Blower:
+            {
+                FxAnim.Spawn(snowPuff, at);
+                int far = Mathf.Max(1, tool.throwDistance);
+                for (int k = 0; k < 3; k++)
+                {
+                    var land = at + dir * far + Random.insideUnitCircle * 0.6f;
+                    FxAnim.Throw(snowChunk, at, land, 0.25f + 0.05f * far + k * 0.04f, 0.6f + k * 0.25f);
+                }
+                break;
+            }
+            case ToolBehaviour.Plow:
+            {
+                FxAnim.Spawn(snowPuff, at);
+                var side = new Vector2(-dir.y, dir.x) * (Random.value < 0.5f ? 1f : -1f);
+                FxAnim.Throw(snowChunk, at, at + side * 1.4f + dir * 0.6f, 0.3f, 0.5f);
+                if (by != null && Random.value < 0.5f) FxAnim.Spawn(smoke, new Vector2(by.X, by.Y + 0.6f) - dir * 0.8f);
+                break;
+            }
+            default:
+            {
+                FxAnim.Spawn(snowPuff, at);
+                // The scoop: a chunk tossed off to the side.
+                var side = dir.x != 0 ? new Vector2(0, Random.value < 0.5f ? 0.7f : -0.7f) : new Vector2(Random.value < 0.5f ? 0.7f : -0.7f, 0);
+                FxAnim.Throw(snowChunk, at, at + side + dir * 0.3f, 0.22f, 0.5f);
+                break;
+            }
+        }
+    }
+
+    /// <summary>The effects that run on their own: booster waves, heaters warming the streets, plow bots digging.</summary>
+    void Update()
+    {
+        var session = Session.Current;
+        var s = session?.State;
+        if (s?.Grid == null) return;
+        float now = Time.time;
+        if (now >= nextBooster)
+        {
+            nextBooster = now + boosterPulseSeconds;
+            foreach (var b in s.Boosters) FxAnim.Spawn(signal, new Vector2(b.X, b.Y + 0.8f));
+        }
+        if (s.HeatersOn && s.HeatersLeft > 0 && now >= nextHeat && s.DistrictSpec?.Street != null)
+        {
+            nextHeat = now + heaterPulseSeconds;
+            var g = s.Grid;
+            var street = s.DistrictSpec.Street;
+            var cam = (Vector2)cameraFollow.transform.position;
+            for (int tries = 0; tries < 12; tries++)
+            {
+                int x = Mathf.FloorToInt(cam.x + Random.Range(-12f, 12f)), y = Mathf.FloorToInt(cam.y + Random.Range(-7f, 7f));
+                if (!g.IsInside(x, y) || !street[g.Index(x, y)]) continue;
+                FxAnim.Spawn(heat, new Vector2(x + 0.5f, y + 0.5f));
+                if (g.Get(x, y) > 0 && Random.value < 0.4f) FxAnim.Spawn(steam, new Vector2(x + 0.5f, y + 0.7f));
+                break;
+            }
+        }
+        if (s.Bots.Count > 0 && now >= nextBot)
+        {
+            nextBot = now + botPuffSeconds;
+            foreach (var b in s.Bots)
+            {
+                int bx = Mathf.FloorToInt(b.X), by = Mathf.FloorToInt(b.Y);
+                if (s.Grid.Get(bx, by) > 0)
+                {
+                    FxAnim.Spawn(snowPuff, new Vector2(b.X, b.Y));
+                    FxAnim.Throw(snowChunk, new Vector2(b.X, b.Y), new Vector2(b.X + Random.Range(-0.9f, 0.9f), b.Y + Random.Range(-0.4f, 0.6f)), 0.25f, 0.5f);
+                }
+                else if (Random.value < 0.3f) FxAnim.Spawn(smoke, new Vector2(b.X, b.Y + 0.4f));
+            }
         }
     }
 

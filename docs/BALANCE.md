@@ -12,6 +12,12 @@ playtest. Values marked `// TUNE` in code are listed here.
 | `lootPickupRange` | `GameConfig` | 0.8 tiles | How close a player walks to a valuable to pick it up |
 | `bankRange` | `GameConfig` | 1.5 tiles | Reach of the bank and shop spots (E) |
 | `boardRange` | `GameConfig` | 1.5 tiles | How close to a driving plow truck a player climbs in as the passenger (E) |
+| `boardStepOut` | `GameConfig` | 1 tile | How far a passenger steps out beside the plow truck when getting out |
+| `cornerNudge` | `GameConfig` | 0.3 tiles | How far a walk is steered round a snow or ice wall it only grazes (a corner, the wall above a one-tile corridor) instead of stopping |
+| `machineRange` | `GameConfig` | 3 tiles | How close to the weather machine a player chooses the ending (E) |
+| `sprinklerReach` | `GameConfig` | 2.5 tiles | How close to a sprinkler a player turns it on (E) |
+| `snowballAimAngle` | `GameConfig` | 35° | How far from the aim a friend may stand and still be hit by a snowball |
+| `botStart` | `GameConfig` | (1.5, -1) tiles | Where the plow bots start, from the van |
 | `iceBlockHits` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 6 | Hits to break an ice block (most 7); flamethrower melts it at once |
 | `playerWalkSpeed` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 4 | |
 | `snowSlowPerDepth` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 0.12 | |

@@ -31,18 +31,13 @@ Priorities: **P0** blocks everything after it · **P1** needed for release · **
 
 ## P0 · Bugs from the recorded playtest (`docs/PLAYTEST_REPORT.md`, videos in `Recordings/`)
 
-- [ ] **Claude · Travel puts the player at the old district's gate spot** (in deep snow, far from the van) instead
-      of the new start spot. Report bug 1.
-- [ ] **Claude · A found device left on the ground is lost on travel** (cash, data, file). Report bug 2. Owner
-      decides: hand it in automatically like a carried one, or warn at the gate.
-- [ ] **Claude · One-tile corridors under deep snow stop the player on clear ground** (feet circle pokes into the
-      row above). Report bug 3.
-- [ ] **Claude · E in front of the SHOP opens the van.** Report bug 4.
-- [ ] **Claude · Aiming at your own tile digs a tile other than the one shown.** Report bug 5.
-- [ ] **Claude · Smaller:** a message when a two-handed tool can't be used while carrying (bug 6); sled carries 5,
-      not 4 (bug 7); rule numbers in code to `GameConfig` (bug 8); HUD panel covers the SHOP sign at the start.
-- [ ] **Owner · After the buy, put the new tool in the hand?** Today the dustpan stays in the hand after buying the
-      shovel (report case M8).
+- [x] **Claude · All nine report bugs fixed** (travel spot, lost devices, corridors, shop E, aim, two-handed toast,
+      sled four, rule numbers, one cooldown per tool). Found devices now go to the van on travel, and a new snow tool
+      goes into the buyer's hands (Claude's calls on the two open questions; say if you want them the other way).
+- [ ] **Owner · Watch the trailer** `Recordings/trailer3/trailer.mp4` (55 s) and say which tool effects to redo.
+- [ ] **Owner · Corridors with real keys:** walking into a one-tile corridor or past a snow corner should now slide
+      round instead of stopping. Tune `cornerNudge` if it feels slippery.
+- [ ] **Claude · Smaller:** the HUD panel covers the SHOP sign at the start spot.
 
 ## P1 · Make it right for release
 

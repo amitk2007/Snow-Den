@@ -35,13 +35,18 @@ owner's.
   second player).
 - Every district has its own music loop.
 - Friend test zip: `Builds/Snow-Den-test-1.0.zip` (menu Snow-Den › Build For Testing With Friends).
-- EditMode tests: 32 of 32 pass. Console clean apart from the editor's own "Access version should be odd when
+- EditMode tests: 39 of 39 pass. Console clean apart from the editor's own "Access version should be odd when
   acquiring lock" assert (see below).
 
 - Test cases (`docs/TEST_CASES.md`) and a recorded playtest through real input (virtual keyboard and mouse,
   `tools/playtest/`): normal play from the menu to Main Street and the edge cases. Results, eight bugs and video
-  times in `docs/PLAYTEST_REPORT.md`; the bugs are at the top of `TODO.md`. Map data checks pass for all six
-  districts.
+  times in `docs/PLAYTEST_REPORT.md`. Map data checks pass for all six districts.
+- All nine playtest bugs fixed (report table): travel start spot, found devices go to the van on travel, corridors
+  steer round grazed walls, E at the shop door, aim at the tile shown, two-handed toast, sled holds four, rule
+  numbers in `GameConfig`, one cooldown timer per tool. A newly bought snow tool goes into the buyer's hands.
+- An effect for every tool (fire, thrown snow chunks, exhaust, salt, ice shards, radar, booster waves, heat shimmer,
+  water, bot puffs), each seen in the recorded trailer run.
+- Trailer: `Recordings/trailer3/trailer.mp4` (55 s), made by `Bot.RunTrailer` and `tools/playtest/make_trailer.py`.
 
 ## Not checked yet
 

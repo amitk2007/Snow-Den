@@ -182,6 +182,18 @@ MonoBehaviour:
   sparkle: {fileID: 1758163073204556289, guid: 983feca912b4f4742ba3e297978806b4, type: 3}
   steam: {fileID: 584897886188411805, guid: 8856125def2abf54ca3ea1ce64c96635, type: 3}
   snowballArc: {fileID: 3497138977594257201, guid: c93bd3ed9a5a75b4a930d608d9a965c1, type: 3}
+  fire: {fileID: 584897886188411805, guid: 599ae51b4ca76cc4da5830ea7b872387, type: 3}
+  smoke: {fileID: 584897886188411805, guid: bd14c8367b594f34b8283efcec5c2ef7, type: 3}
+  snowChunk: {fileID: 584897886188411805, guid: bbbe12530cfba2e4bbfea6c576d40d93, type: 3}
+  salt: {fileID: 584897886188411805, guid: 5c23507d1548f9340933c61209a38e36, type: 3}
+  radar: {fileID: 584897886188411805, guid: 92c73bb90175ae74b8df90547ccadc31, type: 3}
+  signal: {fileID: 584897886188411805, guid: b99d2e99f524a4345889c3a58ef90d99, type: 3}
+  water: {fileID: 584897886188411805, guid: a183a7f826a84e34abf49ca6052e331e, type: 3}
+  heat: {fileID: 584897886188411805, guid: 4a136ec7449a88f478f211a93e4b5d72, type: 3}
+  iceShards: {fileID: 584897886188411805, guid: 8a83221daeeee274d9b0d5a0f1fdf3f2, type: 3}
+  boosterPulseSeconds: 1.2
+  heaterPulseSeconds: 0.12
+  botPuffSeconds: 0.35
   cameraFollow: {fileID: 1359997807}
   ui: {fileID: 722788271}
   snowView: {fileID: 1521781022}

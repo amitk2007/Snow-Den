@@ -4,7 +4,8 @@ Everything Claude made for Snow-Den because no pack covered it. Each one is a st
 replace: swap the file in place (same name, same size) and every prefab and data asset that uses it picks it up.
 
 Art uses the Kenney Tiny Town / Tiny City palette with the dark plum outline (`#3f2631`), 16 px per tile, Point
-filter, no compression. Sounds are synthesised 44.1 kHz mono WAVs; music is eight calm chiptune loops (menu, ending, and one per district).
+filter, no compression. The tool effect strips in `Art/Made/FX/` are drawn by `tools/art/draw_tool_fx.py` (rerun it
+to redraw them; the prefabs in `Prefabs/FX/` keep their frames). Sounds are synthesised 44.1 kHz mono WAVs; music is eight calm chiptune loops (menu, ending, and one per district).
 
 | Look at | What |
 |---|---|
@@ -72,7 +73,16 @@ filter, no compression. Sounds are synthesised 44.1 kHz mono WAVs; music is eigh
 | `World/Scramble.png` | Question mark over a scrambled player |
 | `World/SledBehind.png` | Sled behind a player (16x8) |
 | `World/PlowTruck.png` | Plow truck while driving (32x24) |
-| `FX/Steam.png` | Steam puff, 5 frames |
+| `FX/Steam.png` | Steam puff, 5 frames (melting snow: flamethrower, heaters) |
+| `FX/Fire.png` | Flamethrower fire, 6 frames |
+| `FX/Smoke.png` | Grey smoke, 5 frames (plow truck exhaust, idle plow bots) |
+| `FX/SnowChunk.png` | Snow clump: frame 0 flies, frames 1-3 splat where it lands (blower, plow, shovel scoop, bots) |
+| `FX/Salt.png` | Falling salt grains, 5 frames |
+| `FX/Radar.png` | Drone scan ring, 6 frames of 32 px |
+| `FX/Signal.png` | Signal booster waves, 5 frames |
+| `FX/Water.png` | Sprinkler water spray, 5 frames |
+| `FX/HeatShimmer.png` | Heat rising off a street, 5 frames |
+| `FX/IceShards.png` | Ice shards flying off a chipped or broken ice block, 5 frames |
 | `Tools/TallBoots.png` | Tall Boots: brown boot with a white fur cuff |
 | `Tools/Snowshoes.png` | Snowshoes: teal frame, criss-cross webbing, leather strap |
 
