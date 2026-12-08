@@ -3,6 +3,14 @@
 Every owner decision for Snow-Den, with the date, the owner's words and the reason. Newest first. These override
 `docs/PLAN.md` where they differ. Design decisions made while planning are in the Decisions log in `docs/PLAN.md`.
 
+## 2026-12-08 · Name and price research (suggestions, owner decides)
+
+| Topic | Found | Claude's suggestion | Status |
+|---|---|---|---|
+| Name | No Steam game or trademark named "Snow-Den" / "Snow Den" in a web search. Searches fill with Edward Snowden results; Steam has several snow-digging games (SnowJob, Snowed Under, Snowbound Town). | Keep it as the working name; decide before store art. If kept: always hyphenated, with a subtitle, and the owner runs the free USPTO and EUIPO searches first. | Open (owner) |
+| Price | PEAK $7.99, R.E.P.O. $9.99, Lethal Company $9.99, Pixel Troopers $4.99, Isles of Arcana about €10. | $9.99, 10 % launch discount. | Open (owner) |
+| Demo | | Free Suburb demo before launch, for Next Fest. | Open (owner) |
+
 ## 2026-12-08 · Ready for friends; detector and plow seat
 
 | Topic | Owner's words / call | What it means | Why |

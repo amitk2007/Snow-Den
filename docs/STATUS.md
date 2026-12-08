@@ -59,3 +59,5 @@ owner's.
 
 - Owner playtest (see `TODO.md`), then tune `docs/BALANCE.md` numbers and the made assets.
 - After the owner approves the six districts: delete `Assets/Scripts/Editor/MapImporter.cs` (temporary).
+- Owner decisions waiting in `TODO.md`: the Drone, the name (web search done; registry search and choice are the
+  owner's), the price (suggested $9.99) and a free Suburb demo, launch languages.

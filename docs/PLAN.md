@@ -453,8 +453,8 @@ The largest risk is that clearing snow is not fun on its own, which is why miles
 
 **Open decisions**
 
-- [ ] Name check: search Steam and trademark listings for "Snow-Den" and close variants before making store assets. The name plays on a real person's surname, so keep that person and real events out of the game's text and marketing.
-- [ ] Price point and whether to publish a free demo of the Suburb district.
+- [ ] Name check: search Steam and trademark listings for "Snow-Den" and close variants before making store assets. The name plays on a real person's surname, so keep that person and real events out of the game's text and marketing. Web search done (no game or mark found; searches fill with "Snowden"); the owner's registry search and choice are open. See `TODO.md`.
+- [ ] Price point and whether to publish a free demo of the Suburb district. Suggested: $9.99 with a 10 % launch discount, and a free Suburb demo. See `TODO.md`.
 - [x] Whether the plow truck seats a second player as a passenger: yes, one passenger (owner, 2026-12-08).
 - [ ] Languages at launch.
 - [ ] Which art and sound packs to use (milestone 0, from the asset-intake checklist).

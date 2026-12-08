@@ -66,18 +66,31 @@ Priorities: **P0** blocks everything after it · **P1** needed for release · **
       and say which to redo.
 - [x] **Claude · Read through all 48 device files:** three small fixes.
 - [x] **Owner · Metal Detector:** keep it.
-- [ ] **Owner · The Drone.** When used, it scans 10 tiles around you and marks every buried device on screen for 12
+- [ ] **Owner · The Drone** (still open). When used, it scans 10 tiles around you and marks every buried device on screen for 12
       seconds. It is a paid tool (data) from the middle of the game, so it is a "find things faster" upgrade, not a
       free hint. Options: keep it as is; make it find only devices (never coins and valuables, as now); or swap it
       for a different upgrade (for example, a drone that clears snow by itself for a while).
 
 **Open decisions from the plan (Owner)**
 
-- [ ] **Name check.** Before any store art, someone searches the Steam store and a trademark site for "Snow-Den" and
-      similar names, so we do not build a store page around a name someone else owns. Suggestion: Claude does the
-      search and reports; you decide whether to keep the name.
-- [ ] **Price and demo.** What the game costs on Steam (similar small co-op games sell for about $5-$15), and whether
-      to also release the first district (the Suburb) as a free demo, which helps people try it before buying.
+- [ ] **Name check.** *What it is:* before paying for store art, make sure no other game or company already owns the
+      name, and that players can find it by searching.
+      *Claude searched (web search, Dec 2026):* no game called "Snow-Den" or "Snow Den" on Steam, and no trademark for
+      it turned up. Two problems: (1) it reads and sounds like "Snowden", so a web or Steam search fills with Edward
+      Snowden results and old Snowden parody games; (2) Steam already has several snow-digging games (SnowJob, Snowed
+      Under, Snowbound Town, a snow-shoveling sim), so the name must stand out.
+      *Claude's suggestion:* keep Snow-Den as the working name, and pick the final name before the store page. If you
+      keep it, write it always with the hyphen and a subtitle (for example "Snow-Den: Shovel Crew") so it searches
+      apart from Snowden. A web search cannot replace a real trademark search: before paying the $100 fee, search the
+      name yourself at tmsearch.uspto.gov and euipo.europa.eu (free, 10 minutes).
+      *You decide:* keep "Snow-Den" (with or without a subtitle), or a new name (Claude can suggest a list).
+- [ ] **Price and demo.** *Claude searched (Steam prices, Dec 2026):* the closest small co-op hits sell for $7.99-$9.99
+      (PEAK $7.99; R.E.P.O. $9.99; Lethal Company $9.99; Pixel Troopers $4.99; Isles of Arcana, 4-player pixel co-op,
+      about €10).
+      *Claude's suggestion:* **$9.99** with a 10 % launch discount ($8.99). Low enough that one friend can talk three
+      others into buying it, which is how these co-op games spread. Do release the **Suburb as a free demo** before
+      launch (it can join a Steam Next Fest); the demo is a second Steam app, made from the same project.
+      *You decide:* the price, and demo yes or no.
 - [ ] **Languages at launch.** Which languages the game's text is in on day one. Suggestion: English only first;
       the text is short and can be translated later.
 - [x] **Plow truck passenger seat:** yes, built (E next to a driving friend to ride along).
