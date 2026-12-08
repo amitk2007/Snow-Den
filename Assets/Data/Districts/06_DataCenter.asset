@@ -325,5 +325,5 @@ MonoBehaviour:
   bank: {x: 3, y: 37.4}
   hasShop: 1
   shop: {x: 6, y: 37.4}
-  music: {fileID: 8300000, guid: af508ac7fc61df441835fb3c99510ec0, type: 3}
+  music: {fileID: 8300000, guid: a2d231d8192574544a035937e71906eb, type: 3}
   intro: The servers are warm, the snow is not. Dig out the weather machine.

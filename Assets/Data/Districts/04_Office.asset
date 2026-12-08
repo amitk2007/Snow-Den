@@ -277,6 +277,6 @@ MonoBehaviour:
   bank: {x: 3, y: 37.4}
   hasShop: 1
   shop: {x: 6, y: 37.4}
-  music: {fileID: 8300000, guid: af508ac7fc61df441835fb3c99510ec0, type: 3}
+  music: {fileID: 8300000, guid: b95c79d806a2dfa4db190f034d509f21, type: 3}
   intro: Sprinklers and street heaters can be hacked here. Four fragments open the
     Industrial Yard.

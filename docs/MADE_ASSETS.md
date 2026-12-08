@@ -4,7 +4,7 @@ Everything Claude made for Snow-Den because no pack covered it. Each one is a st
 replace: swap the file in place (same name, same size) and every prefab and data asset that uses it picks it up.
 
 Art uses the Kenney Tiny Town / Tiny City palette with the dark plum outline (`#3f2631`), 16 px per tile, Point
-filter, no compression. Sounds are synthesised 44.1 kHz mono WAVs; music is three 8-bar chiptune loops.
+filter, no compression. Sounds are synthesised 44.1 kHz mono WAVs; music is eight calm chiptune loops (menu, ending, and one per district).
 
 | Look at | What |
 |---|---|
@@ -114,7 +114,12 @@ filter, no compression. Sounds are synthesised 44.1 kHz mono WAVs; music is thre
 | `Sfx/Click.wav` | UI click |
 | `Sfx/Error.wav` | UI error / cannot do that |
 | `Music/MenuTheme.wav` | Main menu music loop (chiptune, 8 bars) |
-| `Music/GameTheme.wav` | In-game district music loop (chiptune, 8 bars) |
+| `Music/GameTheme.wav` | The Suburb's music loop (chiptune, 8 bars) |
+| `Music/MainStreetTheme.wav` | Main Street: bright and bouncy, F major, 116 bpm, 33 s loop |
+| `Music/SchoolTheme.wav` | School: playful bells, C major, 126 bpm, 31 s loop |
+| `Music/OfficeTheme.wav` | Office: relaxed jazzy chords, B-flat major, 92 bpm, 31 s loop |
+| `Music/IndustrialTheme.wav` | Industrial: low and steady, D minor, 104 bpm, 37 s loop |
+| `Music/DataCenterTheme.wav` | Data Center: mysterious arpeggios, A minor, 98 bpm, 39 s loop |
 | `Music/EndingTheme.wav` | Ending and credits music (chiptune, 8 bars) |
 
 ## Text

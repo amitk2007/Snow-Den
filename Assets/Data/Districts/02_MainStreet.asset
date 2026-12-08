@@ -229,5 +229,5 @@ MonoBehaviour:
   bank: {x: 3, y: 29.4}
   hasShop: 1
   shop: {x: 6, y: 29.4}
-  music: {fileID: 8300000, guid: af508ac7fc61df441835fb3c99510ec0, type: 3}
+  music: {fileID: 8300000, guid: 7debdf688b6208948a4e039a7f7d7a1c, type: 3}
   intro: The shops are buried to the awnings. Three fragments open the school gate.
