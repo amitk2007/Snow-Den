@@ -218,6 +218,93 @@ namespace Core.Tests
             Assert.AreEqual(MinigameResult.Lost, g.Result);
         }
 
+        // ------------------------------------------------------------------ Rhythm (Smart watch)
+
+        [Test]
+        public void Rhythm_PerfectInputWins_AtHardest()
+        {
+            var g = (RhythmGame)Minigames.Create(MinigameKind.Rhythm, Tuning, 2f, 3);
+            for (int guard = 0; guard < 60 * 120 && g.Result == MinigameResult.Playing; guard++)
+            {
+                var input = default(MinigameInput);
+                foreach (var n in g.Notes)
+                    if (n.State == RhythmGame.NoteState.Falling && System.Math.Abs(n.Time - g.Clock) <= g.HitWindow * 0.5f)
+                    {
+                        input = Dir(n.Lane);
+                        break;
+                    }
+                g.Step(Dt, input);
+            }
+            Assert.AreEqual(MinigameResult.Won, g.Result);
+            Assert.AreEqual(0, g.Misses);
+        }
+
+        [Test]
+        public void Rhythm_FiveMisses_Loses()
+        {
+            var g = (RhythmGame)Minigames.Create(MinigameKind.Rhythm, Tuning, 1f, 3);
+            g.Step(Dt, Dir(0)); // a press with no note near is a miss too
+            Assert.AreEqual(1, g.Misses);
+            for (int guard = 0; guard < 60 * 120 && g.Result == MinigameResult.Playing; guard++) g.Step(Dt, default);
+            Assert.AreEqual(MinigameResult.Lost, g.Result);
+            Assert.AreEqual(Tuning.Rhythm.MaxMisses, g.Misses);
+            Assert.Greater(g.TimeLeft, 0f);
+        }
+
+        // ------------------------------------------------------------------ Spin lock (Hard drive)
+
+        [Test]
+        public void SpinLock_PerfectInputWins_AtHardest()
+        {
+            var g = (SpinLockGame)Minigames.Create(MinigameKind.SpinLock, Tuning, 2f, 5);
+            for (int guard = 0; guard < 60 * 120 && g.Result == MinigameResult.Playing; guard++)
+                g.Step(Dt, new MinigameInput { Confirm = g.Current < g.Rings && SpinLockGame.FromTop(g.Angles[g.Current]) <= g.Window * 0.5f });
+            Assert.AreEqual(MinigameResult.Won, g.Result);
+            Assert.AreEqual(0, g.Misses);
+        }
+
+        [Test]
+        public void SpinLock_MissSpeedsTheRingUp_AndOnlyCostsTime()
+        {
+            var g = (SpinLockGame)Minigames.Create(MinigameKind.SpinLock, Tuning, 1f, 5);
+            while (SpinLockGame.FromTop(g.Angles[0]) < 60f) g.Step(Dt, default);
+            float before = g.Speeds[0];
+            g.Step(Dt, new MinigameInput { Confirm = true });
+            Assert.AreEqual(1, g.Misses);
+            Assert.AreEqual(0, g.Current);
+            Assert.Greater(g.Speeds[0], before);
+            Assert.AreEqual(MinigameResult.Playing, g.Result);
+        }
+
+        // ------------------------------------------------------------------ Typing (Laptop)
+
+        [Test]
+        public void Typing_PerfectInputWins_AtHardest_InAnyCase()
+        {
+            var g = (TypingGame)Minigames.Create(MinigameKind.Typing, Tuning, 2f, 9);
+            for (int guard = 0; guard < 1000 && g.Result == MinigameResult.Playing; guard++)
+            {
+                string c = g.Word[g.Position].ToString();
+                g.Step(Dt, new MinigameInput { Typed = guard % 2 == 0 ? c.ToUpperInvariant() : c });
+            }
+            Assert.AreEqual(MinigameResult.Won, g.Result);
+            Assert.AreEqual(g.Needed, g.Done);
+        }
+
+        [Test]
+        public void Typing_WrongLetterClearsTheWord()
+        {
+            var g = (TypingGame)Minigames.Create(MinigameKind.Typing, Tuning, 1f, 9);
+            g.Step(Dt, new MinigameInput { Typed = g.Word.Substring(0, 1) });
+            Assert.AreEqual(1, g.Position);
+            g.Step(Dt, new MinigameInput { Typed = " " });
+            Assert.AreEqual(1, g.Position, "spaces are ignored");
+            g.Step(Dt, new MinigameInput { Typed = g.Word[1] == 'z' ? "q" : "z" });
+            Assert.AreEqual(0, g.Position);
+            Assert.AreEqual(1, g.Mistakes);
+            Assert.AreEqual(MinigameResult.Playing, g.Result);
+        }
+
         // ------------------------------------------------------------------ all games
 
         [Test]

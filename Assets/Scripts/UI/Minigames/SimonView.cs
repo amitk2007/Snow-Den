@@ -15,7 +15,7 @@ public class SimonView : IMinigameView
 
     public string Status => game.Showing ? "Watch..." : $"Your turn: {game.InputIndex}/{game.Sequence.Count}";
 
-    public void Build(RectTransform board, Minigame g, MinigameArt art)
+    public void Build(RectTransform board, Minigame g, MinigameArt art, UiKit kit)
     {
         this.art = art;
         game = (SimonGame)g;

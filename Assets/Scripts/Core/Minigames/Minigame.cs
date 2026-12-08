@@ -77,6 +77,9 @@ namespace Core
                 case MinigameKind.FindX: return new FindXGame(t.FindX, difficulty, seed);
                 case MinigameKind.Flap: return new FlapGame(t.Flap, difficulty, seed);
                 case MinigameKind.Simon: return new SimonGame(t.Simon, difficulty, seed);
+                case MinigameKind.Rhythm: return new RhythmGame(t.Rhythm, difficulty, seed);
+                case MinigameKind.SpinLock: return new SpinLockGame(t.SpinLock, difficulty, seed);
+                case MinigameKind.Typing: return new TypingGame(t.Typing, difficulty, seed);
                 default: return new ArrowsGame(t.Arrows, difficulty, seed); // games not built yet play Arrows
             }
         }

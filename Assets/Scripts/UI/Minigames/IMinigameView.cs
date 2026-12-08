@@ -9,7 +9,7 @@ public interface IMinigameView
     string Instruction { get; }
     /// <summary>A short count under the board ("Row 2/3").</summary>
     string Status { get; }
-    void Build(RectTransform board, Minigame game, MinigameArt art);
+    void Build(RectTransform board, Minigame game, MinigameArt art, UiKit kit);
     void Refresh();
 }
 

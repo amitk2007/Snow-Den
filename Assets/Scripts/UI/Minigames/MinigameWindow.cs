@@ -32,14 +32,21 @@ public class MinigameWindow : MonoBehaviour
 
     public bool IsOpen => root != null;
 
-    void OnEnable()
+    Keyboard textSource;
+
+    /// <summary>Typed letters come from the keyboard in use now (it changes when one is plugged in or swapped).</summary>
+    void WatchKeyboard()
     {
-        if (Keyboard.current != null) Keyboard.current.onTextInput += OnText;
+        if (Keyboard.current == textSource) return;
+        if (textSource != null) textSource.onTextInput -= OnText;
+        textSource = Keyboard.current;
+        if (textSource != null) textSource.onTextInput += OnText;
     }
 
     void OnDisable()
     {
-        if (Keyboard.current != null) Keyboard.current.onTextInput -= OnText;
+        if (textSource != null) textSource.onTextInput -= OnText;
+        textSource = null;
     }
 
     void OnText(char c)
@@ -65,6 +72,7 @@ public class MinigameWindow : MonoBehaviour
                 if (d.Status == DeviceStatus.Cracking && d.CrackedBy == session.LocalId) { mine = d; break; }
 
         if (mine == null) { if (IsOpen) Close(); return; }
+        WatchKeyboard();
         if (!IsOpen || mine.Id != device) Open(session, mine);
 
         if (retryAt > 0f)
@@ -163,7 +171,7 @@ public class MinigameWindow : MonoBehaviour
         var spec = session.State.Content.Devices[d.Spec];
         game = Minigames.Create(spec.Minigame, config.tuning, Host.CrackDifficulty(session.State, d), Random.Range(1, int.MaxValue));
         view = ViewFor(game);
-        view.Build(board, game, art);
+        view.Build(board, game, art, kit);
         banner.transform.SetAsLastSibling();
         banner.text = "";
         instruction.text = view.Instruction;
@@ -181,6 +189,9 @@ public class MinigameWindow : MonoBehaviour
             case FindXGame _: return new FindXView();
             case FlapGame _: return new FlapView();
             case SimonGame _: return new SimonView();
+            case RhythmGame _: return new RhythmView();
+            case SpinLockGame _: return new SpinLockView();
+            case TypingGame _: return new TypingView();
             default: return new ArrowsView();
         }
     }

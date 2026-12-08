@@ -28,6 +28,8 @@ public class MinigameArt : ScriptableObject
         new Color(0.91f, 0.27f, 0.22f), new Color(0.99f, 0.75f, 0.33f),
         new Color(0.52f, 0.78f, 0.41f), new Color(0f, 0.6f, 0.86f),
     };
+    [Header("Hard drive: spin lock")]
+    public Sprite ring;
     [Header("Colours")]
     public Color board = new Color(0.15f, 0.17f, 0.27f);
     public Color done = new Color(0.52f, 0.78f, 0.41f);

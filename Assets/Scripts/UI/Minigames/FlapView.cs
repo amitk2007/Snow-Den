@@ -16,7 +16,7 @@ public class FlapView : IMinigameView
 
     public string Status => game.Started ? $"Gaps {game.Passed}/{game.Needed}" : "Press Space to start";
 
-    public void Build(RectTransform board, Minigame g, MinigameArt art)
+    public void Build(RectTransform board, Minigame g, MinigameArt art, UiKit kit)
     {
         this.board = board;
         this.art = art;

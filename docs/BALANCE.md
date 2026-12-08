@@ -138,6 +138,20 @@ difficulty inside their limits.
 | | `TargetLength` / `MinTarget` / `MaxTarget` | 6 / 4 / 8 | Longest sequence at difficulty 1, and limits |
 | | `FlashSeconds` / `GapSeconds` / `PauseSeconds` | 0.45 / 0.15 / 0.6 | Light on, light off, wait before each show |
 | | `Seconds` | 60 | Time bar |
+| Rhythm (Smart watch) | `Notes` / `MinNotes` / `MaxNotes` | 24 / 12 / 40 | Notes at difficulty 1, and limits |
+| | `NoteGap` / `MinNoteGap` | 0.6 / 0.35 | Seconds between notes at difficulty 1 (shorter when harder), and the floor |
+| | `FallSeconds` | 1.6 | Seconds from the top to the line |
+| | `HitWindow` | 0.12 | Seconds either side of the line that count |
+| | `MaxMisses` | 5 | Misses before the try is lost |
+| | `Seconds` | 45 | Time bar |
+| Spin lock (Hard drive) | `Rings` / `MinRings` / `MaxRings` | 3 / 2 / 5 | Rings at difficulty 1, and limits |
+| | `Speed` / `SpeedPerDifficulty` / `SpeedPerRing` | 140 / 0.3 / 0.1 | Degrees per second, extra per difficulty step, extra per outer ring |
+| | `Window` | 14 | Degrees from the top that count |
+| | `MissSpeedUp` / `MaxSpeed` | 1.15 / 400 | A miss makes the ring this much faster, up to this |
+| | `Seconds` | 40 | Time bar |
+| Typing (Laptop) | `Words` / `MinWords` / `MaxWords` | 5 / 3 / 8 | Words at difficulty 1, and limits |
+| | `WordList` | 30 words | Winter and tech words, 4-6 letters |
+| | `Seconds` | 40 | Time bar |
 | Window (`MinigameWindow` on UiRoot) | `retryPause` | 1 | Seconds of "Try again" before a new try |
 
 ## Devices (`Assets/Data/Devices/`)

@@ -13,6 +13,9 @@ namespace Core
         public FindXTuning FindX = new FindXTuning();
         public FlapTuning Flap = new FlapTuning();
         public SimonTuning Simon = new SimonTuning();
+        public RhythmTuning Rhythm = new RhythmTuning();
+        public SpinLockTuning SpinLock = new SpinLockTuning();
+        public TypingTuning Typing = new TypingTuning();
     }
 
     /// <summary>Phone: type rows of arrows.</summary>
@@ -102,5 +105,52 @@ namespace Core
         public float GapSeconds = 0.15f;
         public float PauseSeconds = 0.6f; // before each show
         public float Seconds = 60f;
+    }
+
+    /// <summary>Smart watch: notes fall in four lanes; press the lane's direction as each reaches the line.</summary>
+    [Serializable]
+    public sealed class RhythmTuning
+    {
+        public float Notes = 24f; // notes at difficulty 1
+        public int MinNotes = 12;
+        public int MaxNotes = 40;
+        public float NoteGap = 0.6f; // seconds between notes at difficulty 1
+        public float MinNoteGap = 0.35f;
+        public float FallSeconds = 1.6f; // seconds from the top to the line
+        public float HitWindow = 0.12f; // seconds either side of the line that count
+        public int MaxMisses = 5;
+        public float Seconds = 45f;
+    }
+
+    /// <summary>Hard drive: stop each spinning ring with its gap at the top.</summary>
+    [Serializable]
+    public sealed class SpinLockTuning
+    {
+        public float Rings = 3f; // rings at difficulty 1
+        public int MinRings = 2;
+        public int MaxRings = 5;
+        public float Speed = 140f; // degrees per second at difficulty 1
+        public float SpeedPerDifficulty = 0.3f;
+        public float SpeedPerRing = 0.1f; // each outer ring this much faster
+        public float Window = 14f; // degrees from the top that count
+        public float MissSpeedUp = 1.15f; // a miss makes that ring this much faster
+        public float MaxSpeed = 400f;
+        public float Seconds = 40f;
+    }
+
+    /// <summary>Laptop: type the words.</summary>
+    [Serializable]
+    public sealed class TypingTuning
+    {
+        public float Words = 5f; // words at difficulty 1
+        public int MinWords = 3;
+        public int MaxWords = 8;
+        public float Seconds = 40f;
+        public string[] WordList =
+        {
+            "snow", "frost", "sleet", "igloo", "mitten", "scarf", "shovel", "sled", "flake", "slush", "boots", "cocoa",
+            "winter", "icicle", "pixel", "robot", "cable", "modem", "wifi", "phone", "laptop", "router", "gadget",
+            "data", "byte", "code", "chip", "laser", "server", "cookie",
+        };
     }
 }

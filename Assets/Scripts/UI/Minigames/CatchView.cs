@@ -14,7 +14,7 @@ public class CatchView : IMinigameView
 
     public string Instruction => "Catch the food in the basket (mouse or A/D). Not the snowballs!";
 
-    public void Build(RectTransform board, Minigame g, MinigameArt art)
+    public void Build(RectTransform board, Minigame g, MinigameArt art, UiKit kit)
     {
         this.board = board;
         this.art = art;

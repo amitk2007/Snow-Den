@@ -72,3 +72,60 @@ MonoBehaviour:
       GapSeconds: 0.15
       PauseSeconds: 0.6
       Seconds: 60
+    Rhythm:
+      Notes: 24
+      MinNotes: 12
+      MaxNotes: 40
+      NoteGap: 0.6
+      MinNoteGap: 0.35
+      FallSeconds: 1.6
+      HitWindow: 0.12
+      MaxMisses: 5
+      Seconds: 45
+    SpinLock:
+      Rings: 3
+      MinRings: 2
+      MaxRings: 5
+      Speed: 140
+      SpeedPerDifficulty: 0.3
+      SpeedPerRing: 0.1
+      Window: 14
+      MissSpeedUp: 1.15
+      MaxSpeed: 400
+      Seconds: 40
+    Typing:
+      Words: 5
+      MinWords: 3
+      MaxWords: 8
+      Seconds: 40
+      WordList:
+      - snow
+      - frost
+      - sleet
+      - igloo
+      - mitten
+      - scarf
+      - shovel
+      - sled
+      - flake
+      - slush
+      - boots
+      - cocoa
+      - winter
+      - icicle
+      - pixel
+      - robot
+      - cable
+      - modem
+      - wifi
+      - phone
+      - laptop
+      - router
+      - gadget
+      - data
+      - byte
+      - code
+      - chip
+      - laser
+      - server
+      - cookie

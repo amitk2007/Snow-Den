@@ -17,7 +17,7 @@ public class FindXView : IMinigameView
 
     public string Status => $"Screen {game.Round + 1}/{game.Rounds}    Wrong {game.Mistakes}/{game.MaxMistakes}";
 
-    public void Build(RectTransform board, Minigame g, MinigameArt art)
+    public void Build(RectTransform board, Minigame g, MinigameArt art, UiKit kit)
     {
         this.board = board;
         this.art = art;

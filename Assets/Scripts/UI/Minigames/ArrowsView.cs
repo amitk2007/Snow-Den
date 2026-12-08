@@ -17,7 +17,7 @@ public class ArrowsView : IMinigameView
 
     public string Status => $"Row {game.Row + 1}/{game.Rows}";
 
-    public void Build(RectTransform board, Minigame g, MinigameArt art)
+    public void Build(RectTransform board, Minigame g, MinigameArt art, UiKit kit)
     {
         this.board = board;
         this.art = art;

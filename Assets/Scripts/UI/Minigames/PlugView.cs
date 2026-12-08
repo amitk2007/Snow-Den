@@ -16,7 +16,7 @@ public class PlugView : IMinigameView
 
     public string Status => $"Plugged {game.Plugged}/{game.Needed}";
 
-    public void Build(RectTransform board, Minigame g, MinigameArt art)
+    public void Build(RectTransform board, Minigame g, MinigameArt art, UiKit kit)
     {
         this.board = board;
         this.art = art;
