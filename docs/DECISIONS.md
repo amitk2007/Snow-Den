@@ -3,6 +3,14 @@
 Every owner decision for Snow-Den, with the date, the owner's words and the reason. Newest first. These override
 `docs/PLAN.md` where they differ. Design decisions made while planning are in the Decisions log in `docs/PLAN.md`.
 
+## 2026-12-08 · Test cases and recorded playtest
+
+| Topic | Owner's words / call | What it means | Why |
+|---|---|---|---|
+| Testing | "write the cases for testing … run on a normal gameplay and record screen … remember what times you recorded what action" | `docs/TEST_CASES.md`; recorded runs with timelines; results and bugs in `docs/PLAYTEST_REPORT.md` | Owner, to fix from |
+| Playtest bot (Claude's call) | | `tools/playtest/Bot.cs` plays through a virtual keyboard and mouse in Play Mode, records a frame every 0.1 s (videos at 2x) and logs each step. Lives outside `Assets/`, never in a build. Videos stay in the git-ignored `Recordings/`. | Real input checks the controls themselves, not just the `Session` calls |
+| Save during tests (Claude's call) | | The bot switches the save off for its runs. | Never touch the owner's save |
+
 ## 2026-12-08 · Name and price
 
 | Topic | Owner's words | What it means | Why |

@@ -1,7 +1,7 @@
 # Test cases
 
 What normal play looks like, the edge cases around it, and the bugs most likely to happen. Each case has an id that
-the playtest log (`docs/playtest/`) uses. **How:** Auto = EditMode test or a script in the editor; Bot = the recorded
+the playtest report (`docs/PLAYTEST_REPORT.md`) and its timelines (`docs/playtest/`) use. **How:** Auto = EditMode test or a script in the editor; Bot = the recorded
 Play Mode run (`PlaytestBot`, real input through a virtual keyboard and mouse); Person = needs real hands.
 
 Numbers come from `docs/BALANCE.md`; if they change, the expected values here change with them.

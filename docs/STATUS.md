@@ -38,10 +38,15 @@ owner's.
 - EditMode tests: 32 of 32 pass. Console clean apart from the editor's own "Access version should be odd when
   acquiring lock" assert (see below).
 
+- Test cases (`docs/TEST_CASES.md`) and a recorded playtest through real input (virtual keyboard and mouse,
+  `tools/playtest/`): normal play from the menu to Main Street and the edge cases. Results, eight bugs and video
+  times in `docs/PLAYTEST_REPORT.md`; the bugs are at the top of `TODO.md`. Map data checks pass for all six
+  districts.
+
 ## Not checked yet
 
-- Real keyboard and mouse play: with the editor unfocused, simulated keys reach the editor and not the game, so the
-  checks above drove the same `Session` calls the controls make. Walking, aiming and hold-to-use need a person.
+- How real hands feel: the playtest bot now drives the game through a virtual keyboard and mouse (it works with the
+  editor unfocused), but whether walking, aiming and digging feel good needs a person.
 - Hosting and joining (Steam and local network) with two machines; a real Steam invite accepted by a friend; pranks
   between two players.
 - Plow truck driving, sled pulling, signal booster cracking, heaters, plow bots and sprinklers with real controls
