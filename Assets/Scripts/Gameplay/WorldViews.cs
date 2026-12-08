@@ -3,7 +3,8 @@ using Core;
 using UnityEngine;
 
 /// <summary>
-/// Spawns and removes the views of everything that moves: players, devices, plow bots and signal boosters. Each is a
+/// Spawns and removes the views of everything that moves: players, devices, plow bots, snow drones and
+/// signal boosters. Each is a
 /// prefab; this only places them from the game state.
 /// </summary>
 public class WorldViews : MonoBehaviour
@@ -12,6 +13,7 @@ public class WorldViews : MonoBehaviour
     [SerializeField] private DeviceView devicePrefab;
     [SerializeField] private Transform botPrefab;
     [SerializeField] private Transform boosterPrefab;
+    [SerializeField] private Transform dronePrefab;
     [SerializeField] private CharacterSkin[] skins = new CharacterSkin[4];
     [SerializeField] private CameraFollow cameraFollow;
     [SerializeField] private UiRoot ui;
@@ -20,39 +22,11 @@ public class WorldViews : MonoBehaviour
     readonly Dictionary<int, DeviceView> devices = new Dictionary<int, DeviceView>();
     readonly List<Transform> bots = new List<Transform>();
     readonly List<Transform> boosters = new List<Transform>();
+    readonly List<Transform> drones = new List<Transform>();
     readonly List<int> gone = new List<int>();
-    readonly Dictionary<int, float> markedUntil = new Dictionary<int, float>();
 
     public PlayerController LocalController { get; private set; }
     public PlayerView LocalView => players[Session.Current.LocalId];
-
-    void Start()
-    {
-        if (Session.Current != null) Session.Current.GameEvent += OnEvent;
-    }
-
-    void OnDestroy()
-    {
-        if (Session.Current != null) Session.Current.GameEvent -= OnEvent;
-    }
-
-    void OnEvent(GameEvent e)
-    {
-        var session = Session.Current;
-        if (e.Kind == EventKind.DroneScan && e.A == session.LocalId)
-        {
-            var me = session.State.Players[session.LocalId];
-            float r2 = session.Config.droneRange * session.Config.droneRange;
-            foreach (var d in session.State.Devices)
-            {
-                float dx = d.X - me.X, dy = d.Y - me.Y;
-                if (d.Status == DeviceStatus.Buried && dx * dx + dy * dy <= r2)
-                    markedUntil[d.Id] = Time.time + session.Config.droneMarkSeconds;
-            }
-        }
-    }
-
-    public bool IsMarked(int deviceId) => markedUntil.TryGetValue(deviceId, out float t) && Time.time < t;
 
     void Update()
     {
@@ -90,7 +64,7 @@ public class WorldViews : MonoBehaviour
         foreach (var id in devices.Keys) gone.Add(id);
         foreach (var d in s.Devices)
         {
-            bool visible = d.Status == DeviceStatus.Loose || (d.Status == DeviceStatus.Buried && (IsMarked(d.Id) || DetectorNear(d)));
+            bool visible = d.Status == DeviceStatus.Loose || (d.Status == DeviceStatus.Buried && DetectorNear(d));
             if (!visible) continue;
             gone.Remove(d.Id);
             if (!devices.TryGetValue(d.Id, out var view))
@@ -107,6 +81,7 @@ public class WorldViews : MonoBehaviour
         }
 
         Sync(bots, botPrefab, s.Bots.Count, i => new Vector3(s.Bots[i].X, s.Bots[i].Y));
+        Sync(drones, dronePrefab, s.Drones.Count, i => new Vector3(s.Drones[i].X, s.Drones[i].Y));
         Sync(boosters, boosterPrefab, s.Boosters.Count, i => new Vector3(s.Boosters[i].X, s.Boosters[i].Y));
     }
 

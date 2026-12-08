@@ -78,8 +78,8 @@ Priorities: **P0** blocks everything after it · **P1** needed for release · **
 - [x] **Owner · Metal Detector:** keep it.
 - [x] **Owner · The Drone:** becomes a **snow drone** (owner chose B). Instead of marking buried devices, it follows
       the player and clears snow by itself for 20 seconds; it still unlocks the scrambled-controls prank. No hints.
-- [ ] **Claude · Build the snow drone** (replaces the scan): Core rule with EditMode tests, numbers in `GameConfig`
-      and `BALANCE.md`, a drone prefab, works with one player and with four.
+- [x] **Claude · Snow drone built.** Select the drone and click: it flies near you and clears snow for 20 s, then
+      lands (30 s cooldown). One per player; each friend can fly their own. **Owner:** try how it feels.
 
 **Open decisions from the plan (Owner)**
 

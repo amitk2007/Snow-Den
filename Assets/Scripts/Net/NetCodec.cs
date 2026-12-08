@@ -25,7 +25,7 @@ public static class Msg
     /// Raise when the messages change shape. Players can only join a host with the same number and game version, so
     /// friends running an older build get a clear message instead of a broken game.
     /// </summary>
-    public const int Protocol = 3;
+    public const int Protocol = 4;
 }
 
 /// <summary>What a client asks the host to do.</summary>
@@ -95,6 +95,8 @@ public static class NetCodec
 
         w.Write((byte)s.Bots.Count);
         foreach (var b in s.Bots) { w.Write(b.X); w.Write(b.Y); }
+        w.Write((byte)s.Drones.Count);
+        foreach (var d in s.Drones) { w.Write((byte)d.Owner); w.Write(d.X); w.Write(d.Y); }
         w.Write((byte)s.Boosters.Count);
         foreach (var b in s.Boosters) { w.Write(b.X); w.Write(b.Y); }
     }
@@ -163,6 +165,9 @@ public static class NetCodec
         int bots = r.ReadByte();
         s.Bots.Clear();
         for (int i = 0; i < bots; i++) s.Bots.Add(new BotState { X = r.ReadSingle(), Y = r.ReadSingle() });
+        int drones = r.ReadByte();
+        s.Drones.Clear();
+        for (int i = 0; i < drones; i++) s.Drones.Add(new DroneState { Owner = r.ReadByte(), X = r.ReadSingle(), Y = r.ReadSingle() });
         int boosters = r.ReadByte();
         s.Boosters.Clear();
         for (int i = 0; i < boosters; i++) s.Boosters.Add(new BoosterState { X = r.ReadSingle(), Y = r.ReadSingle() });

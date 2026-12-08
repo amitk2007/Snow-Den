@@ -66,11 +66,16 @@ public class GameConfig : ScriptableObject
     [Min(0f)] public float botStepSeconds = 1.5f; // TUNE
     [Min(0f)] public float botSpeed = 2f; // TUNE
     [Min(0f)] public float boosterRange = 8f; // TUNE
-    [Min(0f)] public float droneRange = 10f; // TUNE
     [Tooltip("Metal detector range in tiles.")]
     [Min(0f)] public float detectorRange = 3f; // TUNE
-    [Tooltip("How long drone marks stay on screen, seconds.")]
-    [Min(0f)] public float droneMarkSeconds = 12f; // TUNE
+    [Tooltip("How long one snow drone flight lasts, seconds.")]
+    [Min(1f)] public float droneSeconds = 20f; // TUNE
+    [Tooltip("How fast the snow drone flies, tiles per second.")]
+    [Min(0.5f)] public float droneSpeed = 3f; // TUNE
+    [Tooltip("Seconds the snow drone takes to clear one layer of snow.")]
+    [Min(0.05f)] public float droneStepSeconds = 0.6f; // TUNE
+    [Tooltip("How far (tiles) from its owner the snow drone looks for snow.")]
+    [Min(1f)] public float droneLeash = 4f; // TUNE
 
     [Header("Pranks")]
     [Min(0f)] public float snowballCooldown = 1f; // TUNE
@@ -102,7 +107,8 @@ public class GameConfig : ScriptableObject
             MaxDepth = maxDepth, HandCapacity = handCapacity, SledCapacity = sledCapacity, PickupRange = pickupRange,
             VanRange = vanRange, GateRange = gateRange, ReSnowMax = reSnowMax, SaltMeltSeconds = saltMeltSeconds,
             IceSeconds = iceSeconds, SprinklerRadius = sprinklerRadius, HeaterSeconds = heaterSeconds, BotCount = botCount,
-            BotStepSeconds = botStepSeconds, BotSpeed = botSpeed, BoosterRange = boosterRange, DroneRange = droneRange,
+            BotStepSeconds = botStepSeconds, BotSpeed = botSpeed, BoosterRange = boosterRange,
+            DroneSeconds = droneSeconds, DroneSpeed = droneSpeed, DroneStepSeconds = droneStepSeconds, DroneLeash = droneLeash,
             ClearBonusCash = clearBonusCash, SnowballCooldown = snowballCooldown, SnowballRange = snowballRange,
             BurySeconds = burySeconds, BuryImmuneSeconds = buryImmuneSeconds, PopupCooldown = popupCooldown,
             RingtoneCooldown = ringtoneCooldown, RingtoneSeconds = ringtoneSeconds, ScrambleCooldown = scrambleCooldown,

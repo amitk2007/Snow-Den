@@ -107,6 +107,15 @@ B = salt, A = ice block hit points x 36), and hands it to the `Snow-Den/Snow Lay
   (`LocalTransport`, port 7777) or joins, retrying every 2 s for about a minute while the host starts.
   `tools/TwoPlayers.ps1` starts the build twice that way.
 
+## Snow drone
+
+- `Host.UseTool` with the drone adds a `DroneState` (owner, position, time left) to `GameState.Drones`, one per player.
+- `Host.TickDrones` clears the tile under a drone when it is within `DroneLeash` of its owner, else flies it to the snow
+  nearest its owner, else back to the owner. It lands (`DroneLaunched` with B = 1) when the time runs out or the owner
+  leaves. It never marks buried devices.
+- Drones travel in the state message (protocol 4) and mark the state changed each tick, so friends see them fly.
+  `WorldViews` shows `Prefabs/Hacks/SnowDrone`; `Feedback` adds the take-off ring and the snow puffs.
+
 ## Districts and maps
 
 - Each district is an additive scene in `Assets/Scenes/Districts/` with a `DistrictScene` root: a `Grid` with the

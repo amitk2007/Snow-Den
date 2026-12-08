@@ -1,7 +1,7 @@
 using Core;
 using UnityEngine;
 
-/// <summary>A device lying in the snow, or the outline of one still buried (drone or detector).</summary>
+/// <summary>A device lying in the snow, or the outline of one still buried (metal detector).</summary>
 public class DeviceView : MonoBehaviour
 {
     [SerializeField] private SpriteRenderer sprite;

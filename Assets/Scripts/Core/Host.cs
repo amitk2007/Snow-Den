@@ -66,6 +66,7 @@ namespace Core
             s.HeatersOn = false;
             s.HeatersLeft = 0;
             s.Bots.Clear();
+            s.Drones.Clear();
             s.Boosters.Clear();
             s.IceLeft.Clear();
             foreach (var p in s.Players)
@@ -254,8 +255,7 @@ namespace Core
                     used = Salt(s, p, tool, front, dx, dy);
                     break;
                 case ToolBehaviour.Drone:
-                    s.Emit(EventKind.DroneScan, id);
-                    used = true;
+                    used = LaunchDrone(s, id);
                     break;
                 case ToolBehaviour.Booster:
                     s.Boosters.Clear();
@@ -663,6 +663,7 @@ namespace Core
             TickIce(s, dt);
             TickHeaters(s, dt);
             TickBots(s, dt);
+            TickDrones(s, dt);
         }
 
         static void TickPlayers(GameState s, float dt)
@@ -906,6 +907,64 @@ namespace Core
                 if (len <= move) { bot.X = tx + 0.5f; bot.Y = ty + 0.5f; }
                 else { bot.X += dx / len * move; bot.Y += dy / len * move; }
             }
+        }
+
+        /// <summary>Sends up the player's snow drone (one per player in the air at a time).</summary>
+        static bool LaunchDrone(GameState s, int id)
+        {
+            foreach (var d in s.Drones)
+                if (d.Owner == id) return false;
+            var p = s.Players[id];
+            s.Drones.Add(new DroneState { Owner = id, X = p.X, Y = p.Y, Left = s.Rules.DroneSeconds, StepLeft = s.Rules.DroneStepSeconds });
+            s.Changed();
+            s.Emit(EventKind.DroneLaunched, id);
+            return true;
+        }
+
+        /// <summary>Each drone clears the snow it hovers over when that is near its owner, else flies to the snow
+        /// nearest its owner, else back to its owner. It lands when its time is up or its owner leaves.</summary>
+        static void TickDrones(GameState s, float dt)
+        {
+            var g = s.Grid;
+            float leash = s.Rules.DroneLeash;
+            for (int i = s.Drones.Count - 1; i >= 0; i--)
+            {
+                var d = s.Drones[i];
+                var owner = s.Players[d.Owner];
+                d.Left -= dt;
+                if (d.Left <= 0 || !owner.Active)
+                {
+                    s.Drones.RemoveAt(i);
+                    s.Changed();
+                    s.Emit(EventKind.DroneLaunched, d.Owner, 1);
+                    continue;
+                }
+                int bx = (int)Math.Floor(d.X), by = (int)Math.Floor(d.Y);
+                float ox = d.X - owner.X, oy = d.Y - owner.Y;
+                if (ox * ox + oy * oy <= leash * leash && Check(g, bx, by, out _, out _))
+                {
+                    d.StepLeft -= dt;
+                    if (d.StepLeft > 0) continue;
+                    d.StepLeft = s.Rules.DroneStepSeconds;
+                    g.Lower(bx, by, 1);
+                    if (g.Get(bx, by) == 0) { Reveal(s, bx, by, false); CheckClearBonus(s); }
+                    continue;
+                }
+                d.StepLeft = s.Rules.DroneStepSeconds;
+                int cx = (int)Math.Floor(owner.X), cy = (int)Math.Floor(owner.Y);
+                float gx = owner.X, gy = owner.Y;
+                if (Check(g, cx, cy, out int tx, out int ty) || NearestSnow(g, cx, cy, (int)leash, d.Owner, out tx, out ty))
+                {
+                    gx = tx + 0.5f;
+                    gy = ty + 0.5f;
+                }
+                float dx = gx - d.X, dy = gy - d.Y;
+                float len = (float)Math.Sqrt(dx * dx + dy * dy);
+                float move = s.Rules.DroneSpeed * dt;
+                if (len <= move) { d.X = gx; d.Y = gy; }
+                else { d.X += dx / len * move; d.Y += dy / len * move; }
+            }
+            if (s.Drones.Count > 0) s.Changed(); // flying drones are sent every state tick, so friends see them move
         }
 
         static bool NearestSnow(SnowGrid g, int cx, int cy, int maxR, int bias, out int tx, out int ty)

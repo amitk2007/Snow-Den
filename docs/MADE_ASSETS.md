@@ -66,7 +66,7 @@ to redraw them; the prefabs in `Prefabs/FX/` keep their frames). Sounds are synt
 | `World/PlowBot.png` | Plow bot |
 | `World/Booster.png` | Signal booster antenna (16x32) |
 | `World/Snowball.png` | Snowball |
-| `World/BuriedMark.png` | Marker over a buried device (drone, detector) |
+| `World/BuriedMark.png` | Marker over a buried device (metal detector) |
 | `World/KeyGlow.png` | Glow ring round a key device |
 | `World/BuriedPile.png` | Snow pile over a buried player (24x16) |
 | `World/RingNote.png` | Music note over a ringing player |
@@ -78,7 +78,7 @@ to redraw them; the prefabs in `Prefabs/FX/` keep their frames). Sounds are synt
 | `FX/Smoke.png` | Grey smoke, 5 frames (plow truck exhaust, idle plow bots) |
 | `FX/SnowChunk.png` | Snow clump: frame 0 flies, frames 1-3 splat where it lands (blower, plow, shovel scoop, bots) |
 | `FX/Salt.png` | Falling salt grains, 5 frames |
-| `FX/Radar.png` | Drone scan ring, 6 frames of 32 px |
+| `FX/Radar.png` | Ring when the snow drone takes off, 6 frames of 32 px |
 | `FX/Signal.png` | Signal booster waves, 5 frames |
 | `FX/Water.png` | Sprinkler water spray, 5 frames |
 | `FX/HeatShimmer.png` | Heat rising off a street, 5 frames |

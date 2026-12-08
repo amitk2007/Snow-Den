@@ -214,6 +214,7 @@ MonoBehaviour:
   devicePrefab: {fileID: 6421559500303305686, guid: 81ec11da5bebf87479645a3536a92438, type: 3}
   botPrefab: {fileID: 3856882170846415167, guid: 44fe28630bf6ae6489a8ef8c5171eb63, type: 3}
   boosterPrefab: {fileID: 4341572664275634792, guid: 41e62294b06463246af3750f794417d7, type: 3}
+  dronePrefab: {fileID: 8165538909446210360, guid: ea16b264e1df773409a5af21252e8e21, type: 3}
   skins:
   - {fileID: 11400000, guid: 76be28233c5a4f344a934fbef75c00a5, type: 2}
   - {fileID: 11400000, guid: 45de2182279430d4291314ef570dd520, type: 2}

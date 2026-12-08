@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 11_Drone
   m_EditorClassIdentifier: Assembly-CSharp::ToolDef
   displayName: Drone
-  description: Marks every device within 10 tiles on the minimap. 30 s cooldown.
+  description: A snow drone that clears the snow around you by itself for 20 s. 30 s cooldown.
   tier: 2
   price: 250
   currency: 1

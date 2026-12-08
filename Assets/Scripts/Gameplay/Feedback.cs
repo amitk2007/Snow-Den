@@ -24,7 +24,7 @@ public class Feedback : MonoBehaviour
     [SerializeField] private float boosterPulseSeconds = 1.2f;
     [SerializeField] private float heaterPulseSeconds = 0.12f;
     [SerializeField] private float botPuffSeconds = 0.35f;
-    float nextBooster, nextHeat, nextBot;
+    float nextBooster, nextHeat, nextBot, nextDrone;
     [SerializeField] private CameraFollow cameraFollow;
     [SerializeField] private UiRoot ui;
     [SerializeField] private SnowView snowView;
@@ -177,13 +177,20 @@ public class Feedback : MonoBehaviour
             case EventKind.Scramble:
                 if (e.A == me) ui.Toast("Your controls are scrambled!");
                 break;
-            case EventKind.DroneScan:
+            case EventKind.DroneLaunched:
             {
                 var p = s.Players[e.A];
                 var at = new Vector2(p.X, p.Y + 0.5f);
-                FxAnim.Spawn(radar, at);
-                FxAnim.Spawn(signal, at + Vector2.up * 0.8f);
-                if (e.A == me) ui.Toast("Drone scan: buried devices marked");
+                if (e.B == 0)
+                {
+                    FxAnim.Spawn(radar, at);
+                    if (e.A == me) ui.Toast("Snow drone up: it clears the snow around you");
+                }
+                else
+                {
+                    FxAnim.Spawn(smoke, at);
+                    if (e.A == me) ui.Toast("Snow drone landed");
+                }
                 break;
             }
             case EventKind.Salted:
@@ -257,7 +264,7 @@ public class Feedback : MonoBehaviour
         }
     }
 
-    /// <summary>The effects that run on their own: booster waves, heaters warming the streets, plow bots digging.</summary>
+    /// <summary>The effects that run on their own: booster waves, heaters warming the streets, plow bots and snow drones digging.</summary>
     void Update()
     {
         var session = Session.Current;
@@ -296,6 +303,19 @@ public class Feedback : MonoBehaviour
                     FxAnim.Throw(snowChunk, new Vector2(b.X, b.Y), new Vector2(b.X + Random.Range(-0.9f, 0.9f), b.Y + Random.Range(-0.4f, 0.6f)), 0.25f, 0.5f);
                 }
                 else if (Random.value < 0.3f) FxAnim.Spawn(smoke, new Vector2(b.X, b.Y + 0.4f));
+            }
+        }
+        if (s.Drones.Count > 0 && now >= nextDrone)
+        {
+            nextDrone = now + botPuffSeconds;
+            foreach (var d in s.Drones)
+            {
+                int dx = Mathf.FloorToInt(d.X), dy = Mathf.FloorToInt(d.Y);
+                if (s.Grid.Get(dx, dy) > 0)
+                {
+                    FxAnim.Spawn(snowPuff, new Vector2(d.X, d.Y));
+                    FxAnim.Throw(snowChunk, new Vector2(d.X, d.Y), new Vector2(d.X + Random.Range(-0.9f, 0.9f), d.Y + Random.Range(-0.4f, 0.6f)), 0.25f, 0.5f);
+                }
             }
         }
     }

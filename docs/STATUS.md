@@ -70,4 +70,5 @@ owner's.
 - Owner playtest (see `TODO.md`), then tune `docs/BALANCE.md` numbers and the made assets.
 - After the owner approves the six districts: delete `Assets/Scripts/Editor/MapImporter.cs` (temporary).
 - Decided: name Snow-Den: Shovel Crew (the owner's USPTO/EUIPO search comes before the Steam fee), $6.99, English
-  only, no demo for now. Next build task: the snow drone (replaces the device scan).
+  only, no demo for now. The snow drone is built (replaces the device scan);
+  friends need a new zip (message version 4).

@@ -57,6 +57,16 @@ namespace Core
         public float StepLeft;
     }
 
+    /// <summary>A player's snow drone: flies near its owner and clears snow by itself until its time runs out.</summary>
+    public sealed class DroneState
+    {
+        public int Owner;
+        public float X;
+        public float Y;
+        public float Left;
+        public float StepLeft;
+    }
+
     public sealed class BoosterState
     {
         public float X;
@@ -85,7 +95,7 @@ namespace Core
         Popup,           // A = target
         Ringtone,        // A = target
         Scramble,        // A = target
-        DroneScan,       // A = player
+        DroneLaunched,   // A = player; DroneLanded is the same event with B = 1
         HackOn,          // A = tool
         Sprinkler,       // X, Y = tile
         Ending,          // A = choice (0 = off, 1 = aim elsewhere)
@@ -132,6 +142,7 @@ namespace Core
         public float HeatersLeft;
         public bool HeatersOn;
         public readonly List<BotState> Bots = new List<BotState>();
+        public readonly List<DroneState> Drones = new List<DroneState>();
         public readonly List<BoosterState> Boosters = new List<BoosterState>();
         public float SaltClock;
         public readonly Dictionary<int, float> IceLeft = new Dictionary<int, float>();

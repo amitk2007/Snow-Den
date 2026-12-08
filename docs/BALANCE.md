@@ -40,9 +40,11 @@ playtest. Values marked `// TUNE` in code are listed here.
 | `botStepSeconds` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 1.5 | |
 | `botSpeed` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 2 | |
 | `boosterRange` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 8 | |
-| `droneRange` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 10 | |
 | `detectorRange` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 3 | |
-| `droneMarkSeconds` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 12 | |
+| `droneSeconds` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 20 | One snow drone flight |
+| `droneSpeed` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 3 | Tiles per second |
+| `droneStepSeconds` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 0.6 | Seconds per snow layer cleared |
+| `droneLeash` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 4 | Tiles from its owner it looks for snow |
 | `snowballCooldown` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 1 | |
 | `snowballRange` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 8 | |
 | `burySeconds` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 2 | |
@@ -73,7 +75,7 @@ playtest. Values marked `// TUNE` in code are listed here.
 | Cracked phone | 0 | data | 0 | 0 | 1 slot, 20 s |
 | Laptop | 40 | data | 0 | 0 | 3 slots, 8 s |
 | Metal detector | 70 | data | 0 | 0 | range in config |
-| Drone | 250 | data | 0 | 30 | range in config |
+| Drone | 250 | data | 0 | 30 | snow drone; flight in config |
 | Signal booster | 350 | data | 0 | 2 | range in config |
 | Street heaters hack | 900 | data | 0 | 0 | heaterSeconds |
 | Plow bots hack | 1200 | data | 0 | 0 | botCount |

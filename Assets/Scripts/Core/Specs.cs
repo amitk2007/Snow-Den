@@ -15,7 +15,7 @@ namespace Core
         Flame,        // clears the shape at once, thaws devices
         Cracker,      // phone, laptop: cracking slots and speed
         Detector,     // owned: beeps near buried devices
-        Drone,        // use: marks devices in range
+        Drone,        // use: a snow drone clears snow near the player for a while
         Booster,      // use: places an antenna that cracks devices near it
         Heaters,      // hack: melts the district's main streets
         Bots,         // hack: plow bots clear tiles on their own
@@ -132,7 +132,10 @@ namespace Core
         public float BotStepSeconds = 1.5f;
         public float BotSpeed = 2f;
         public float BoosterRange = 8f;
-        public float DroneRange = 10f;
+        public float DroneSeconds = 20f;
+        public float DroneSpeed = 3f;
+        public float DroneStepSeconds = 0.6f;
+        public float DroneLeash = 4f;
         public int ClearBonusCash = 100;
         public float SnowballCooldown = 1f;
         public float SnowballRange = 8f;
