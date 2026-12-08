@@ -81,29 +81,19 @@ Priorities: **P0** blocks everything after it · **P1** needed for release · **
       and say which to redo.
 - [x] **Claude · Read through all 48 device files:** three small fixes.
 - [x] **Owner · Metal Detector:** keep it.
-- [ ] **Owner · The Drone** (still open). A mid-game tool bought with data (250). It does two jobs today:
-      1. **Scan:** press use and every buried *device* within 10 tiles shows as an outline for 12 seconds (30 s
-         cooldown). Coins and valuables are never shown. It is the Metal Detector's big brother: the detector beeps
-         for one device within 3 tiles; the drone shows all of them in a wide circle at once.
-      2. **Prank key:** owning it unlocks the "scrambled controls" prank (a friend's keys reverse for 5 seconds).
-      Why ask: your rule is "no hints, clear the snow to find things". The detector is a small hint you chose to keep;
-      the drone is a much bigger one. Pick one:
-      - **A · Keep as is.** A paid shortcut late in a district, when the last devices are hard to find.
-      - **B · Snow drone instead (Claude's pick).** It flies along with you and clears snow by itself for 20 seconds.
-        No hints at all, fits the rule, and it is fun to watch. The scramble prank stays on it.
-      - **C · Remove it.** The scramble prank moves to the laptop.
+- [x] **Owner · The Drone:** becomes a **snow drone** (owner chose B). Instead of marking buried devices, it follows
+      the player and clears snow by itself for 20 seconds; it still unlocks the scrambled-controls prank. No hints.
+- [ ] **Claude · Build the snow drone** (replaces the scan): Core rule with EditMode tests, numbers in `GameConfig`
+      and `BALANCE.md`, a drone prefab, works with one player and with four.
 
 **Open decisions from the plan (Owner)**
 
 - [x] **Name:** **Snow-Den: Shovel Crew** (owner). Searched: no Steam game or trademark with this name; the subtitle
       keeps it apart from "Snowden" in searches. Left for you: before paying the $100 Steam fee, search the name at
       tmsearch.uspto.gov and euipo.europa.eu (free, about 10 minutes).
-- [ ] **Price and demo.** Owner: lower than the big co-op hits ($7.99-$9.99), **$5.99 or $6.99**: "a fun game to
-      play with friends", not a big pixel-art game. Claude's suggestion: **$6.99 with a 15 % launch discount** (about
-      $5.94 in launch week), which gives both: under $6 at launch, room for later sales. Demo: a free Suburb demo
-      before launch, for Steam Next Fest. Left for you: $5.99 or $6.99, and demo yes or no.
-- [ ] **Languages at launch.** Which languages the game's text is in on day one. Suggestion: English only first;
-      the text is short and can be translated later.
+- [x] **Price:** **$6.99** (owner), with a launch discount of about 15 % (Claude's suggestion, set in Steamworks).
+- [ ] **Demo:** not now, maybe later (owner). If wanted, the Suburb as a free demo before a Steam Next Fest.
+- [x] **Languages at launch:** English only, for now (owner).
 - [x] **Plow truck passenger seat:** yes, built (E next to a driving friend to ride along).
 
 ## P2 · Polish and suggestions

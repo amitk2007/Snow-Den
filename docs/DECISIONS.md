@@ -11,6 +11,15 @@ Every owner decision for Snow-Den, with the date, the owner's words and the reas
 | Playtest bot (Claude's call) | | `tools/playtest/Bot.cs` plays through a virtual keyboard and mouse in Play Mode, records a frame every 0.1 s (videos at 2x) and logs each step. Lives outside `Assets/`, never in a build. Videos stay in the git-ignored `Recordings/`. | Real input checks the controls themselves, not just the `Session` calls |
 | Save during tests (Claude's call) | | The bot switches the save off for its runs. | Never touch the owner's save |
 
+## 2026-12-08 · Drone, price, demo, languages
+
+| Topic | Owner's words | What it means | Why |
+|---|---|---|---|
+| Drone | "B" | The drone no longer marks buried devices. It follows the player who used it and clears snow by itself for 20 seconds, then returns to the toolbar (cooldown). It still unlocks the scrambled-controls prank. | The owner's rule: no hints, clear the snow to find things |
+| Price | "$6.99" | Steam price $6.99; a launch discount of about 15 % is Claude's suggestion. | A small game to play with friends |
+| Demo | "demo not now - maybe later" | No demo for launch planning. | |
+| Languages | "English only - for now" | Text stays English; no localization work before launch. | |
+
 ## 2026-12-08 · Name and price
 
 | Topic | Owner's words | What it means | Why |

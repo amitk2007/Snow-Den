@@ -88,7 +88,7 @@ in `docs/DECISIONS.md`.
 | --- | --- | --- |
 | Genre | What kind of game? | A pixel-art 2.5D job simulator in the style of A Game About Digging A Hole: do a job badly, then buy upgrades and tools to do it faster and cleaner |
 | Length | How long from start to credits? | 4 to 6 hours for one or two players playing efficiently. Larger crews finish faster |
-| Price | Price level? | Low price: $5.99 or $6.99 (owner, 2026-12-08). The exact one is still open |
+| Price | Price level? | Low price: $6.99 (owner, 2026-12-08) |
 | Multiplayer | How do players relate to each other? | Co-op only, with ways to mess with friends. No competitive mode, no separate wallets |
 | Networking | Which networking? | Steam networking, because the game ships on Steam |
 | Engine | Which engine and rules? | Unity, following the team's own Unity guidelines, which override this plan on Unity matters |
@@ -218,7 +218,7 @@ Snow tools cost cash and tech tools cost data, and the two trees merge in the la
 | Start | Cracked phone | One cracking slot, 20 seconds per device | Free |
 | Early | Laptop | Three cracking slots, 8 seconds per device | 40 data |
 | Early | Metal detector | Beeps faster as the player nears a buried device, range 3 tiles | 70 data |
-| Mid | Drone | Marks all devices within 10 tiles on the minimap, 30-second cooldown | 250 data |
+| Mid | Drone | Follows the player and clears snow by itself for 20 seconds (owner, 2026-12-08: no hints) | 250 data |
 | Mid | Signal booster | A placed antenna; devices within 8 tiles of it crack without being carried to the van | 350 data |
 | Late | Street heaters hack | Turns on heaters that melt a district's main streets over two minutes | 900 data |
 | Late | Plow bots hack | Two small bots that slowly clear tiles on their own | 1,200 data |
@@ -454,7 +454,7 @@ The largest risk is that clearing snow is not fun on its own, which is why miles
 **Open decisions**
 
 - [x] Name: "Snow-Den: Shovel Crew" (owner, 2026-12-08). No Steam game or trademark found by web search; the owner's own USPTO/EUIPO search comes before the Steam fee. The name plays on a real person's surname, so keep that person and real events out of the game's text and marketing.
-- [ ] Price point: the owner wants $5.99 or $6.99 (suggested: $6.99 with a 15 % launch discount). Free Suburb demo: suggested, open.
+- [x] Price point: $6.99 (owner, 2026-12-08). Free Suburb demo: not now, maybe later.
 - [x] Whether the plow truck seats a second player as a passenger: yes, one passenger (owner, 2026-12-08).
-- [ ] Languages at launch.
+- [x] Languages at launch: English only, for now (owner, 2026-12-08).
 - [ ] Which art and sound packs to use (milestone 0, from the asset-intake checklist).
