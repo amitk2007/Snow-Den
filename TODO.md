@@ -35,21 +35,25 @@ Priorities: **P0** blocks everything after it · **P1** needed for release · **
 
 - [ ] **Claude · Tune `docs/BALANCE.md`** from your notes: prices, valuables per district, wade depth, ice hits,
       cracking times.
-- [ ] **Both · Tools never used with real controls:** plow truck driving, sled pulling, signal booster cracking,
-      street heaters, plow bots, sprinklers. You play each once; Claude fixes what is wrong.
-- [ ] **Claude · Save round trip** (pockets, valuables taken, devices, district) on a copy, so your save is safe.
-- [ ] **Claude · Screen sizes:** check every screen at 1280 × 720, 2560 × 1440, 1920 × 1200 and 1280 × 800
-      (guidelines `12`).
+- [ ] **Owner · Tools with real controls:** plow truck driving (and a friend riding along), sled pulling, signal
+      booster, street heaters, plow bots, sprinklers. Claude ran each once in Play Mode and they all work; what is
+      left is how they feel in your hands.
+- [x] **Claude · Save round trip:** everything comes back (checked on a test file; your save was untouched).
+- [x] **Claude · Screen sizes** 1280 × 720, 1280 × 800, 1920 × 1200, 2560 × 1440. Fixed: the controls hint was hard
+      to read on snow, and the HUD panel overlapped after changing resolution mid-game.
 - [ ] **Both · Full-run length.** One run from the first tile to the weather machine should take four to six hours
       for one or two players. Suggestion: play one district per session and note the minutes. Claude then adjusts.
 
 **Multiplayer that holds up**
 
-- [ ] **Claude · Grid sync check.** The plan's risk table asks for a checksum every few seconds that triggers a full
-      resend on mismatch. It is not built yet. Suggested: add it before testing on two machines.
-- [ ] **Owner · Two-machine test.** Host on one PC, join from another (local address, port 7777).
-- [ ] **Owner · Steam crew test with a friend.** Host on Steam, then Esc › Invite friends › Invite. They accept and
-      join. Or they host and you use Join a crew › Steam friends › Join. Play 20 minutes; say if anything drifts.
+- [x] **Claude · Grid sync check** (every 3 s; an out-of-step player gets the whole grid again) and a same-build check
+      (a friend with an older zip is told so instead of seeing a broken game).
+- [ ] **Owner · Play with friends (no Steam upload needed).** Send them `Builds\Snow-Den-test-1.0.zip` (42 MB, by
+      Google Drive, WeTransfer, Discord Nitro...). It has `HOW TO PLAY.txt` inside. Everyone has Steam open; you
+      Host a crew › Host on Steam, then Esc › Invite friends (Steam) › Invite. They start Snow-Den first, then
+      accept, or use Join a crew › Steam friends › Join. Play 20 minutes; say if anything drifts.
+      After any change, make a new zip with Unity's menu **Snow-Den › Build For Testing With Friends** and send it
+      to everyone again (older zips are refused).
 - [ ] **Owner · Late join.** A friend joins a game that is already halfway through a district.
 
 **Content and looks**
@@ -58,18 +62,25 @@ Priorities: **P0** blocks everything after it · **P1** needed for release · **
       `Assets/Scenes/Districts/`). **Claude** then deletes the temporary map importer (plan rule).
 - [ ] **Owner · Check the made art and sounds** in `docs/MADE_ASSETS.md`. Say which to redraw, keep or replace with
       a paid pack (see Placeholder swaps below). The plan's "done" bar is no placeholder art.
-- [ ] **Claude · Music per district.** The plan wants one calm loop per district; there is one game theme for all
-      six. Suggested: five more short loops, or one theme with a different instrument per district.
-- [ ] **Claude · Read through all device files and banners** for typos and tone (about 90 files).
-- [ ] **Owner · Decide on the Metal Detector and Drone.** They still mark buried devices (paid, late tools). Keep
-      them, or remove the marks so every find needs digging?
+- [x] **Claude · Music per district:** five new loops (Main Street, School, Office, Industrial, Data Center). Listen
+      and say which to redo.
+- [x] **Claude · Read through all 48 device files:** three small fixes.
+- [x] **Owner · Metal Detector:** keep it.
+- [ ] **Owner · The Drone.** When used, it scans 10 tiles around you and marks every buried device on screen for 12
+      seconds. It is a paid tool (data) from the middle of the game, so it is a "find things faster" upgrade, not a
+      free hint. Options: keep it as is; make it find only devices (never coins and valuables, as now); or swap it
+      for a different upgrade (for example, a drone that clears snow by itself for a while).
 
 **Open decisions from the plan (Owner)**
 
-- [ ] Name check: search Steam and trademark listings for "Snow-Den" and close names before any store art.
-- [ ] Price, and whether to publish a free demo of the Suburb.
-- [ ] Languages at launch (suggestion: English only first; the text is short and could be translated later).
-- [ ] Should the plow truck seat a second player as a passenger? (Suggestion: no, cut for now.)
+- [ ] **Name check.** Before any store art, someone searches the Steam store and a trademark site for "Snow-Den" and
+      similar names, so we do not build a store page around a name someone else owns. Suggestion: Claude does the
+      search and reports; you decide whether to keep the name.
+- [ ] **Price and demo.** What the game costs on Steam (similar small co-op games sell for about $5-$15), and whether
+      to also release the first district (the Suburb) as a free demo, which helps people try it before buying.
+- [ ] **Languages at launch.** Which languages the game's text is in on day one. Suggestion: English only first;
+      the text is short and can be translated later.
+- [x] **Plow truck passenger seat:** yes, built (E next to a driving friend to ride along).
 
 ## P2 · Polish and suggestions
 

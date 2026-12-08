@@ -33,6 +33,8 @@ owner's.
 - Network: the snow sync check (a client put out of step on purpose got the whole grid back and matched), the
   same-build check (an old build is refused with the reason), and the plow truck passenger seat (in Play Mode with a
   second player).
+- Every district has its own music loop.
+- Friend test zip: `Builds/Snow-Den-test-1.0.zip` (menu Snow-Den › Build For Testing With Friends).
 - EditMode tests: 32 of 32 pass. Console clean apart from the editor's own "Access version should be odd when
   acquiring lock" assert (see below).
 
@@ -42,7 +44,8 @@ owner's.
   checks above drove the same `Session` calls the controls make. Walking, aiming and hold-to-use need a person.
 - Hosting and joining (Steam and local network) with two machines; a real Steam invite accepted by a friend; pranks
   between two players.
-- Plow truck driving, sled pulling, signal booster cracking, heaters, plow bots, sprinklers in play.
+- Plow truck driving, sled pulling, signal booster cracking, heaters, plow bots and sprinklers with real controls
+  (each was run once in Play Mode through the same requests the controls send, and works).
 - How walls of deep snow feel with real controls: digging a way out of the start area, corridors between houses,
   getting snow thrown onto you. Tune `baseWadeDepth`, boots prices and `iceBlockHits` after the playtest.
 
