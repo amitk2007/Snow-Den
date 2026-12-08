@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 09_Laptop
   m_EditorClassIdentifier: Assembly-CSharp::ToolDef
   displayName: Laptop
-  description: Three cracking slots, 8 seconds per device.
+  description: Three crew members crack at once, and every device is easier to crack.
   tier: 1
   price: 40
   currency: 1

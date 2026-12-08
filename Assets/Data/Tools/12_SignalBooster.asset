@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 12_SignalBooster
   m_EditorClassIdentifier: Assembly-CSharp::ToolDef
   displayName: Signal booster
-  description: 'Place an antenna: devices within 8 tiles crack where they lie.'
+  description: 'Place an antenna: devices within 8 tiles go to the van by themselves.'
   tier: 2
   price: 350
   currency: 1

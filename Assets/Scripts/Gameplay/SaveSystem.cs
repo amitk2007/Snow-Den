@@ -142,6 +142,7 @@ public static class SaveSystem
         // Pockets belong to player slots (slot 0 is the host); a slot keeps its pocket when its player rejoins.
         for (int i = 0; i < GameState.MaxPlayers && dto.pockets != null && i < dto.pockets.Length; i++) s.Players[i].Pocket = dto.pockets[i];
         for (int i = 0; i < s.Loot.Count && dto.lootTaken != null && i < dto.lootTaken.Length; i++) s.Loot[i].Taken = dto.lootTaken[i];
+        Host.AfterLoad(s);
         s.Changed();
         return true;
     }

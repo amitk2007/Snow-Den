@@ -15,7 +15,10 @@ Every owner decision for Snow-Den, with the date, the owner's words and the reas
 | Who plays (Claude's call) | | E at the van takes the next waiting device; the game runs on that player's computer and the host checks the win is theirs | Co-op: cheating is not a concern; no lag inside the games |
 | Pranks (Claude's call) | | A stuck or frozen player cannot start a game; scrambled controls reverse directions inside one | Funny, and costs only a retry |
 | Simon and the watch (Claude's call) | | The snowman's lights sit up/right/down/left, so arrow keys work as well as clicks | Same keys as the phone game |
+| E at the van (Claude's call) | | E cracks the next device when a slot is free; otherwise it opens the van screen (with a "slots busy" note). The game window has an "Open the van instead" button, so the shop and files are always reachable | The spec's E flow, without locking the van screen while devices wait |
+| Window built in code (Claude's call) | | The mini-game window and its 11 views are built in code with `UiKit`, like the other in-game windows, not as prefabs; their pictures and colours live in `MinigameArt`, their numbers in `MinigameConfig` | Same pattern as every other `UiRoot` window; one place to restyle |
 
+## 2026-12-08 · Playtest bugs fixed, tool effects, trailer
 
 | Topic | Owner's words / call | What it means | Why |
 |---|---|---|---|

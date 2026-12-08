@@ -459,6 +459,24 @@ namespace Core.Tests
         }
 
         [Test]
+        public void ClicksOffTheBoard_AreIgnored()
+        {
+            var simon = (SimonGame)Minigames.Create(MinigameKind.Simon, Tuning, 1f, 2);
+            while (simon.Showing) simon.Step(Dt, default);
+            simon.Step(Dt, ClickAt(0.5f, 1.3f)); // the header above the board
+            simon.Step(Dt, ClickAt(-0.2f, 0.5f));
+            Assert.AreEqual(MinigameResult.Playing, simon.Result);
+            Assert.AreEqual(0, simon.Presses);
+
+            var cables = (CablesGame)Minigames.Create(MinigameKind.Cables, Tuning, 1f, 12);
+            cables.Step(Dt, ClickAt(CablesGame.LeftX, CablesGame.RowY(0, cables.Count)));
+            cables.Step(Dt, ClickAt(1.4f, 0.5f));
+            cables.Step(Dt, ClickAt(0.9f, -0.3f));
+            Assert.AreEqual(0, cables.Mistakes);
+            Assert.AreEqual(0, cables.Selected, "the plug is still held");
+        }
+
+        [Test]
         public void EveryKind_HasItsOwnGame()
         {
             var types = new System.Collections.Generic.HashSet<System.Type>();

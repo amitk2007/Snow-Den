@@ -51,7 +51,7 @@ namespace Core
             int pressed = -1;
             if (input.DirPressed)
                 pressed = input.DirY > 0 ? 0 : input.DirX > 0 ? 1 : input.DirY < 0 ? 2 : input.DirX < 0 ? 3 : -1;
-            else if (input.Click)
+            else if (input.Click && input.PointerX >= 0f && input.PointerX <= 1f && input.PointerY >= 0f && input.PointerY <= 1f)
             {
                 float dx = input.PointerX - 0.5f, dy = input.PointerY - 0.5f;
                 pressed = Math.Abs(dx) > Math.Abs(dy) ? (dx > 0 ? 1 : 3) : (dy > 0 ? 0 : 2);

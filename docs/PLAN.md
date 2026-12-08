@@ -219,7 +219,7 @@ Snow tools cost cash and tech tools cost data, and the two trees merge in the la
 | Early | Laptop | Three players crack at once; every mini-game easier | 40 data |
 | Early | Metal detector | Beeps faster as the player nears a buried device, range 3 tiles | 70 data |
 | Mid | Drone | Follows the player and clears snow by itself for 20 seconds (owner, 2026-12-08: no hints) | 250 data |
-| Mid | Signal booster | A placed antenna; devices within 8 tiles of it crack without being carried to the van | 350 data |
+| Mid | Signal booster | A placed antenna; devices within 8 tiles of it join the van's waiting list without being carried | 350 data |
 | Late | Street heaters hack | Turns on heaters that melt a district's main streets over two minutes | 900 data |
 | Late | Plow bots hack | Two small bots that slowly clear tiles on their own | 1,200 data |
 | Late | Sprinkler hack | Sprinklers the crew can trigger; used for the ice prank and to wash a street clear | 600 data |

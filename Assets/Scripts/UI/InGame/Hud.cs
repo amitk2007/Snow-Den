@@ -223,7 +223,10 @@ public class Hud : MonoBehaviour
             case Host.Station.Shop:
                 return "E: open the shop";
             case Host.Station.Van:
-                return spec.HasShop ? "E: open the van (files, hacks)" : "E: open the van (shop, files, hacks)";
+                int waiting = s.CountWith(DeviceStatus.Queued);
+                if (Host.CanStartCrack(s, me.Id)) return $"E: crack the next device ({waiting} waiting)";
+                string van = spec.HasShop ? "E: open the van (files, hacks)" : "E: open the van (shop, files, hacks)";
+                return waiting > 0 ? van + " · cracking slots busy" : van;
         }
         int truck = Host.TruckInReach(s, me);
         if (truck >= 0) return $"E: ride in {s.Players[truck].Name}'s plow truck";

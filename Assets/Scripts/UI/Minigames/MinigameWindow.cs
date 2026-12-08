@@ -58,9 +58,19 @@ public class MinigameWindow : MonoBehaviour
     public void Leave()
     {
         if (!IsOpen) return;
+        leftDevice = device; // on a client the host's answer takes a moment: don't reopen this device meanwhile
         Session.Current?.StopCrack();
         Close();
     }
+
+    /// <summary>The van's shop, files and hacks while devices wait: leave the game and open the van screen.</summary>
+    void OpenVanInstead()
+    {
+        Leave();
+        GetComponent<UiRoot>().OpenVan();
+    }
+
+    int leftDevice = -1;
 
     void Update()
     {
@@ -71,6 +81,8 @@ public class MinigameWindow : MonoBehaviour
             foreach (var d in s.Devices)
                 if (d.Status == DeviceStatus.Cracking && d.CrackedBy == session.LocalId) { mine = d; break; }
 
+        if (mine != null && mine.Id == leftDevice) mine = null; // left it; the host has not answered yet
+        else leftDevice = -1;
         if (mine == null) { if (IsOpen) Close(); return; }
         WatchKeyboard();
         if (!IsOpen || mine.Id != device) Open(session, mine);
@@ -156,7 +168,9 @@ public class MinigameWindow : MonoBehaviour
 
         status = kit.Label(col, "", 22, kit.dataColour, TextAnchor.MiddleCenter, 1000);
         instruction = kit.Label(col, "", 20, kit.mutedColour, TextAnchor.MiddleCenter, 1000);
-        kit.Label(col, "Esc: leave (the device waits in the van)", 16, kit.mutedColour, TextAnchor.MiddleCenter, 1000);
+        var foot = kit.Row(col, 16, TextAnchor.MiddleCenter);
+        kit.Label(foot, "Esc: leave (the device waits in the van)", 16, kit.mutedColour, TextAnchor.MiddleLeft);
+        kit.Button(foot, "Open the van instead", OpenVanInstead, 300, 40);
 
         Canvas.ForceUpdateCanvases(); // the board needs its real size before the view lays out
         NewGame(session, d);
@@ -217,8 +231,7 @@ public class MinigameWindow : MonoBehaviour
         input.AxisY = move.y;
 
         bool click = map.FindAction("Use").WasPressedThisFrame();
-        input.Click = click;
-        input.Confirm = click || map.FindAction("Struggle").WasPressedThisFrame();
+        bool space = map.FindAction("Struggle").WasPressedThisFrame();
 
         Vector2 mouse = map.FindAction("Aim").ReadValue<Vector2>();
         if ((mouse - lastMouse).sqrMagnitude > 4f) usePointer = true;
@@ -231,6 +244,10 @@ public class MinigameWindow : MonoBehaviour
             input.PointerX = (local.x - r.xMin) / r.width;
             input.PointerY = (local.y - r.yMin) / r.height;
         }
+        // A click off the board (header, hints, the van button) is not a move in the game.
+        bool onBoard = input.PointerX >= 0f && input.PointerX <= 1f && input.PointerY >= 0f && input.PointerY <= 1f;
+        input.Click = click && onBoard;
+        input.Confirm = input.Click || space;
 
         input.Typed = typed.ToString();
         typed.Clear();

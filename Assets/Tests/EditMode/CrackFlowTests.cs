@@ -133,5 +133,30 @@ namespace Core.Tests
             Assert.AreEqual(-1, s.Device(id).CrackedBy);
             Assert.GreaterOrEqual(Host.StartCrack(s, 1), 0, "the slot is free again");
         }
+
+        [Test]
+        public void Loading_ACrackingDevice_PutsItBackInTheQueue()
+        {
+            var s = Start();
+            s.Devices[0].Status = DeviceStatus.Cracking; // an old save made mid-countdown: nobody is cracking it
+            s.Devices[0].CrackedBy = -1;
+            Host.AfterLoad(s);
+            Assert.AreEqual(DeviceStatus.Queued, s.Devices[0].Status);
+            Assert.AreEqual(-1, s.Devices[0].CrackedBy);
+            Assert.GreaterOrEqual(Host.StartCrack(s, 0), 0, "the phone's one slot is free");
+        }
+
+        [Test]
+        public void CanStartCrack_SaysWhatStartCrackWillDo()
+        {
+            var s = Start(devices: 1);
+            Assert.IsTrue(Host.CanStartCrack(s, 0));
+            Host.StartCrack(s, 0);
+            Assert.IsFalse(Host.CanStartCrack(s, 1), "no device waits and the slot is taken");
+            Host.StopCrack(s, 0);
+            s.Players[1].FrozenLeft = 1f;
+            Assert.IsFalse(Host.CanStartCrack(s, 1));
+            Assert.IsTrue(Host.CanStartCrack(s, 0));
+        }
     }
 }

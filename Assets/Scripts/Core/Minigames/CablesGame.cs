@@ -66,7 +66,7 @@ namespace Core
 
         protected override void Play(float dt, MinigameInput input)
         {
-            if (!input.Click || input.PointerY < 0f || input.PointerY > 1f) return;
+            if (!input.Click || input.PointerX < 0f || input.PointerX > 1f || input.PointerY < 0f || input.PointerY > 1f) return;
             int row = (int)((1f - input.PointerY) * Count);
             if (row >= Count) row = Count - 1;
             if (input.PointerX < 0.5f)

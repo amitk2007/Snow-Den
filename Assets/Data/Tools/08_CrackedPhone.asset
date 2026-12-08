@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 08_CrackedPhone
   m_EditorClassIdentifier: Assembly-CSharp::ToolDef
   displayName: Cracked phone
-  description: Cracks one device at the van, 20 seconds each.
+  description: One crew member at a time cracks devices at the van.
   tier: 0
   price: 0
   currency: 1

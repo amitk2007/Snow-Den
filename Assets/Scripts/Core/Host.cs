@@ -787,25 +787,46 @@ namespace Core
         /// when they cannot: not at the van, stuck, frozen, riding, already cracking, nothing waiting, or no free slot.</summary>
         public static int StartCrack(GameState s, int player)
         {
+            var next = NextCrack(s, player);
+            if (next == null) return -1;
+            next.Status = DeviceStatus.Cracking;
+            next.CrackedBy = player;
+            s.Changed();
+            s.Emit(EventKind.CrackStarted, next.Id, player);
+            return next.Id;
+        }
+
+        /// <summary>Whether <see cref="StartCrack"/> would give this player a device now (clients ask before sending E).</summary>
+        public static bool CanStartCrack(GameState s, int player) => NextCrack(s, player) != null;
+
+        static DeviceState NextCrack(GameState s, int player)
+        {
             var p = s.Players[player];
-            if (!p.Active || p.RidingWith >= 0 || p.StuckLeft > 0 || p.FrozenLeft > 0 || !NearVan(s, p)) return -1;
+            if (!p.Active || p.RidingWith >= 0 || p.StuckLeft > 0 || p.FrozenLeft > 0 || !NearVan(s, p)) return null;
             int busy = 0;
             DeviceState next = null;
             foreach (var d in s.Devices)
             {
                 if (d.Status == DeviceStatus.Cracking)
                 {
-                    if (d.CrackedBy == player) return -1;
+                    if (d.CrackedBy == player) return null;
                     busy++;
                 }
                 else if (d.Status == DeviceStatus.Queued && next == null) next = d;
             }
-            if (next == null || busy >= s.CrackSlots) return -1;
-            next.Status = DeviceStatus.Cracking;
-            next.CrackedBy = player;
-            s.Changed();
-            s.Emit(EventKind.CrackStarted, next.Id, player);
-            return next.Id;
+            return busy < s.CrackSlots ? next : null;
+        }
+
+        /// <summary>After a save is loaded: nobody is in a mini-game yet, so a device saved mid-crack (or by the old
+        /// countdown) waits in the van again.</summary>
+        public static void AfterLoad(GameState s)
+        {
+            foreach (var d in s.Devices)
+                if (d.Status == DeviceStatus.Cracking)
+                {
+                    d.Status = DeviceStatus.Queued;
+                    d.CrackedBy = -1;
+                }
         }
 
         /// <summary>The cracker won the device's mini-game: it pays out. Only counts once, and only for that player.</summary>
