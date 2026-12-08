@@ -98,6 +98,126 @@ namespace Core.Tests
             Assert.AreEqual(Tuning.Catch.MaxBadCatches, g.BadCatches);
         }
 
+        // ------------------------------------------------------------------ Plug (USB stick)
+
+        [Test]
+        public void Plug_PerfectInputWins_AtHardest()
+        {
+            var g = (PlugGame)Minigames.Create(MinigameKind.Plug, Tuning, 2f, 4);
+            for (int guard = 0; guard < 60 * 120 && g.Result == MinigameResult.Playing; guard++)
+                g.Step(Dt, new MinigameInput { Confirm = System.Math.Abs(g.PlugX - g.PortX) <= g.Window * 0.5f });
+            Assert.AreEqual(MinigameResult.Won, g.Result);
+            Assert.AreEqual(0, g.Misses);
+        }
+
+        [Test]
+        public void Plug_MissFlipsThePlug_AndOnlyCostsTime()
+        {
+            var g = (PlugGame)Minigames.Create(MinigameKind.Plug, Tuning, 1f, 4);
+            while (System.Math.Abs(g.PlugX - g.PortX) < 0.3f) g.Step(Dt, default);
+            g.Step(Dt, new MinigameInput { Confirm = true });
+            Assert.IsTrue(g.Flipped);
+            Assert.AreEqual(1, g.Misses);
+            g.Step(Dt, new MinigameInput { Confirm = true });
+            Assert.AreEqual(1, g.Misses, "a press right after a miss is ignored");
+            Assert.AreEqual(MinigameResult.Playing, g.Result);
+            for (int i = 0; i < 60 * 120 && g.Result == MinigameResult.Playing; i++) g.Step(Dt, default);
+            Assert.AreEqual(MinigameResult.Lost, g.Result, "only the time bar loses");
+        }
+
+        // ------------------------------------------------------------------ Find the X (Tablet)
+
+        static MinigameInput ClickCell(FindXGame g, int cell) => new MinigameInput
+        {
+            Click = true, Confirm = true,
+            PointerX = (cell % g.Grid + 0.5f) / g.Grid,
+            PointerY = (cell / g.Grid + 0.5f) / g.Grid,
+        };
+
+        [Test]
+        public void FindX_PerfectInputWins_AtHardest()
+        {
+            var g = (FindXGame)Minigames.Create(MinigameKind.FindX, Tuning, 2f, 8);
+            int firstGrid = g.Grid;
+            for (int guard = 0; guard < 100 && g.Result == MinigameResult.Playing; guard++)
+                g.Step(Dt, ClickCell(g, g.XCell));
+            Assert.AreEqual(MinigameResult.Won, g.Result);
+            Assert.Greater(g.Grid, firstGrid, "the grid grows each round");
+            Assert.AreEqual(1, System.Array.FindAll(g.Cells, c => c == 0).Length, "exactly one X");
+        }
+
+        [Test]
+        public void FindX_ThreeWrongClicks_Loses()
+        {
+            var g = (FindXGame)Minigames.Create(MinigameKind.FindX, Tuning, 1f, 8);
+            int wrong = (g.XCell + 1) % g.Cells.Length;
+            for (int i = 0; i < Tuning.FindX.MaxMistakes - 1; i++) g.Step(Dt, ClickCell(g, wrong));
+            Assert.AreEqual(MinigameResult.Playing, g.Result);
+            g.Step(Dt, ClickCell(g, wrong));
+            Assert.AreEqual(MinigameResult.Lost, g.Result);
+            Assert.Greater(g.TimeLeft, 0f);
+        }
+
+        // ------------------------------------------------------------------ Flap (Game controller)
+
+        [Test]
+        public void Flap_GoodPlayWins_AtHardest()
+        {
+            var g = (FlapGame)Minigames.Create(MinigameKind.Flap, Tuning, 2f, 6);
+            for (int guard = 0; guard < 60 * 120 && g.Result == MinigameResult.Playing; guard++)
+            {
+                float target = 0.5f;
+                foreach (var c in g.Columns)
+                    if (c.X + g.ColumnHalfWidth > g.FlakeX - g.FlakeRadius) { target = c.GapY; break; }
+                g.Step(Dt, new MinigameInput { Confirm = g.FlakeY < target - 0.06f && g.FlakeSpeed <= 0f });
+            }
+            Assert.AreEqual(MinigameResult.Won, g.Result);
+            Assert.AreEqual(g.Needed, g.Passed);
+        }
+
+        [Test]
+        public void Flap_HittingAnIcicle_Loses()
+        {
+            var g = (FlapGame)Minigames.Create(MinigameKind.Flap, Tuning, 1f, 6);
+            g.Step(Dt, new MinigameInput { Confirm = true });
+            for (int guard = 0; guard < 60 * 120 && g.Result == MinigameResult.Playing; guard++)
+                g.Step(Dt, new MinigameInput { Confirm = g.FlakeY < 0.9f && g.FlakeSpeed <= 0f }); // hug the top
+            Assert.AreEqual(MinigameResult.Lost, g.Result);
+            Assert.Greater(g.TimeLeft, 0f, "lost by the icicle, not the clock");
+        }
+
+        // ------------------------------------------------------------------ Simon snowman
+
+        static MinigameInput Light(int i) => new MinigameInput
+        {
+            Click = true, Confirm = true, PointerX = SimonGame.LightX[i], PointerY = SimonGame.LightY[i],
+        };
+
+        [Test]
+        public void Simon_PerfectInputWins_AtHardest()
+        {
+            var g = (SimonGame)Minigames.Create(MinigameKind.Simon, Tuning, 2f, 2);
+            for (int guard = 0; guard < 60 * 120 && g.Result == MinigameResult.Playing; guard++)
+            {
+                g.Step(Dt, g.Showing ? default : Light(g.Sequence[g.InputIndex]));
+                g.Step(Dt, default);
+            }
+            Assert.AreEqual(MinigameResult.Won, g.Result);
+            Assert.AreEqual(g.Target, g.Sequence.Count);
+        }
+
+        [Test]
+        public void Simon_OneWrongLight_Loses_AndInputWhileShowingIsIgnored()
+        {
+            var g = (SimonGame)Minigames.Create(MinigameKind.Simon, Tuning, 1f, 2);
+            Assert.IsTrue(g.Showing);
+            g.Step(Dt, Light((g.Sequence[0] + 1) % 4));
+            Assert.AreEqual(MinigameResult.Playing, g.Result, "clicks during the show do nothing");
+            while (g.Showing) g.Step(Dt, default);
+            g.Step(Dt, new MinigameInput { DirPressed = true, DirY = g.Sequence[0] == 0 ? -1 : 1 }); // arrows work too
+            Assert.AreEqual(MinigameResult.Lost, g.Result);
+        }
+
         // ------------------------------------------------------------------ all games
 
         [Test]

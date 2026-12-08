@@ -32,3 +32,43 @@ MonoBehaviour:
       BasketHalfWidth: 0.09
       BasketY: 0.1
       Seconds: 45
+    Plug:
+      Plugs: 3
+      MinPlugs: 2
+      MaxPlugs: 5
+      Speed: 0.8
+      SpeedPerDifficulty: 0.3
+      Window: 0.08
+      MissLockout: 0.3
+      Seconds: 35
+    FindX:
+      Rounds: 3
+      MinRounds: 2
+      MaxRounds: 5
+      StartGrid: 5
+      GridStep: 1
+      Symbols: 4
+      MaxMistakes: 3
+      Seconds: 40
+    Flap:
+      Gaps: 8
+      MinGaps: 5
+      MaxGaps: 12
+      Gravity: 2.2
+      FlapSpeed: 0.9
+      GapSize: 0.32
+      ScrollSpeed: 0.35
+      ColumnSpacing: 0.5
+      ColumnHalfWidth: 0.04
+      FlakeX: 0.25
+      FlakeRadius: 0.03
+      Seconds: 50
+    Simon:
+      StartLength: 3
+      TargetLength: 6
+      MinTarget: 4
+      MaxTarget: 8
+      FlashSeconds: 0.45
+      GapSeconds: 0.15
+      PauseSeconds: 0.6
+      Seconds: 60

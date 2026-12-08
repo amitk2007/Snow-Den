@@ -22,6 +22,22 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 81ce9ef59f3de9540827cb18c4c5455b, type: 3}
   - {fileID: 21300000, guid: 962cd95301412f64a870b97876c4f555, type: 3}
   - {fileID: 21300000, guid: 8624e8e43d875aa48919515a0792ac7c, type: 3}
+  plug: {fileID: 21300000, guid: 1fff6d80c06ec044c8c7f4385cbcc26d, type: 3}
+  port: {fileID: 21300000, guid: 65dedb14b6e80304a96f024453b0719c, type: 3}
+  xMark: {fileID: 21300000, guid: fa5b58f70d897954496b35d5b510a5ec, type: 3}
+  symbols:
+  - {fileID: 21300000, guid: 47b9903c851917d4a8abc7f6ada081b1, type: 3}
+  - {fileID: 21300000, guid: 61a11414d705504488a0ac8df31c7367, type: 3}
+  - {fileID: 21300000, guid: 6e0d42ec2da73d743b3cd17874517320, type: 3}
+  - {fileID: 21300000, guid: f42cf67d89ce7ae4f8b5bd8df04b4462, type: 3}
+  snowflake: {fileID: 21300000, guid: c88077bc2a96cdc449909bfb4b52cdc3, type: 3}
+  ice: {r: 0.75, g: 0.92, b: 1, a: 1}
+  light: {fileID: 21300000, guid: 93d89bb6690d07549aee10af2e4d29f6, type: 3}
+  lightColours:
+  - {r: 0.91, g: 0.27, b: 0.22, a: 1}
+  - {r: 0.99, g: 0.75, b: 0.33, a: 1}
+  - {r: 0.52, g: 0.78, b: 0.41, a: 1}
+  - {r: 0, g: 0.6, b: 0.86, a: 1}
   board: {r: 0.15, g: 0.17, b: 0.27, a: 1}
   done: {r: 0.52, g: 0.78, b: 0.41, a: 1}
   wrong: {r: 0.91, g: 0.27, b: 0.22, a: 1}

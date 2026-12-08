@@ -177,6 +177,10 @@ public class MinigameWindow : MonoBehaviour
         switch (g)
         {
             case CatchGame _: return new CatchView();
+            case PlugGame _: return new PlugView();
+            case FindXGame _: return new FindXView();
+            case FlapGame _: return new FlapView();
+            case SimonGame _: return new SimonView();
             default: return new ArrowsView();
         }
     }

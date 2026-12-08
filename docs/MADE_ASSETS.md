@@ -46,6 +46,10 @@ to redraw them; the prefabs in `Prefabs/FX/` keep their frames). Sounds are synt
 | `Buildings/Shop.png` | Shop: SHOP sign, striped awning, window and door (32 x 40) |
 | `Minigames/Arrow.png`, `KeyCap.png` | Van mini-games: arrow and key cap for the Phone game (16 x 16) |
 | `Minigames/Basket.png`, `Milk.png`, `Cheese.png`, `Drumstick.png`, `Apple.png`, `Snowball.png` | Van mini-games: basket, food and snowball for the Smart fridge game (16 x 16) |
+| `Minigames/Plug.png`, `Port.png` | Van mini-games: USB plug and port (16 x 16) |
+| `Minigames/XMark.png`, `SymbolPlus.png`, `SymbolRing.png`, `SymbolStar.png`, `SymbolDiamond.png` | Van mini-games: the X and the other symbols for the Tablet game (16 x 16) |
+| `Minigames/Snowflake.png` | Van mini-games: the snowflake for the Game controller game (16 x 16) |
+| `Minigames/Light.png` | Van mini-games: the snowman's light, tinted per colour (16 x 16) |
 | `Devices/Phone.png` | Phone |
 | `Devices/UsbStick.png` | USB stick |
 | `Devices/Laptop.png` | Laptop |

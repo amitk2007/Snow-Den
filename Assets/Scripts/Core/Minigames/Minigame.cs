@@ -73,6 +73,10 @@ namespace Core
             switch (kind)
             {
                 case MinigameKind.Catch: return new CatchGame(t.Catch, difficulty, seed);
+                case MinigameKind.Plug: return new PlugGame(t.Plug, difficulty, seed);
+                case MinigameKind.FindX: return new FindXGame(t.FindX, difficulty, seed);
+                case MinigameKind.Flap: return new FlapGame(t.Flap, difficulty, seed);
+                case MinigameKind.Simon: return new SimonGame(t.Simon, difficulty, seed);
                 default: return new ArrowsGame(t.Arrows, difficulty, seed); // games not built yet play Arrows
             }
         }

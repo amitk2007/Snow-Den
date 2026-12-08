@@ -118,6 +118,26 @@ difficulty inside their limits.
 | | `SnowballShare` | 0.2 | Share of falling things that are snowballs |
 | | `BasketSpeed` / `BasketHalfWidth` / `BasketY` | 1.3 / 0.09 / 0.1 | Basket speed with keys, catch width, height |
 | | `Seconds` | 45 | Time bar |
+| Plug (USB stick) | `Plugs` / `MinPlugs` / `MaxPlugs` | 3 / 2 / 5 | Plugs to push in at difficulty 1, and limits |
+| | `Speed` / `SpeedPerDifficulty` | 0.8 / 0.3 | Board widths per second, extra per difficulty step |
+| | `Window` | 0.08 | How close counts as lined up |
+| | `MissLockout` | 0.3 | Seconds a press is ignored after a miss |
+| | `Seconds` | 35 | Time bar |
+| Find the X (Tablet) | `Rounds` / `MinRounds` / `MaxRounds` | 3 / 2 / 5 | Screens to clear at difficulty 1, and limits |
+| | `StartGrid` / `GridStep` | 5 / 1 | Cells per side on the first screen, more per screen |
+| | `Symbols` | 4 | Other symbols mixed in |
+| | `MaxMistakes` | 3 | Wrong clicks before the try is lost |
+| | `Seconds` | 40 | Time bar |
+| Flap (Game controller) | `Gaps` / `MinGaps` / `MaxGaps` | 8 / 5 / 12 | Gaps to pass at difficulty 1, and limits |
+| | `Gravity` / `FlapSpeed` | 2.2 / 0.9 | Fall and flap speed (board heights) |
+| | `GapSize` / `ColumnSpacing` / `ColumnHalfWidth` | 0.32 / 0.5 / 0.04 | Gap height, space between columns, column width |
+| | `ScrollSpeed` | 0.35 | Board widths per second |
+| | `FlakeX` / `FlakeRadius` | 0.25 / 0.03 | Where the flake flies and how big it is |
+| | `Seconds` | 50 | Time bar |
+| Simon (Snowman) | `StartLength` | 3 | Lights in the first sequence |
+| | `TargetLength` / `MinTarget` / `MaxTarget` | 6 / 4 / 8 | Longest sequence at difficulty 1, and limits |
+| | `FlashSeconds` / `GapSeconds` / `PauseSeconds` | 0.45 / 0.15 / 0.6 | Light on, light off, wait before each show |
+| | `Seconds` | 60 | Time bar |
 | Window (`MinigameWindow` on UiRoot) | `retryPause` | 1 | Seconds of "Try again" before a new try |
 
 ## Devices (`Assets/Data/Devices/`)
