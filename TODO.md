@@ -9,7 +9,8 @@ Priorities: **P0** blocks everything after it · **P1** needed for release · **
 ## P0 · Play it now (this week)
 
 - [ ] **Owner · Restart the Unity editor.** It is stuck logging an internal assert ("Access version should be
-      odd…"). Then delete the 14 GB `%LOCALAPPDATA%\Unity\Editor\Editor.log.old` if it is still there.
+      odd…"). After the restart the old 14 GB log becomes
+      `%LOCALAPPDATA%\Unity\Editor\Editor-prev.log`; delete it to get the space back.
 - [ ] **Owner · MVP playtest, solo.** Open `Assets/Scenes/Boot.unity`, Play, New game. Walk (WASD), aim and dig
       (mouse), carry, the van (E), buy, travel through the gate, the ending.
       Notes to take: is digging fun for 15 minutes? Too slow or too fast? Prices too high? Valuables too rare?
