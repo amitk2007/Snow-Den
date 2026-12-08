@@ -22,7 +22,8 @@ public class Hud : MonoBehaviour
 
     Text cash, bank, data, district, cleared, keys, prompt, carry, cracking, hint, goal;
     RawImage minimap;
-    RectTransform minimapRect, toolbar, toasts;
+    RectTransform minimapRect, toolbar, toasts, topLeft;
+    Vector2Int screenSize;
     readonly List<RectTransform> dots = new List<RectTransform>();
     readonly List<(Text text, float until)> toastList = new List<(Text, float)>();
     RectTransform bannerRect;
@@ -41,6 +42,7 @@ public class Hud : MonoBehaviour
     {
         // Top left: wallet and district.
         var tl = kit.Column(root, 6, TextAnchor.UpperLeft, 0);
+        topLeft = tl;
         Anchor(tl, new Vector2(0, 1), new Vector2(24, -20));
         var tlFit = tl.gameObject.AddComponent<ContentSizeFitter>();
         tlFit.horizontalFit = tlFit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
@@ -99,6 +101,13 @@ public class Hud : MonoBehaviour
         hint = kit.Label(root, "", 18, kit.mutedColour, TextAnchor.LowerRight);
         Anchor((RectTransform)hint.transform, new Vector2(1, 0), new Vector2(-24, 20));
         ((RectTransform)hint.transform).sizeDelta = new Vector2(760, 200);
+        // Readable over white snow: the same dark outline as the prompt.
+        foreach (var d in new[] { new Vector2(2, -2), new Vector2(-2, 2) })
+        {
+            var o = hint.gameObject.AddComponent<Outline>();
+            o.effectColor = new Color(0.15f, 0.1f, 0.15f);
+            o.effectDistance = d;
+        }
 
         // Toasts (top centre) and banner (middle).
         toasts = kit.Column(root, 6, TextAnchor.UpperCenter);
@@ -150,6 +159,15 @@ public class Hud : MonoBehaviour
         var session = Session.Current;
         var s = session?.State;
         if (s?.Grid == null || cash == null) return;
+
+        // Resolution changed (settings, window resize): lay the panels out again so wrapped lines do not overlap.
+        var size = new Vector2Int(Screen.width, Screen.height);
+        if (size != screenSize)
+        {
+            screenSize = size;
+            Canvas.ForceUpdateCanvases();
+            LayoutRebuilder.ForceRebuildLayoutImmediate(topLeft);
+        }
         var me = s.Players[session.LocalId];
         var spec = s.DistrictSpec;
 

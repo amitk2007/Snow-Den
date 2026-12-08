@@ -25,7 +25,15 @@ owner's.
   lists friends with Join buttons (no invite was sent: that would message a real friend).
 - Bigger menus (Kenney Blocks title, Kenney Future buttons); tree tops drawn over the player; the shovel turns with
   the facing; tools reach only the tile in front.
-- EditMode tests: 27 of 27 pass. Console clean apart from the editor's own "Access version should be odd when
+- Save round trip (on a test file, the owner's save untouched): district, snow, pockets, bank, data, valuables
+  taken, tools, files, keys and devices all come back.
+- Screen sizes 1280 x 720, 1280 x 800, 1920 x 1200 and 2560 x 1440: menu, HUD, pause and shop fit. Fixed on the
+  way: the controls hint now has a dark outline (it was hard to read on snow), and the HUD lays itself out again
+  when the resolution changes mid-game (the top-left panel's lines overlapped).
+- Network: the snow sync check (a client put out of step on purpose got the whole grid back and matched), the
+  same-build check (an old build is refused with the reason), and the plow truck passenger seat (in Play Mode with a
+  second player).
+- EditMode tests: 32 of 32 pass. Console clean apart from the editor's own "Access version should be odd when
   acquiring lock" assert (see below).
 
 ## Not checked yet
@@ -34,9 +42,7 @@ owner's.
   checks above drove the same `Session` calls the controls make. Walking, aiming and hold-to-use need a person.
 - Hosting and joining (Steam and local network) with two machines; a real Steam invite accepted by a friend; pranks
   between two players.
-- The save file with pockets and collected valuables (not run here, so the owner's save was not overwritten).
 - Plow truck driving, sled pulling, signal booster cracking, heaters, plow bots, sprinklers in play.
-- Resolutions other than 1920 x 1080.
 - How walls of deep snow feel with real controls: digging a way out of the start area, corridors between houses,
   getting snow thrown onto you. Tune `baseWadeDepth`, boots prices and `iceBlockHits` after the playtest.
 
