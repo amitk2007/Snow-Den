@@ -17,6 +17,7 @@ namespace Core.Tests
             int n = 40;
             d.StartDepth = new byte[n]; d.Solid = new bool[n]; d.Protected = new bool[n]; d.Street = new bool[n]; d.IceBlock = new bool[n];
             d.StartDepth[1 * 10 + 5] = 3; // the ring at (5,1) is buried deep
+            d.StartDepth[1 * 10 + 3] = 1; // the coin at (3,1) is under one layer
             d.Loot.Add(new LootSpawn { Kind = 0, X = 3, Y = 1 });
             d.Loot.Add(new LootSpawn { Kind = 1, X = 5, Y = 1 });
             c.Districts.Add(d);
@@ -31,6 +32,7 @@ namespace Core.Tests
         public void WalkingOverAValuable_PutsItInThatPlayersPocket()
         {
             var s = Start();
+            s.Grid.Lower(3, 1, 1);
             Host.SetPosition(s, 0, 3.5f, 1.3f);
             Host.Tick(s, 0.1f);
             Assert.AreEqual(5, s.Players[0].Pocket);
@@ -42,13 +44,17 @@ namespace Core.Tests
         }
 
         [Test]
-        public void BuriedValuable_WaitsUntilTheSnowIsShallow()
+        public void Valuable_ComesOutOnlyWhenItsTileIsDugClear()
         {
             var s = Start();
-            Host.SetPosition(s, 0, 5.5f, 1.3f);
+            Host.SetPosition(s, 0, 3.5f, 1.3f);
             Host.Tick(s, 0.1f);
-            Assert.AreEqual(0, s.Players[0].Pocket);
+            Assert.AreEqual(0, s.Players[0].Pocket, "one layer is wadeable, but the coin is still under it");
+            Host.SetPosition(s, 0, 5.5f, 1.3f);
             s.Grid.Lower(5, 1, 2);
+            Host.Tick(s, 0.1f);
+            Assert.AreEqual(0, s.Players[0].Pocket, "still one layer left");
+            s.Grid.Lower(5, 1, 1);
             Host.Tick(s, 0.1f);
             Assert.AreEqual(40, s.Players[0].Pocket);
         }

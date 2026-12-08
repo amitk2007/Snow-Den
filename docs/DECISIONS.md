@@ -3,11 +3,17 @@
 Every owner decision for Snow-Den, with the date, the owner's words and the reason. Newest first. These override
 `docs/PLAN.md` where they differ. Design decisions made while planning are in the Decisions log in `docs/PLAN.md`.
 
+## 2026-12-08 · Valuables are always under snow
+
+| Topic | Owner's words | What it means | Why |
+|---|---|---|---|
+| Buried valuables | "The coins or tools or things we have in the beginning should be below the snow, not just in the open. There never gets something without [clearing] snow first." | Valuables are placed only on snowy tiles and come out only when their tile is dug to 0 (wading over one layer does not pick it up). A sparkle shows where one is buried. The first four lie in the snow at the edge of the start pad, one dig from it (in the Suburb, the first coin is between the bank and the shop). | Owner |
+
 ## 2026-12-08 · Playtest notes: money loop, Steam crew, menus, trees, tools
 
 | Topic | Owner's words / call | What it means | Why |
 |---|---|---|---|
-| Things to collect | "it should be very clear from the start that I need to collect stuff and buy stuff. The first thing … really close … many things to collect, so the price of stuff will not be cheap" | Every district has **valuables** (coin $3, banknote $10, wallet $40, gold ring $120; `Assets/Data/Loot/`): 70 in the Suburb up to 130 in the Data Center, about $9,700 in all. Two coins lie on the start pad and two just past it. Walking over one picks it up once the snow on it is shallow enough to wade into; deeper ones show a sparkle. Cash prices doubled (shovel 120 … flamethrower 4000). | Owner |
+| Things to collect | "it should be very clear from the start that I need to collect stuff and buy stuff. The first thing … really close … many things to collect, so the price of stuff will not be cheap" | Every district has **valuables** (coin $3, banknote $10, wallet $40, gold ring $120; `Assets/Data/Loot/`): 70 in the Suburb up to 130 in the Data Center, about $9,700 in all. The first four lie in the snow at the edge of the start pad (changed the same day: all valuables are under snow, see above). Cash prices doubled (shovel 120 … flamethrower 4000). | Owner |
 | Pocket and bank | "You can deposit it … that way everyone can use what you collected. If you're not depositing it, no one can use it except you. And instead of the shop, deposit in the bank" | Each player has a **pocket**; pressing E at the **Bank** moves it into the crew's shared cash. This replaces the plan's "one shared wallet" for found cash (device payouts still go straight to the crew). | Owner |
 | Shop and bank buildings | "there should be a clear shop … and the bank … use also text or … symbols … the $ sign and for the shop, just say shop" | Two made pixel-art buildings on the row above every van pad: a bank with a gold **$**, a shop with a **SHOP** sign. E at the shop opens the tool list; the van keeps files and hacks. | Owner |
 | Bigger menu text | "The menus text looks too small … Use the biggest font we have" | Title in **Kenney Blocks** (the boldest Kenney font), main-menu buttons in **Kenney Future** (big clean capitals), every other label 1.35× larger (`UiKit.textScale`). | Owner |

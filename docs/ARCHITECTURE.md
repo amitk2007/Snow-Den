@@ -72,15 +72,15 @@ B = salt, A = ice block hit points x 36), and hands it to the `Snow-Den/Snow Lay
 ## Money: valuables, pockets, bank, shop
 
 - `DistrictDef.loot` lists valuables (`LootDef`: name, value, sprite). `Host.StartDistrict` turns them into
-  `GameState.Loot`; `Host.TickLoot` gives one to a player who walks within `lootPickupRange` once the snow on it is no
-  deeper than the wade depth. The value goes to `PlayerState.Pocket`.
+  `GameState.Loot`; `Host.TickLoot` gives one to a player who walks within `lootPickupRange` once its tile is dug to 0
+  (valuables are only ever placed under snow). The value goes to `PlayerState.Pocket`.
 - `Host.Bank` (E at the bank spot) moves the pocket into `GameState.Cash`, the crew's bank. `Host.Buy(s, buyer, tool)`
   spends the buyer's pocket first, then the bank. Leaving the game banks the pocket. Device payouts go to the bank.
 - The bank and shop are prefabs (`Assets/Prefabs/World/Bank.prefab`, `Shop.prefab`) in each district scene
   (`DistrictScene.bank`, `.shop`); their spots are `DistrictDef.bank` and `.shop`. `Host.NearestStation` picks the
   closest of van, bank and shop for E and the prompt.
-- `LootView` (Game scene, "Valuables") shows one `Loot` prefab per valuable: the item, bobbing, when reachable; a
-  sparkle when buried deeper. Pockets and taken flags are in the network state and the save file.
+- `LootView` (Game scene, "Valuables") shows one `Loot` prefab per valuable: a sparkle while it is under snow, the
+  item, bobbing, once its tile is dug clear. Pockets and taken flags are in the network state and the save file.
 
 ## Steam crew
 

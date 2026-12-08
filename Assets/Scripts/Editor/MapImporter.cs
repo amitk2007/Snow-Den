@@ -411,8 +411,9 @@ public static class MapImporter
         int w = def.size.x, h = def.size.y;
         var rnd = new System.Random(1000 + index * 17);
         var taken = new HashSet<Vector2Int>();
-        bool Free(int x, int y) => x >= 0 && y >= 0 && x < w && y < h &&
-                                   (def.flags[y * w + x] & (DistrictDef.FlagSolid | DistrictDef.FlagIceBlock)) == 0 &&
+        // Valuables always lie under snow: only snowy tiles that are not solid, protected or ice.
+        bool Free(int x, int y) => x >= 0 && y >= 0 && x < w && y < h && def.startDepth[y * w + x] > 0 &&
+                                   (def.flags[y * w + x] & (DistrictDef.FlagSolid | DistrictDef.FlagProtected | DistrictDef.FlagIceBlock)) == 0 &&
                                    !taken.Contains(new Vector2Int(x, y));
         void Add(LootDef kind, int x, int y)
         {
@@ -422,12 +423,24 @@ public static class MapImporter
         var coin = library.loot[0];
         var note = library.loot.Count > 1 ? library.loot[1] : coin;
 
-        // Right at the start: two coins on the clear pad, a banknote and a coin just past its edge.
-        var padSpots = new[] { new Vector2Int(minX, minY), new Vector2Int(maxX, minY + 1) };
-        foreach (var p in padSpots) if (Free(p.x, p.y) && (p.x != vx || p.y != vy)) Add(coin, p.x, p.y);
-        var edge = new[] { new Vector2Int(maxX + 1, minY), new Vector2Int(minX + 1, minY - 1) };
-        if (Free(edge[0].x, edge[0].y)) Add(note, edge[0].x, edge[0].y);
-        if (Free(edge[1].x, edge[1].y)) Add(coin, edge[1].x, edge[1].y);
+        // The first finds: in the snow right at the edge of the start pad (one dig from it), shallowest first.
+        var edge = new List<Vector2Int>();
+        for (int y = minY - 1; y <= maxY + 1; y++)
+            for (int x = minX - 1; x <= maxX + 1; x++)
+                if ((x == minX - 1 || x == maxX + 1 || y == minY - 1 || y == maxY + 1) && Free(x, y)) edge.Add(new Vector2Int(x, y));
+        int Depth(Vector2Int t) => def.startDepth[t.y * w + t.x];
+        int Dist(Vector2Int t) => (t.x - vx) * (t.x - vx) + (t.y - vy) * (t.y - vy);
+        edge.Sort((a, b) => Depth(a) != Depth(b) ? Depth(a).CompareTo(Depth(b)) : Dist(a).CompareTo(Dist(b)));
+        var firstKinds = new[] { coin, coin, note, coin };
+        int first = 0;
+        foreach (var p in edge)
+        {
+            if (first >= firstKinds.Length) break;
+            bool near = false;
+            foreach (var t in taken) if (Mathf.Abs(t.x - p.x) <= 1 && Mathf.Abs(t.y - p.y) <= 1) { near = true; break; }
+            if (near) continue;
+            Add(firstKinds[first++], p.x, p.y);
+        }
 
         // The rest spread over the district by weight, at least two tiles apart.
         float total = 0;

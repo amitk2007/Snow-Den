@@ -62,13 +62,13 @@ MonoBehaviour:
   machine: {x: 0, y: 0}
   loot:
   - kind: {fileID: 11400000, guid: f6dc980ab9a8c01438e4a806aa0732de, type: 2}
-    tile: {x: 2, y: 34}
+    tile: {x: 4, y: 38}
   - kind: {fileID: 11400000, guid: f6dc980ab9a8c01438e4a806aa0732de, type: 2}
-    tile: {x: 6, y: 35}
+    tile: {x: 4, y: 33}
   - kind: {fileID: 11400000, guid: e9c26c516ba3e2b47807d9c3cc81d132, type: 2}
-    tile: {x: 7, y: 34}
+    tile: {x: 7, y: 36}
   - kind: {fileID: 11400000, guid: f6dc980ab9a8c01438e4a806aa0732de, type: 2}
-    tile: {x: 3, y: 33}
+    tile: {x: 1, y: 36}
   - kind: {fileID: 11400000, guid: e9c26c516ba3e2b47807d9c3cc81d132, type: 2}
     tile: {x: 57, y: 14}
   - kind: {fileID: 11400000, guid: f6dc980ab9a8c01438e4a806aa0732de, type: 2}

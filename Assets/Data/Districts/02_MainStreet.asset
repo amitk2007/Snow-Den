@@ -62,13 +62,13 @@ MonoBehaviour:
   machine: {x: 0, y: 0}
   loot:
   - kind: {fileID: 11400000, guid: f6dc980ab9a8c01438e4a806aa0732de, type: 2}
-    tile: {x: 2, y: 26}
+    tile: {x: 4, y: 30}
   - kind: {fileID: 11400000, guid: f6dc980ab9a8c01438e4a806aa0732de, type: 2}
-    tile: {x: 6, y: 27}
+    tile: {x: 4, y: 25}
   - kind: {fileID: 11400000, guid: e9c26c516ba3e2b47807d9c3cc81d132, type: 2}
-    tile: {x: 7, y: 26}
+    tile: {x: 1, y: 28}
   - kind: {fileID: 11400000, guid: f6dc980ab9a8c01438e4a806aa0732de, type: 2}
-    tile: {x: 3, y: 25}
+    tile: {x: 7, y: 26}
   - kind: {fileID: 11400000, guid: e9c26c516ba3e2b47807d9c3cc81d132, type: 2}
     tile: {x: 3, y: 11}
   - kind: {fileID: 11400000, guid: f6dc980ab9a8c01438e4a806aa0732de, type: 2}
@@ -131,12 +131,8 @@ MonoBehaviour:
     tile: {x: 32, y: 3}
   - kind: {fileID: 11400000, guid: f6dc980ab9a8c01438e4a806aa0732de, type: 2}
     tile: {x: 44, y: 42}
-  - kind: {fileID: 11400000, guid: f6dc980ab9a8c01438e4a806aa0732de, type: 2}
-    tile: {x: 4, y: 27}
-  - kind: {fileID: 11400000, guid: f6dc980ab9a8c01438e4a806aa0732de, type: 2}
-    tile: {x: 58, y: 31}
-  - kind: {fileID: 11400000, guid: f6dc980ab9a8c01438e4a806aa0732de, type: 2}
-    tile: {x: 59, y: 39}
+  - kind: {fileID: 11400000, guid: 135fa8c1b858bf3428fd6246b41c7a6e, type: 2}
+    tile: {x: 42, y: 3}
   - kind: {fileID: 11400000, guid: f6dc980ab9a8c01438e4a806aa0732de, type: 2}
     tile: {x: 7, y: 14}
   - kind: {fileID: 11400000, guid: f6dc980ab9a8c01438e4a806aa0732de, type: 2}
@@ -225,6 +221,10 @@ MonoBehaviour:
     tile: {x: 18, y: 24}
   - kind: {fileID: 11400000, guid: e9c26c516ba3e2b47807d9c3cc81d132, type: 2}
     tile: {x: 15, y: 25}
+  - kind: {fileID: 11400000, guid: 135fa8c1b858bf3428fd6246b41c7a6e, type: 2}
+    tile: {x: 29, y: 27}
+  - kind: {fileID: 11400000, guid: f6dc980ab9a8c01438e4a806aa0732de, type: 2}
+    tile: {x: 24, y: 41}
   hasBank: 1
   bank: {x: 3, y: 29.4}
   hasShop: 1

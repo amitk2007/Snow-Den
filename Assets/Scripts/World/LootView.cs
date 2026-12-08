@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Shows the current district's valuables: the item itself when the snow on it is shallow enough to walk in and
-/// pick it up, a sparkle when it is still buried deeper. One prefab instance per valuable, hidden once taken.
+/// Shows the current district's valuables: a sparkle while still under snow, the item itself once its tile is dug
+/// clear (then walking over it picks it up). One prefab instance per valuable, hidden once taken.
 /// </summary>
 public class LootView : MonoBehaviour
 {
@@ -23,7 +23,6 @@ public class LootView : MonoBehaviour
         if (s?.Grid == null) return;
         if (s.Grid != shownGrid) Rebuild(session);
 
-        int wade = s.WadeDepth;
         float t = Time.time;
         for (int i = 0; i < items.Count && i < s.Loot.Count; i++)
         {
@@ -35,7 +34,7 @@ public class LootView : MonoBehaviour
                 continue;
             }
             if (!item.gameObject.activeSelf) item.gameObject.SetActive(true);
-            bool reachable = s.Grid.Get(Mathf.FloorToInt(l.X), Mathf.FloorToInt(l.Y)) <= wade;
+            bool reachable = s.Grid.Get(Mathf.FloorToInt(l.X), Mathf.FloorToInt(l.Y)) == 0;
             item.item.enabled = reachable;
             item.sparkle.enabled = !reachable || Mathf.Repeat(t * 0.7f + i * 0.37f, 1f) < 0.25f;
             float bob = reachable ? Mathf.Sin((t + i * 0.3f) * bobSpeed * Mathf.PI * 2f) * bobHeight : 0f;

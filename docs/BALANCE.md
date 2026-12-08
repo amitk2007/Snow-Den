@@ -83,8 +83,8 @@ playtest. Values marked `// TUNE` in code are listed here.
 | Gold ring | 120 | 6 |
 
 Placed by the temporary importer (`MapImporter.PlaceLoot`): 70 per district plus 12 per later district (Suburb 70 =
-$916 … Data Center 130 = $2,376; about $9,700 in all), at least two tiles apart, two coins on the start pad and two
-just past it. Cash in the whole game: valuables ~$9,700 + devices $1,820 + clear bonuses $600; all cash tools cost
+$916 … Data Center 130 = $2,493; about $9,700 in all), at least two tiles apart, only on snowy tiles; the first four
+(coin, coin, banknote, coin) at the edge of the start pad. Cash in the whole game: valuables ~$9,700 + devices $1,820 + clear bonuses $600; all cash tools cost
 $10,960.
 
 ## Devices (`Assets/Data/Devices/`)

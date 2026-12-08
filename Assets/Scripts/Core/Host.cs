@@ -591,12 +591,11 @@ namespace Core
             }
         }
 
-        // Walking over a valuable picks it up, once the snow on it is shallow enough to wade into.
+        // Valuables lie under the snow: walking over one picks it up once its tile is dug clear.
         static void TickLoot(GameState s)
         {
             if (s.Loot.Count == 0) return;
             float range = s.Rules.LootPickupRange;
-            int wade = s.WadeDepth;
             foreach (var p in s.Players)
             {
                 if (!p.Active || p.StuckLeft > 0) continue;
@@ -605,7 +604,7 @@ namespace Core
                     if (l.Taken) continue;
                     float dx = l.X - p.X, dy = l.Y - p.Y;
                     if (dx * dx + dy * dy > range * range) continue;
-                    if (s.Grid.Get((int)Math.Floor(l.X), (int)Math.Floor(l.Y)) > wade) continue;
+                    if (s.Grid.Get((int)Math.Floor(l.X), (int)Math.Floor(l.Y)) > 0) continue;
                     l.Taken = true;
                     int value = l.Kind >= 0 && l.Kind < s.Content.Loot.Count ? s.Content.Loot[l.Kind].Value : 0;
                     p.Pocket += value;
