@@ -82,6 +82,7 @@ public sealed class SteamTransport : ITransport
             case ESteamNetworkingConnectionState.k_ESteamNetworkingConnectionState_ProblemDetectedLocally:
                 if (peerOf.TryGetValue(key, out int peer))
                 {
+                    if (conns.TryGetValue(peer, out var closing)) Receive(peer, closing); // what it said before closing
                     peerOf.Remove(key);
                     conns.Remove(peer);
                     events.Enqueue(new NetEvent { Kind = NetEventKind.Disconnected, Peer = peer });
@@ -94,22 +95,24 @@ public sealed class SteamTransport : ITransport
 
     public void Tick()
     {
-        foreach (var kv in conns)
+        foreach (var kv in conns) Receive(kv.Key, kv.Value);
+    }
+
+    void Receive(int peer, HSteamNetConnection conn)
+    {
+        int n;
+        do
         {
-            int n;
-            do
+            n = SteamNetworkingSockets.ReceiveMessagesOnConnection(conn, incoming, incoming.Length);
+            for (int i = 0; i < n; i++)
             {
-                n = SteamNetworkingSockets.ReceiveMessagesOnConnection(kv.Value, incoming, incoming.Length);
-                for (int i = 0; i < n; i++)
-                {
-                    var msg = Marshal.PtrToStructure<SteamNetworkingMessage_t>(incoming[i]);
-                    var data = new byte[msg.m_cbSize];
-                    Marshal.Copy(msg.m_pData, data, 0, msg.m_cbSize);
-                    SteamNetworkingMessage_t.Release(incoming[i]);
-                    events.Enqueue(new NetEvent { Kind = NetEventKind.Data, Peer = kv.Key, Data = data, Length = data.Length });
-                }
-            } while (n == incoming.Length);
-        }
+                var msg = Marshal.PtrToStructure<SteamNetworkingMessage_t>(incoming[i]);
+                var data = new byte[msg.m_cbSize];
+                Marshal.Copy(msg.m_pData, data, 0, msg.m_cbSize);
+                SteamNetworkingMessage_t.Release(incoming[i]);
+                events.Enqueue(new NetEvent { Kind = NetEventKind.Data, Peer = peer, Data = data, Length = data.Length });
+            }
+        } while (n == incoming.Length);
     }
 
     public void Send(int peer, byte[] data, int length, bool reliable)
@@ -141,7 +144,7 @@ public sealed class SteamTransport : ITransport
     public void Disconnect(int peer)
     {
         if (!conns.TryGetValue(peer, out var c)) return;
-        SteamNetworkingSockets.CloseConnection(c, 0, "kick", false);
+        SteamNetworkingSockets.CloseConnection(c, 0, "kick", true); // linger: a refusal sent just before still arrives
         conns.Remove(peer);
         peerOf.Remove(c.m_HSteamNetConnection);
     }

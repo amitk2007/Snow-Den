@@ -3,6 +3,17 @@
 Every owner decision for Snow-Den, with the date, the owner's words and the reason. Newest first. These override
 `docs/PLAN.md` where they differ. Design decisions made while planning are in the Decisions log in `docs/PLAN.md`.
 
+## 2026-12-08 · Ready for friends; detector and plow seat
+
+| Topic | Owner's words / call | What it means | Why |
+|---|---|---|---|
+| Testing with friends before Steam | "Is sending them a full build exe file will work, or do I need to upload this to Steam?" | A zipped Windows build is enough: everyone runs it with Steam open, and the crew meets through Steam's test app 480 (shown as "Spacewar"). Menu **Snow-Den › Build For Testing With Friends** makes `Builds/Snow-Den-test-<version>.zip` with `steam_appid.txt` and `HOW TO PLAY.txt`. The Steam upload waits until the game is ready. | Owner has no time for a Steam upload now |
+| Sync check (Claude's call) | | Every 3 s the host sends a fingerprint of the snow; a client whose snow differs asks for the whole grid again. | The plan's risk table |
+| Same build only (Claude's call) | | Joining sends the message version and build id; a different build is refused with "The host has a different version of the game". The editor may join any build. | Friends with an older zip would otherwise see a broken world |
+| Other test games on app 480 (Claude's call) | | A Steam lobby without `game = snow-den` is left at once with a message. | App 480 is shared with every Steamworks test game |
+| Metal Detector | "I like the idea of the metal detector." | Keeps marking buried devices near the player. | Owner |
+| Plow truck passenger | "plow [truck] passenger seat also sounds good" | A second player can ride in the plow truck. | Owner |
+
 ## 2026-12-08 · No hints; two-window multiplayer test
 
 | Topic | Owner's words / call | What it means | Why |

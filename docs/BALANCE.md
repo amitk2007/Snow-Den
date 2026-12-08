@@ -48,6 +48,7 @@ playtest. Values marked `// TUNE` in code are listed here.
 | `stateSendRate` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 10 | |
 | `positionSendRate` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 15 | |
 | `snowBatchCap` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 256 | |
+| `gridCheckSeconds` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 3 | Snow checksum from the host; a client that differs gets the whole grid again |
 | `localPort` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 7777 | |
 
 ## Tools (`Assets/Data/Tools/`)

@@ -53,6 +53,7 @@ public class Session : MonoBehaviour
     BinaryWriter writer;
     float stateTimer;
     float posTimer;
+    float checkTimer;
     int sentVersion = -1;
     bool sendFullGrid;
     bool welcomed;
@@ -66,11 +67,15 @@ public class Session : MonoBehaviour
         writer = new BinaryWriter(sendStream);
         SteamService.Init();
         SteamService.JoinHost += OnSteamJoinHost;
+        SteamService.JoinFailed += OnSteamJoinFailed;
     }
+
+    void OnSteamJoinFailed(string why) => LastError = why;
 
     void OnDestroy()
     {
         SteamService.JoinHost -= OnSteamJoinHost;
+        SteamService.JoinFailed -= OnSteamJoinFailed;
         StopTransport();
         SteamService.Shutdown();
     }
@@ -137,6 +142,7 @@ public class Session : MonoBehaviour
 
     void BeginClient()
     {
+        LastError = "";
         State = NewState();
         Role = SessionRole.Client;
         welcomed = false;
@@ -337,6 +343,17 @@ public class Session : MonoBehaviour
                 NetCodec.WriteState(writer, State);
                 Broadcast(true);
             }
+            // Every few seconds, once all snow changes are sent, tell clients what the snow should add up to. Sends are
+            // reliable and in order, so a client checks after it has applied every change before this one.
+            checkTimer -= 1f / Config.stateSendRate;
+            if (checkTimer <= 0 && pendingNet.Count == 0)
+            {
+                checkTimer = Config.gridCheckSeconds;
+                Begin(Msg.GridCheck);
+                writer.Write(State.District);
+                writer.Write(State.Grid.Checksum());
+                Broadcast(true);
+            }
             if (pendingEvents.Count > 0)
             {
                 Begin(Msg.Events);
@@ -419,6 +436,16 @@ public class Session : MonoBehaviour
                     if (type == Msg.Hello)
                     {
                         string name = r.ReadString();
+                        int protocol = r.BaseStream.Position < r.BaseStream.Length ? r.ReadInt32() : 0;
+                        string build = r.BaseStream.Position < r.BaseStream.Length ? r.ReadString() : "";
+                        if (!SameBuild(protocol, build))
+                        {
+                            Begin(Msg.WrongVersion);
+                            writer.Write(BuildId);
+                            SendTo(e.Peer, true);
+                            transport.Disconnect(e.Peer);
+                            return;
+                        }
                         int id = FreePlayerId();
                         if (id < 0)
                         {
@@ -440,7 +467,14 @@ public class Session : MonoBehaviour
                         return;
                     }
                     if (!peerToPlayer.TryGetValue(e.Peer, out int player)) return;
-                    if (type == Msg.Position)
+                    if (type == Msg.Resync)
+                    {
+                        Begin(Msg.FullGrid);
+                        NetCodec.WriteGrid(writer, State);
+                        SendTo(e.Peer, true);
+                        sentVersion = -1;
+                    }
+                    else if (type == Msg.Position)
                     {
                         float x = r.ReadSingle(), y = r.ReadSingle();
                         Poses[player] = ReadPose(r);
@@ -459,6 +493,22 @@ public class Session : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// This copy of the game: the version and the start of the build's id ("-editor" in the editor).
+    /// </summary>
+    public static string BuildId =>
+        Application.version + (Application.isEditor || string.IsNullOrEmpty(Application.buildGUID)
+            ? "-editor"
+            : "-" + Application.buildGUID.Substring(0, 6));
+
+    /// <summary>Same message layout and the same build. The editor may join any build (and any build the editor).</summary>
+    static bool SameBuild(int protocol, string build)
+    {
+        if (protocol != Msg.Protocol) return false;
+        if (build.EndsWith("-editor") || BuildId.EndsWith("-editor")) return true;
+        return build == BuildId;
+    }
+
     int FreePlayerId()
     {
         for (int i = 1; i < GameState.MaxPlayers; i++) if (!State.Players[i].Active) return i;
@@ -472,10 +522,13 @@ public class Session : MonoBehaviour
             case NetEventKind.Connected:
                 Begin(Msg.Hello);
                 writer.Write(TestLaunch.PlayerName("Player"));
+                writer.Write(Msg.Protocol);
+                writer.Write(BuildId);
                 SendTo(0, true);
                 break;
             case NetEventKind.Disconnected:
-                LastError = welcomed ? "The host left the game." : "Could not connect to the host.";
+                if (welcomed) LastError = "The host left the game.";
+                else if (string.IsNullOrEmpty(LastError)) LastError = "Could not connect to the host.";
                 StopTransport();
                 Role = SessionRole.None;
                 InGame = false;
@@ -495,6 +548,22 @@ public class Session : MonoBehaviour
                         case Msg.Full:
                             LastError = "That game is full (four players).";
                             break;
+                        case Msg.WrongVersion:
+                            LastError = "The host has a different version of the game (host " + r.ReadString() + ", you " +
+                                        BuildId + "). Both players need the same build.";
+                            break;
+                        case Msg.GridCheck:
+                        {
+                            int district = r.ReadInt32();
+                            uint sum = r.ReadUInt32();
+                            if (gotGrid && district == State.District && State.Grid.Checksum() != sum)
+                            {
+                                Debug.LogWarning("Snow out of step with the host; asking for the whole grid again.");
+                                Begin(Msg.Resync);
+                                SendTo(0, true);
+                            }
+                            break;
+                        }
                         case Msg.FullGrid:
                             NetCodec.ReadGrid(r, State);
                             gotGrid = true;

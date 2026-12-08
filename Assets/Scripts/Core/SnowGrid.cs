@@ -252,6 +252,21 @@ namespace Core
         /// </summary>
         public byte Packed(int i) => (byte)(depth[i] | (block[i] << 3) | (ice[i] ? 0x40 : 0) | (salt[i] ? 0x80 : 0));
 
+        /// <summary>
+        /// A fingerprint of every tile (FNV-1a over the packed bytes). Two grids with the same checksum hold the same
+        /// snow; the host sends it so clients can spot a grid that went out of step.
+        /// </summary>
+        public uint Checksum()
+        {
+            uint h = 2166136261;
+            for (int i = 0; i < Count; i++)
+            {
+                h ^= Packed(i);
+                h *= 16777619;
+            }
+            return h;
+        }
+
         public void SetPacked(int i, byte value)
         {
             WriteBlock(i, (value >> 3) & 0x07);

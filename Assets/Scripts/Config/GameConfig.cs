@@ -76,7 +76,9 @@ public class GameConfig : ScriptableObject
     [Min(1f)] public float positionSendRate = 15f; // TUNE
     [Tooltip("Most tiles in one snow update; larger changes are split over several sends.")]
     public int snowBatchCap = 256; // TUNE
-    [Tooltip("UDP port of the local (no Steam) transport.")]
+    [Tooltip("Seconds between the host's snow checksums; a client whose snow differs asks for the whole grid again.")]
+    [Min(0.5f)] public float gridCheckSeconds = 3f; // TUNE
+    [Tooltip("TCP port of the local (no Steam) transport.")]
     public int localPort = 7777;
 
     public Core.Rules ToRules()

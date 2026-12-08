@@ -87,6 +87,13 @@ B = salt, A = ice block hit points x 36), and hands it to the `Snow-Den/Snow Lay
 - `SteamService` hosts a friends-only lobby; `CrewWindow` lists online friends (`SteamFriends`) with Invite
   (`InviteUserToLobby`, no overlay needed) or Join (the friend's lobby from `GetFriendGamePlayed`). A game started from
   an invite joins through `+connect_lobby`.
+- Joining: the client's Hello carries `Msg.Protocol` and `Session.BuildId` (version plus the build's id); the host
+  refuses a different build with `WrongVersion` (the editor may join any build). Transports deliver a message sent
+  just before a disconnect before the disconnect itself, so the refusal reason shows.
+- Sync check: every `gridCheckSeconds` (once all snow changes are out) the host sends `GridCheck` (district and
+  `SnowGrid.Checksum()`); a client that differs sends `Resync` and gets the whole grid.
+- Steam test app 480 is shared with other test games, so a lobby without `game = snow-den` is left at once.
+- Friends' test build: menu **Snow-Den › Build For Testing With Friends** (`Assets/Scripts/Editor/TestBuild.cs`).
 - Two-window test on one PC: `TestLaunch` (`Assets/Scripts/Boot`) reads `-snowden-host`, `-snowden-join <address>`,
   `-snowden-name <name>` and `-snowden-nosave` from the command line. The main menu then hosts on the local network
   (`LocalTransport`, port 7777) or joins, retrying every 2 s for about a minute while the host starts.

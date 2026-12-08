@@ -149,5 +149,18 @@ namespace Core.Tests
             Assert.AreEqual(4, copy.Get(deep));
             Assert.IsTrue(copy.IsSalted(deep));
         }
+
+        [Test]
+        public void Checksum_MatchesForEqualGrids_ChangesWithOneTile()
+        {
+            var a = new SnowGrid(6, 3, 4);
+            var b = new SnowGrid(6, 3, 4);
+            for (int i = 0; i < a.Count; i++) { a.SetPacked(i, 3); b.SetPacked(i, 3); }
+            Assert.AreEqual(a.Checksum(), b.Checksum());
+            b.SetPacked(7, 2);
+            Assert.AreNotEqual(a.Checksum(), b.Checksum());
+            b.SetPacked(7, 3);
+            Assert.AreEqual(a.Checksum(), b.Checksum());
+        }
     }
 }

@@ -16,6 +16,8 @@ public static class SteamService
     /// <summary>Raised on a client when a lobby was entered; the argument is the host's Steam ID.</summary>
     public static event Action<ulong> JoinHost;
     public static event Action LobbyReady;
+    /// <summary>Raised when a lobby that was joined is not a Snow-Den crew; the argument says why.</summary>
+    public static event Action<string> JoinFailed;
 
 #if !DISABLESTEAMWORKS
     static CSteamID lobby;
@@ -188,6 +190,13 @@ public static class SteamService
         lobby = new CSteamID(cb.m_ulSteamIDLobby);
         var owner = SteamMatchmaking.GetLobbyOwner(lobby);
         if (owner == SteamUser.GetSteamID()) return;
+        // Until Snow-Den has its own App ID, it shares Steam's test app (480) with many other test games.
+        if (SteamMatchmaking.GetLobbyData(lobby, "game") != "snow-den")
+        {
+            LeaveLobby();
+            JoinFailed?.Invoke("That friend is in a different game, not a Snow-Den crew.");
+            return;
+        }
         JoinHost?.Invoke(owner.m_SteamID);
     }
 #endif

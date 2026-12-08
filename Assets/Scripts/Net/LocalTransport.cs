@@ -82,13 +82,15 @@ public sealed class LocalTransport : ITransport
                     if (n <= 0) break;
                     c.Filled += n;
                 }
+                // Messages that arrived are delivered before the disconnect (a refusal says why before closing).
+                Split(c);
                 if (c.Socket.Poll(0, SelectMode.SelectRead) && c.Socket.Available == 0) Kill(c);
             }
             catch (SocketException)
             {
+                Split(c);
                 Kill(c);
             }
-            Split(c);
         }
     }
 

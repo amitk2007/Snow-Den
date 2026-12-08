@@ -9,6 +9,7 @@ public static class Msg
     public const byte Hello = 1;
     public const byte Position = 2;
     public const byte Request = 3;
+    public const byte Resync = 4;
     // host -> client
     public const byte Welcome = 10;
     public const byte FullGrid = 11;
@@ -17,6 +18,14 @@ public static class Msg
     public const byte Events = 14;
     public const byte Positions = 15;
     public const byte Full = 16;
+    public const byte GridCheck = 17;
+    public const byte WrongVersion = 18;
+
+    /// <summary>
+    /// Raise when the messages change shape. Players can only join a host with the same number and game version, so
+    /// friends running an older build get a clear message instead of a broken game.
+    /// </summary>
+    public const int Protocol = 2;
 }
 
 /// <summary>What a client asks the host to do.</summary>
