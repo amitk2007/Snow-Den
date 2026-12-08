@@ -20,7 +20,11 @@ public class PlayerView : MonoBehaviour
 
     public int PlayerId { get; private set; }
     public bool IsLocal { get; private set; }
+    [Tooltip("Where a passenger sits on the plow truck, from the truck's centre (x flips with the truck).")]
+    [SerializeField] private Vector2 seatOffset = new Vector2(-0.3f, 0.3f);
+
     CharacterSkin skin;
+    UnityEngine.Rendering.SortingGroup group;
     float animTime;
     float swing;
 
@@ -93,6 +97,13 @@ public class PlayerView : MonoBehaviour
         truckSprite.enabled = p.Driving;
         bodySprite.enabled = !p.Driving;
         if (p.Driving) truckSprite.flipX = pose.FacingX < 0;
+
+        // A passenger sits on the truck bed, drawn over the truck.
+        bool riding = p.RidingWith >= 0 && s.Players[p.RidingWith].Active;
+        float flip = riding && session.Poses[p.RidingWith].FacingX < 0 ? -1f : 1f;
+        bodySprite.transform.localPosition = riding ? new Vector3(seatOffset.x * flip, seatOffset.y, 0) : Vector3.zero;
+        if (group == null) group = GetComponent<UnityEngine.Rendering.SortingGroup>();
+        if (group != null) group.sortingOrder = riding ? 1 : 0;
 
         buriedMark.SetActive(p.StuckLeft > 0);
         ringMark.SetActive(p.FrozenLeft > 0);

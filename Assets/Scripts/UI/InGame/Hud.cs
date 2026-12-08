@@ -192,6 +192,7 @@ public class Hud : MonoBehaviour
     {
         if (spec == null) return "";
         if (me.StuckLeft > 0) return "Buried! Mash SPACE";
+        if (me.RidingWith >= 0) return $"Riding with {s.Players[me.RidingWith].Name} · E: get out";
         bool nearVan = Host.NearVan(s, me);
         if (me.Carry.Count > 0 && nearVan) return "E: put devices in the van";
         if (PlayerController.NearestLooseDevice(s, me) != null)
@@ -205,6 +206,8 @@ public class Hud : MonoBehaviour
             case Host.Station.Van:
                 return spec.HasShop ? "E: open the van (files, hacks)" : "E: open the van (shop, files, hacks)";
         }
+        int truck = Host.TruckInReach(s, me);
+        if (truck >= 0) return $"E: ride in {s.Players[truck].Name}'s plow truck";
         if (spec.HasWeatherMachine && Near(me, spec.MachineX, spec.MachineY, 3f))
             return s.GateOpen ? "E: use the weather machine" : "The weather machine needs its admin login";
         if (s.Has(ToolBehaviour.Sprinklers))

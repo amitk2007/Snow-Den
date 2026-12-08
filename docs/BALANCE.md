@@ -11,6 +11,7 @@ playtest. Values marked `// TUNE` in code are listed here.
 | `wallTopGap` | `GameConfig` | 0.25 tiles | How early a snow or ice wall stops a player walking down onto it (matches the drawn lift, 4 px) |
 | `lootPickupRange` | `GameConfig` | 0.8 tiles | How close a player walks to a valuable to pick it up |
 | `bankRange` | `GameConfig` | 1.5 tiles | Reach of the bank and shop spots (E) |
+| `boardRange` | `GameConfig` | 1.5 tiles | How close to a driving plow truck a player climbs in as the passenger (E) |
 | `iceBlockHits` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 6 | Hits to break an ice block (most 7); flamethrower melts it at once |
 | `playerWalkSpeed` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 4 | |
 | `snowSlowPerDepth` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 0.12 | |

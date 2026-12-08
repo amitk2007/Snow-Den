@@ -27,6 +27,8 @@ namespace Core
         public float Y;
         public int Tool;
         public bool Driving;
+        /// <summary>The driver whose plow truck this player rides in as the passenger; -1 when on foot.</summary>
+        public int RidingWith = -1;
         public readonly List<int> Carry = new List<int>();
         public float StuckLeft;
         public float BuryImmuneLeft;
@@ -90,6 +92,7 @@ namespace Core
         IceChipped,      // X, Y = tile; A = player; B = 1 when the block broke
         LootPicked,      // A = player, B = value, C = kind, X, Y = where
         Banked,          // A = player, B = amount
+        Boarded,         // A = passenger, B = driver (B = -1: got out)
     }
 
     public struct GameEvent

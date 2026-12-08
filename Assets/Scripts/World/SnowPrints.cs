@@ -101,7 +101,7 @@ public class SnowPrints : MonoBehaviour
         for (int id = 0; id < s.Players.Length; id++)
         {
             var p = s.Players[id];
-            if (!p.Active || p.Driving) { hasLast[id] = false; continue; }
+            if (!p.Active || p.Driving || p.RidingWith >= 0) { hasLast[id] = false; continue; }
             var at = new Vector2(p.X, p.Y);
             if (!hasLast[id]) { lastStep[id] = at; hasLast[id] = true; continue; }
             var walked = at - lastStep[id];

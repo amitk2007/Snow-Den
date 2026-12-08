@@ -90,6 +90,10 @@ public class Feedback : MonoBehaviour
                 ui.Toast($"{who} banked ${e.B} for the crew");
                 break;
             }
+            case EventKind.Boarded:
+                if (e.B >= 0 && (e.A == me || e.B == me))
+                    ui.Toast(e.A == me ? $"You hop into {s.Players[e.B].Name}'s plow truck" : $"{s.Players[e.A].Name} rides along");
+                break;
             case EventKind.DeviceFound:
             {
                 var d = s.Device(e.A);

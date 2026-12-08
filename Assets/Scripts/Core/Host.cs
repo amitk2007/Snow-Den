@@ -71,6 +71,7 @@ namespace Core
             {
                 Spawn(spec, p);
                 p.Driving = false;
+                p.RidingWith = -1;
             }
             s.Changed();
             s.Emit(EventKind.DistrictChanged, index);
@@ -106,6 +107,9 @@ namespace Core
         {
             var p = s.Players[id];
             DropAll(s, p);
+            p.RidingWith = -1;
+            p.Driving = false;
+            UnseatPassengers(s, id);
             // Nobody loses money by leaving: an unbanked pocket goes to the crew's bank.
             s.Cash += p.Pocket;
             p.Pocket = 0;
@@ -125,7 +129,14 @@ namespace Core
         public static void SetPosition(GameState s, int id, float x, float y)
         {
             var p = s.Players[id];
-            if (!p.Active) return;
+            if (!p.Active || p.RidingWith >= 0) return; // a passenger goes where the truck goes
+            Place(s, p, x, y);
+            foreach (var rider in s.Players)
+                if (rider.Active && rider.RidingWith == id) Place(s, rider, x, y);
+        }
+
+        static void Place(GameState s, PlayerState p, float x, float y)
+        {
             p.X = x;
             p.Y = y;
             foreach (var did in p.Carry)
@@ -135,12 +146,74 @@ namespace Core
             }
         }
 
+        // ------------------------------------------------------------------ plow truck passenger
+
+        /// <summary>The passenger riding with this driver, or -1.</summary>
+        public static int PassengerOf(GameState s, int driver)
+        {
+            foreach (var p in s.Players) if (p.Active && p.RidingWith == driver) return p.Id;
+            return -1;
+        }
+
+        /// <summary>A driving player with a free seat within reach of this player, or -1.</summary>
+        public static int TruckInReach(GameState s, PlayerState p)
+        {
+            if (p.Driving || p.RidingWith >= 0) return -1;
+            float best = s.Content.Rules.BoardRange;
+            int found = -1;
+            foreach (var d in s.Players)
+            {
+                if (!d.Active || d.Id == p.Id || !d.Driving || PassengerOf(s, d.Id) >= 0) continue;
+                float dist = (float)Math.Sqrt((d.X - p.X) * (d.X - p.X) + (d.Y - p.Y) * (d.Y - p.Y));
+                if (dist <= best) { best = dist; found = d.Id; }
+            }
+            return found;
+        }
+
+        /// <summary>
+        /// E next to a driving plow truck: climb in as its one passenger. E while riding: get out beside it. The
+        /// passenger moves with the truck and can still throw snowballs and use their tool.
+        /// </summary>
+        public static bool Board(GameState s, int id)
+        {
+            var p = s.Players[id];
+            if (!p.Active) return false;
+            if (p.RidingWith >= 0)
+            {
+                p.RidingWith = -1;
+                p.X += 1f; // step out beside the truck
+                s.Emit(EventKind.Boarded, id, -1);
+                s.Changed();
+                return true;
+            }
+            int truck = TruckInReach(s, p);
+            if (truck < 0) return false;
+            p.RidingWith = truck;
+            Place(s, p, s.Players[truck].X, s.Players[truck].Y);
+            s.Emit(EventKind.Boarded, id, truck);
+            s.Changed();
+            return true;
+        }
+
+        static void UnseatPassengers(GameState s, int driver)
+        {
+            foreach (var r in s.Players)
+            {
+                if (!r.Active || r.RidingWith != driver) continue;
+                r.RidingWith = -1;
+                r.X += 1f;
+                s.Emit(EventKind.Boarded, r.Id, -1);
+            }
+        }
+
         public static bool SelectTool(GameState s, int id, int tool)
         {
             if (tool < 0 || tool >= s.Owned.Length || !s.Owned[tool]) return false;
             var p = s.Players[id];
             p.Tool = tool;
-            p.Driving = s.Content.Tools[tool].Behaviour == ToolBehaviour.Plow;
+            bool driving = s.Content.Tools[tool].Behaviour == ToolBehaviour.Plow && p.RidingWith < 0;
+            if (p.Driving && !driving) UnseatPassengers(s, id); // the truck is put away
+            p.Driving = driving;
             s.Changed();
             return true;
         }

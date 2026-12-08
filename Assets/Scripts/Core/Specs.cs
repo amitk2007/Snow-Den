@@ -148,6 +148,7 @@ namespace Core
         public int IceBlockHits = 6;
         public float LootPickupRange = 0.8f;
         public float BankRange = 1.5f;
+        public float BoardRange = 1.5f;
     }
 
     /// <summary>The full game content: tools, devices, districts and rule numbers.</summary>

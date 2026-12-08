@@ -126,6 +126,19 @@ public class PlayerController : MonoBehaviour
         if (session?.State?.Grid == null) return;
         var me = Me;
         var g = session.State.Grid;
+
+        // Passenger in a plow truck: sit where the truck is; the truck does the moving.
+        bool riding = me.RidingWith >= 0 && session.State.Players[me.RidingWith].Active;
+        body.simulated = !riding;
+        if (riding)
+        {
+            var truck = session.State.Players[me.RidingWith];
+            body.position = new Vector2(truck.X, truck.Y);
+            transform.position = body.position;
+            body.linearVelocity = Vector2.zero;
+            slide = Vector2.zero;
+            return;
+        }
         int tx = Mathf.FloorToInt(body.position.x), ty = Mathf.FloorToInt(body.position.y);
 
         Vector2 input = ui != null && ui.BlocksGameplay ? Vector2.zero : move.ReadValue<Vector2>();
@@ -221,6 +234,13 @@ public class PlayerController : MonoBehaviour
         var spec = s.DistrictSpec;
         bool nearVan = Host.NearVan(s, me);
 
+        // Plow truck seat: getting out comes first; climbing in only when nothing else is right here.
+        if (me.RidingWith >= 0)
+        {
+            session.Board();
+            return;
+        }
+
         if (me.Carry.Count > 0 && nearVan)
         {
             session.Deposit();
@@ -243,6 +263,11 @@ public class PlayerController : MonoBehaviour
             case Host.Station.Van:
                 ui.OpenVan();
                 return;
+        }
+        if (Host.TruckInReach(s, me) >= 0)
+        {
+            session.Board();
+            return;
         }
         if (spec.HasWeatherMachine && Near(me, spec.MachineX, spec.MachineY, 3f))
         {

@@ -52,6 +52,14 @@ B = salt, A = ice block hit points x 36), and hands it to the `Snow-Den/Snow Lay
 - The minimap reads the same texture through `Assets/Art/Materials/Minimap.mat` (`Snow-Den/Minimap`).
 - The old `Snow-Den/Pixel Snow` shader stays for snow caps on props (visual only).
 
+## Plow truck passenger
+
+- `PlayerState.RidingWith` is the driver a passenger rides with (-1 on foot). `Host.Board` (E, `RequestKind.Board`)
+  climbs into a driving player's truck within `boardRange` (one seat) or gets out beside it. `Host.SetPosition`
+  ignores a passenger's own position and moves them with the driver. Putting the plow away, leaving and travelling
+  let the passenger out. `PlayerController` parks a riding player's body on the truck; `PlayerView` draws them on the
+  truck bed (`seatOffset`).
+
 ## Walking
 
 - Buildings, trees, fences, cars and other props block through their tilemap colliders (merged by a
