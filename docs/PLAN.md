@@ -57,7 +57,7 @@ The game is one hand-built town of six districts, finished in four to six hours 
 - Procedural maps, falling-snow simulation that refills cleared areas, NPC schedules.
 - Voice chat, dedicated servers, matchmaking with strangers.
 - Gamepad support and split-screen (gamepad is on the after-launch list).
-- Real hacking puzzles. Cracking a device is a timer, not a minigame, in the first version.
+- Long or hard hacking puzzles. Cracking a device is a short mini-game per device type (owner, 2026-12-08: see `docs/DECISIONS.md`).
 
 ## Reference games
 
@@ -168,7 +168,7 @@ The loop is: clear snow, find devices, carry them to the van, crack them for cas
 1. **Clear snow.** Each tile has a snow depth from 0 to 4. A tool lowers the depth of the tiles it hits. Depth 0 is cleared ground.
 2. **Find devices.** A device is hidden under a tile and appears when that tile reaches depth 0.
 3. **Carry to the van.** A player carries one device by hand. The van is the crew's base at the edge of each district.
-4. **Crack.** A device placed in the van's cracking slot thaws and decrypts on a timer, then pays out cash and data to the shared wallet.
+4. **Crack.** A player at the van plays the device's short mini-game; winning it pays out cash and data to the shared wallet.
 5. **Spend.** The van shop sells snow tools for cash and tech tools for data.
 6. **Unlock.** Key devices hold password fragments. Collecting all fragments in a district opens the gate to the next one.
 
@@ -182,7 +182,7 @@ The loop is: clear snow, find devices, carry them to the van, crack them for cas
 | Snow view | Shows each tile's depth on the snow Tilemap | Swaps tiles at runtime from the SnowGrid; the tiles themselves are hand-made assets |
 | Devices | Buried pickups with a type, value and optional file text | Cannot be destroyed or lost; a dropped device stays where it falls. Spawn points are placed in the district scene |
 | Carrying | One device in hands; the sled holds four | A carrying player cannot use a two-handed tool |
-| Van | Cracking slots, shop, save point | Slots and crack speed improve with tech tools |
+| Van | Cracking slots, shop, save point | Slots (players cracking at once) and easier mini-games come with tech tools |
 | Wallet | Shared cash and data | Host-owned, shown on every player's HUD |
 | Gates | Password fragments per district | The gate opens for everyone at once |
 | Files | Short readable text found on devices | One data asset per file, shown exactly as written in a simple reader panel |
@@ -190,7 +190,7 @@ The loop is: clear snow, find devices, carry them to the van, crack them for cas
 
 **Tool data fields:** id, name, tier, price, currency, shape (single, line, cone, wide), reach in tiles, depth removed per hit, cooldown, whether it moves snow, throw distance, two-handed flag, sprite and sound references.
 
-**Device data fields:** id, name, cash value, data value, crack time, whether it is a key device, file, sprite.
+**Device data fields:** id, name, cash value, data value, mini-game and its toughness, whether it is a key device, file, sprite.
 
 **Solo play:** every tool, carry and gate must work with one player. Nothing may require two players at once.
 
@@ -215,8 +215,8 @@ Snow tools cost cash and tech tools cost data, and the two trees merge in the la
 
 | Tier | Tool | Effect | Starting price |
 | --- | --- | --- | --- |
-| Start | Cracked phone | One cracking slot, 20 seconds per device | Free |
-| Early | Laptop | Three cracking slots, 8 seconds per device | 40 data |
+| Start | Cracked phone | One player cracks at a time | Free |
+| Early | Laptop | Three players crack at once; every mini-game easier | 40 data |
 | Early | Metal detector | Beeps faster as the player nears a buried device, range 3 tiles | 70 data |
 | Mid | Drone | Follows the player and clears snow by itself for 20 seconds (owner, 2026-12-08: no hints) | 250 data |
 | Mid | Signal booster | A placed antenna; devices within 8 tiles of it crack without being carried to the van | 350 data |
@@ -401,7 +401,7 @@ The build runs in ten milestones, each ending in something playable; the first f
 
 **Cut list, in order, if time runs short:** plow bots, salt spreader, scrambled controls, the second ending scene, the signal booster.
 
-**After launch:** gamepad support, Steam Deck check, an optional cracking minigame.
+**After launch:** gamepad support, Steam Deck check.
 
 ## Art and audio
 

@@ -3,7 +3,19 @@
 Every owner decision for Snow-Den, with the date, the owner's words and the reason. Newest first. These override
 `docs/PLAN.md` where they differ. Design decisions made while planning are in the Decisions log in `docs/PLAN.md`.
 
-## 2026-12-08 · Playtest bugs fixed, tool effects, trailer
+## 2026-12-08 · Van mini-games replace the cracking timer
+
+| Topic | Owner's words / call | What it means | Why |
+|---|---|---|---|
+| Mini-games | "we need to create mini-games for every type of thing that we want to put in the van… simple… like the ones we have in Deep Rock Galactic, or the DDR type with errors that we have in Helldivers" | Each of the 11 device types opens its own short game at the van: Phone arrows, USB plug, Laptop typing, Tablet find the X, Watch rhythm, Controller flap, Hard drive spin lock, Server blade cables, Fridge catch, Vacuum maze, Snowman lights. Design: `docs/superpowers/specs/2026-12-08-van-minigames-design.md` | Owner: the van wait was dead time |
+| Timer | "We need to replace the timer with the minigames" | The cracking countdown is gone; every device needs its game won | Owner |
+| Total time | "Minigames taking 30 to 45 minutes in a 4 to 6 hour run is good" | Each game is about 20-30 s of clean play at normal difficulty, so a first try with mistakes takes 30-60 s; 48 devices ≈ 25-45 minutes | Owner |
+| Failing (Claude's call) | | No loss: "Try again" after a second, and each failed try makes the next one easier down to a floor (`failEase`, `minEase`); Esc leaves and the device waits | Nobody gets stuck behind a game they find hard |
+| Van slots, laptop, thaw (Claude's calls) | | The cracker's slots are how many players can crack at once (phone 1, laptop 3); the laptop and a thawed device make every game easier | Keeps the tools meaningful without the timer |
+| Who plays (Claude's call) | | E at the van takes the next waiting device; the game runs on that player's computer and the host checks the win is theirs | Co-op: cheating is not a concern; no lag inside the games |
+| Pranks (Claude's call) | | A stuck or frozen player cannot start a game; scrambled controls reverse directions inside one | Funny, and costs only a retry |
+| Simon and the watch (Claude's call) | | The snowman's lights sit up/right/down/left, so arrow keys work as well as clicks | Same keys as the phone game |
+
 
 | Topic | Owner's words / call | What it means | Why |
 |---|---|---|---|

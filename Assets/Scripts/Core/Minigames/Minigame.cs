@@ -80,7 +80,10 @@ namespace Core
                 case MinigameKind.Rhythm: return new RhythmGame(t.Rhythm, difficulty, seed);
                 case MinigameKind.SpinLock: return new SpinLockGame(t.SpinLock, difficulty, seed);
                 case MinigameKind.Typing: return new TypingGame(t.Typing, difficulty, seed);
-                default: return new ArrowsGame(t.Arrows, difficulty, seed); // games not built yet play Arrows
+                case MinigameKind.Cables: return new CablesGame(t.Cables, difficulty, seed);
+                case MinigameKind.Maze: return new MazeGame(t.Maze, difficulty, seed);
+                case MinigameKind.Arrows: return new ArrowsGame(t.Arrows, difficulty, seed);
+                default: throw new ArgumentOutOfRangeException(nameof(kind), kind, "no mini-game for this kind");
             }
         }
     }

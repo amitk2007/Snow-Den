@@ -104,54 +104,61 @@ $10,960.
 ## Van mini-games (`Assets/Data/Config/MinigameConfig.asset`)
 
 Difficulty = device `crackFactor` x ease (laptop, thaw, failed tries; never below `minEase`). Counts scale with
-difficulty inside their limits.
+difficulty inside their limits. Clean play at difficulty 1 takes about 20-30 s; a first try with mistakes 30-60 s.
 
 | Game | Field | Value | What |
 |---|---|---|---|
-| Arrows (Phone) | `Rows` | 3 | Rows of arrows to type |
+| Arrows (Phone) | `Rows` | 5 | Rows of arrows to type |
 | | `Length` / `MinLength` / `MaxLength` | 5 / 3 / 9 | Arrows per row at difficulty 1, and limits |
-| | `Seconds` | 40 | Time bar |
-| Catch (Smart fridge) | `Catches` / `MinCatches` / `MaxCatches` | 8 / 5 / 18 | Food to catch at difficulty 1, and limits |
+| | `Seconds` | 50 | Time bar |
+| Catch (Smart fridge) | `Catches` / `MinCatches` / `MaxCatches` | 14 / 5 / 24 | Food to catch at difficulty 1, and limits |
 | | `MaxBadCatches` | 3 | Snowballs caught before the try is lost |
 | | `FallSpeed` / `SpeedPerDifficulty` | 0.35 / 0.25 | Board heights per second, extra per difficulty step |
 | | `SpawnSeconds` | 0.8 | Time between falling things |
 | | `SnowballShare` | 0.2 | Share of falling things that are snowballs |
 | | `BasketSpeed` / `BasketHalfWidth` / `BasketY` | 1.3 / 0.09 / 0.1 | Basket speed with keys, catch width, height |
-| | `Seconds` | 45 | Time bar |
-| Plug (USB stick) | `Plugs` / `MinPlugs` / `MaxPlugs` | 3 / 2 / 5 | Plugs to push in at difficulty 1, and limits |
+| | `Seconds` | 50 | Time bar |
+| Plug (USB stick) | `Plugs` / `MinPlugs` / `MaxPlugs` | 5 / 2 / 8 | Plugs to push in at difficulty 1, and limits |
 | | `Speed` / `SpeedPerDifficulty` | 0.8 / 0.3 | Board widths per second, extra per difficulty step |
 | | `Window` | 0.08 | How close counts as lined up |
 | | `MissLockout` | 0.3 | Seconds a press is ignored after a miss |
-| | `Seconds` | 35 | Time bar |
-| Find the X (Tablet) | `Rounds` / `MinRounds` / `MaxRounds` | 3 / 2 / 5 | Screens to clear at difficulty 1, and limits |
+| | `Seconds` | 45 | Time bar |
+| Find the X (Tablet) | `Rounds` / `MinRounds` / `MaxRounds` | 5 / 2 / 7 | Screens to clear at difficulty 1, and limits |
 | | `StartGrid` / `GridStep` | 5 / 1 | Cells per side on the first screen, more per screen |
 | | `Symbols` | 4 | Other symbols mixed in |
 | | `MaxMistakes` | 3 | Wrong clicks before the try is lost |
-| | `Seconds` | 40 | Time bar |
-| Flap (Game controller) | `Gaps` / `MinGaps` / `MaxGaps` | 8 / 5 / 12 | Gaps to pass at difficulty 1, and limits |
+| | `Seconds` | 50 | Time bar |
+| Flap (Game controller) | `Gaps` / `MinGaps` / `MaxGaps` | 14 / 5 / 20 | Gaps to pass at difficulty 1, and limits |
 | | `Gravity` / `FlapSpeed` | 2.2 / 0.9 | Fall and flap speed (board heights) |
 | | `GapSize` / `ColumnSpacing` / `ColumnHalfWidth` | 0.32 / 0.5 / 0.04 | Gap height, space between columns, column width |
 | | `ScrollSpeed` | 0.35 | Board widths per second |
 | | `FlakeX` / `FlakeRadius` | 0.25 / 0.03 | Where the flake flies and how big it is |
 | | `Seconds` | 50 | Time bar |
 | Simon (Snowman) | `StartLength` | 3 | Lights in the first sequence |
-| | `TargetLength` / `MinTarget` / `MaxTarget` | 6 / 4 / 8 | Longest sequence at difficulty 1, and limits |
+| | `TargetLength` / `MinTarget` / `MaxTarget` | 7 / 4 / 9 | Longest sequence at difficulty 1, and limits |
 | | `FlashSeconds` / `GapSeconds` / `PauseSeconds` | 0.45 / 0.15 / 0.6 | Light on, light off, wait before each show |
-| | `Seconds` | 60 | Time bar |
-| Rhythm (Smart watch) | `Notes` / `MinNotes` / `MaxNotes` | 24 / 12 / 40 | Notes at difficulty 1, and limits |
+| | `Seconds` | 75 | Time bar |
+| Rhythm (Smart watch) | `Notes` / `MinNotes` / `MaxNotes` | 40 / 12 / 60 | Notes at difficulty 1, and limits |
 | | `NoteGap` / `MinNoteGap` | 0.6 / 0.35 | Seconds between notes at difficulty 1 (shorter when harder), and the floor |
 | | `FallSeconds` | 1.6 | Seconds from the top to the line |
 | | `HitWindow` | 0.12 | Seconds either side of the line that count |
 | | `MaxMisses` | 5 | Misses before the try is lost |
-| | `Seconds` | 45 | Time bar |
-| Spin lock (Hard drive) | `Rings` / `MinRings` / `MaxRings` | 3 / 2 / 5 | Rings at difficulty 1, and limits |
+| | `Seconds` | 50 | Time bar |
+| Spin lock (Hard drive) | `Rings` / `MinRings` / `MaxRings` | 5 / 2 / 7 | Rings at difficulty 1, and limits |
 | | `Speed` / `SpeedPerDifficulty` / `SpeedPerRing` | 140 / 0.3 / 0.1 | Degrees per second, extra per difficulty step, extra per outer ring |
 | | `Window` | 14 | Degrees from the top that count |
 | | `MissSpeedUp` / `MaxSpeed` | 1.15 / 400 | A miss makes the ring this much faster, up to this |
-| | `Seconds` | 40 | Time bar |
-| Typing (Laptop) | `Words` / `MinWords` / `MaxWords` | 5 / 3 / 8 | Words at difficulty 1, and limits |
+| | `Seconds` | 45 | Time bar |
+| Typing (Laptop) | `Words` / `MinWords` / `MaxWords` | 10 / 3 / 14 | Words at difficulty 1, and limits |
 | | `WordList` | 30 words | Winter and tech words, 4-6 letters |
-| | `Seconds` | 40 | Time bar |
+| | `Seconds` | 45 | Time bar |
+| Cables (Server blade) | `Boards` / `MinBoards` / `MaxBoards` | 3 / 1 / 5 | Boards to wire at difficulty 1, and limits |
+| | `Cables` | 4 | Plugs per board (colours in `MinigameArt.cableColours`, 6) |
+| | `MaxMistakes` | 3 | Wrong sockets before the try is lost |
+| | `Seconds` | 50 | Time bar |
+| Maze (Robot vacuum) | `Runs` / `MinRuns` / `MaxRuns` | 2 / 1 / 3 | Rooms to clean at difficulty 1, and limits |
+| | `Layouts` | 5 mazes, 9 x 7 | Hand-made, `#` wall, `.` dust, `S` start |
+| | `Seconds` | 55 | Time bar |
 | Window (`MinigameWindow` on UiRoot) | `retryPause` | 1 | Seconds of "Try again" before a new try |
 
 ## Devices (`Assets/Data/Devices/`)

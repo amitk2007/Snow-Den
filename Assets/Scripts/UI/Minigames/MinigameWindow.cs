@@ -192,6 +192,8 @@ public class MinigameWindow : MonoBehaviour
             case RhythmGame _: return new RhythmView();
             case SpinLockGame _: return new SpinLockView();
             case TypingGame _: return new TypingView();
+            case CablesGame _: return new CablesView();
+            case MazeGame _: return new MazeView();
             default: return new ArrowsView();
         }
     }

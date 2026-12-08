@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MinigameConfig
   tuning:
     Arrows:
-      Rows: 3
+      Rows: 5
       Length: 5
       MinLength: 3
       MaxLength: 9
-      Seconds: 40
+      Seconds: 50
     Catch:
-      Catches: 8
+      Catches: 14
       MinCatches: 5
-      MaxCatches: 18
+      MaxCatches: 24
       MaxBadCatches: 3
       FallSpeed: 0.35
       SpeedPerDifficulty: 0.25
@@ -31,29 +31,29 @@ MonoBehaviour:
       BasketSpeed: 1.3
       BasketHalfWidth: 0.09
       BasketY: 0.1
-      Seconds: 45
+      Seconds: 50
     Plug:
-      Plugs: 3
+      Plugs: 5
       MinPlugs: 2
-      MaxPlugs: 5
+      MaxPlugs: 8
       Speed: 0.8
       SpeedPerDifficulty: 0.3
       Window: 0.08
       MissLockout: 0.3
-      Seconds: 35
+      Seconds: 45
     FindX:
-      Rounds: 3
+      Rounds: 5
       MinRounds: 2
-      MaxRounds: 5
+      MaxRounds: 7
       StartGrid: 5
       GridStep: 1
       Symbols: 4
       MaxMistakes: 3
-      Seconds: 40
+      Seconds: 50
     Flap:
-      Gaps: 8
+      Gaps: 14
       MinGaps: 5
-      MaxGaps: 12
+      MaxGaps: 20
       Gravity: 2.2
       FlapSpeed: 0.9
       GapSize: 0.32
@@ -65,39 +65,39 @@ MonoBehaviour:
       Seconds: 50
     Simon:
       StartLength: 3
-      TargetLength: 6
+      TargetLength: 7
       MinTarget: 4
-      MaxTarget: 8
+      MaxTarget: 9
       FlashSeconds: 0.45
       GapSeconds: 0.15
       PauseSeconds: 0.6
-      Seconds: 60
+      Seconds: 75
     Rhythm:
-      Notes: 24
+      Notes: 40
       MinNotes: 12
-      MaxNotes: 40
+      MaxNotes: 60
       NoteGap: 0.6
       MinNoteGap: 0.35
       FallSeconds: 1.6
       HitWindow: 0.12
       MaxMisses: 5
-      Seconds: 45
+      Seconds: 50
     SpinLock:
-      Rings: 3
+      Rings: 5
       MinRings: 2
-      MaxRings: 5
+      MaxRings: 7
       Speed: 140
       SpeedPerDifficulty: 0.3
       SpeedPerRing: 0.1
       Window: 14
       MissSpeedUp: 1.15
       MaxSpeed: 400
-      Seconds: 40
+      Seconds: 45
     Typing:
-      Words: 5
+      Words: 10
       MinWords: 3
-      MaxWords: 8
-      Seconds: 40
+      MaxWords: 14
+      Seconds: 45
       WordList:
       - snow
       - frost
@@ -129,3 +129,21 @@ MonoBehaviour:
       - laser
       - server
       - cookie
+    Cables:
+      Boards: 3
+      MinBoards: 1
+      MaxBoards: 5
+      Cables: 4
+      MaxMistakes: 3
+      Seconds: 50
+    Maze:
+      Runs: 2
+      MinRuns: 1
+      MaxRuns: 3
+      Seconds: 55
+      Layouts:
+      - '#########/#S......#/#.##.##.#/#.#...#.#/#.##.##.#/#.......#/#########'
+      - '#########/#S#.....#/#.#.###.#/#...#...#/###.#.#.#/#.....#.#/#########'
+      - '#########/#S..#...#/#.#.#.#.#/#.#...#.#/#.#####.#/#.......#/#########'
+      - '#########/#.......#/#.#.#.#.#/#...S...#/#.#.#.#.#/#.......#/#########'
+      - '#########/#S....#.#/####..#.#/#.....#.#/#.###...#/#.......#/#########'

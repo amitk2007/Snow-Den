@@ -29,6 +29,10 @@ Priorities: **P0** blocks everything after it · **P1** needed for release · **
       on this list. Suggestions if it drags: faster first shovel, more valuables near the start, a stronger crunch
       and screen shake, a short combo sound for clearing a whole driveway.
 
+- [ ] **Owner · Try the van mini-games.** Deposit devices, press E at the van with empty hands and play each kind
+      (11, one per device type). Say which feel too long, too hard, too easy or not fun, and whether the total time
+      fits. Esc leaves a game; a loss retries a little easier. The hard-drive rings look a bit jagged when they turn.
+
 ## P0 · Bugs from the recorded playtest (`docs/PLAYTEST_REPORT.md`, videos in `Recordings/`)
 
 - [x] **Claude · All nine report bugs fixed** (travel spot, lost devices, corridors, shop E, aim, two-handed toast,
@@ -44,7 +48,7 @@ Priorities: **P0** blocks everything after it · **P1** needed for release · **
 **Tuning and checks after the playtest**
 
 - [ ] **Claude · Tune `docs/BALANCE.md`** from your notes: prices, valuables per district, wade depth, ice hits,
-      cracking times.
+      mini-game lengths and eases (`MinigameConfig`).
 - [ ] **Owner · Tools with real controls:** plow truck driving (and a friend riding along), sled pulling, signal
       booster, street heaters, plow bots, sprinklers. Claude ran each once in Play Mode and they all work; what is
       left is how they feel in your hands.
@@ -107,7 +111,7 @@ Priorities: **P0** blocks everything after it · **P1** needed for release · **
       `Assets/InputSystem_Actions.inputactions`: the build lists it as project-wide input actions.
 - [ ] **Owner · Downloads.** Two identical copies are still in Downloads: `kenney_particle-pack.zip` and
       `kenney_pixel-ui-pack (1).zip`. Delete them when convenient.
-- [ ] After launch (plan): gamepad support, Steam Deck check, an optional cracking minigame.
+- [ ] After launch (plan): gamepad support, Steam Deck check.
 
 ## Placeholder swaps
 

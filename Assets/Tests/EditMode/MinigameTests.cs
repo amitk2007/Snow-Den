@@ -68,7 +68,10 @@ namespace Core.Tests
                 float target = g.BasketX;
                 float lowest = float.MaxValue;
                 foreach (var it in g.Items)
-                    if (!it.Snowball && it.Y < lowest && it.Y > 0f) { lowest = it.Y; target = it.X; }
+                    if (!it.Snowball && it.Y < lowest && it.Y > g.BasketY) { lowest = it.Y; target = it.X; }
+                foreach (var it in g.Items) // a snowball about to land where the basket is going: wait beside it
+                    if (it.Snowball && it.Y > g.BasketY && it.Y < g.BasketY + 0.2f && System.Math.Abs(it.X - target) < g.BasketHalfWidth * 2.5f)
+                        target = it.X + (target >= it.X ? 1f : -1f) * g.BasketHalfWidth * 3f;
                 g.Step(Dt, new MinigameInput { UsePointer = true, PointerX = target });
             }
         }
@@ -305,6 +308,124 @@ namespace Core.Tests
             Assert.AreEqual(MinigameResult.Playing, g.Result);
         }
 
+        // ------------------------------------------------------------------ Cables (Server blade)
+
+        static MinigameInput ClickAt(float x, float y) => new MinigameInput { Click = true, Confirm = true, PointerX = x, PointerY = y };
+
+        static void PlayCablesPerfectly(CablesGame g)
+        {
+            for (int guard = 0; guard < 200 && g.Result == MinigameResult.Playing; guard++)
+            {
+                int plug = System.Array.IndexOf(g.Connected, false);
+                int socket = System.Array.IndexOf(g.Sockets, g.Plugs[plug]);
+                g.Step(Dt, ClickAt(CablesGame.LeftX, CablesGame.RowY(plug, g.Count)));
+                g.Step(Dt, ClickAt(CablesGame.RightX, CablesGame.RowY(socket, g.Count)));
+            }
+        }
+
+        [Test]
+        public void Cables_PerfectInputWins_AtHardest()
+        {
+            var g = (CablesGame)Minigames.Create(MinigameKind.Cables, Tuning, 2f, 12);
+            PlayCablesPerfectly(g);
+            Assert.AreEqual(MinigameResult.Won, g.Result);
+            Assert.AreEqual(0, g.Mistakes);
+        }
+
+        [Test]
+        public void Cables_ThreeWrongSockets_Loses()
+        {
+            var g = (CablesGame)Minigames.Create(MinigameKind.Cables, Tuning, 1f, 12);
+            for (int i = 0; i < Tuning.Cables.MaxMistakes; i++)
+            {
+                int wrong = (System.Array.IndexOf(g.Sockets, g.Plugs[0]) + 1) % g.Count;
+                g.Step(Dt, ClickAt(CablesGame.LeftX, CablesGame.RowY(0, g.Count)));
+                Assert.AreEqual(0, g.Selected);
+                g.Step(Dt, ClickAt(CablesGame.RightX, CablesGame.RowY(wrong, g.Count)));
+                Assert.AreEqual(-1, g.Selected, "a wrong socket drops the plug");
+            }
+            Assert.AreEqual(MinigameResult.Lost, g.Result);
+            Assert.IsFalse(g.Connected[0]);
+        }
+
+        // ------------------------------------------------------------------ Maze (Robot vacuum)
+
+        /// <summary>Steps one cell towards the nearest dust by breadth-first search.</summary>
+        static MinigameInput TowardsDust(MazeGame g)
+        {
+            int w = g.Width, h = g.Height, start = g.Y * w + g.X;
+            var from = new int[w * h];
+            for (int i = 0; i < from.Length; i++) from[i] = -2;
+            var queue = new System.Collections.Generic.Queue<int>();
+            queue.Enqueue(start);
+            from[start] = -1;
+            int[] dx = { 0, 1, 0, -1 }, dy = { -1, 0, 1, 0 }; // up, right, down, left (rows run top to bottom)
+            while (queue.Count > 0)
+            {
+                int c = queue.Dequeue();
+                if (c != start && g.Dust[c])
+                {
+                    while (from[c] != start) c = from[c];
+                    int code = c == start - w ? 0 : c == start + 1 ? 1 : c == start + w ? 2 : 3;
+                    return Dir(code);
+                }
+                for (int k = 0; k < 4; k++)
+                {
+                    int x = c % w + dx[k], y = c / w + dy[k];
+                    if (x < 0 || y < 0 || x >= w || y >= h) continue;
+                    int n = y * w + x;
+                    if (g.Walls[n] || from[n] != -2) continue;
+                    from[n] = c;
+                    queue.Enqueue(n);
+                }
+            }
+            return default;
+        }
+
+        static void PlayMazePerfectly(MazeGame g)
+        {
+            for (int guard = 0; guard < 2000 && g.Result == MinigameResult.Playing; guard++)
+            {
+                g.Step(Dt, TowardsDust(g));
+                g.Step(Dt, default);
+            }
+        }
+
+        [Test]
+        public void Maze_PerfectInputWins_AtHardest()
+        {
+            var g = (MazeGame)Minigames.Create(MinigameKind.Maze, Tuning, 2f, 4);
+            int runs = g.Runs;
+            PlayMazePerfectly(g);
+            Assert.AreEqual(MinigameResult.Won, g.Result);
+            Assert.AreEqual(runs, g.Run);
+        }
+
+        [Test]
+        public void Maze_WallsBlock_AndOnlyTheClockLoses()
+        {
+            var g = (MazeGame)Minigames.Create(MinigameKind.Maze, Tuning, 1f, 4);
+            for (int i = 0; i < 20; i++) { g.Step(Dt, Dir(0)); g.Step(Dt, default); } // into the top wall
+            Assert.IsFalse(g.Walls[g.Y * g.Width + g.X], "never inside a wall");
+            for (int i = 0; i < 60 * 120 && g.Result == MinigameResult.Playing; i++) g.Step(Dt, default);
+            Assert.AreEqual(MinigameResult.Lost, g.Result);
+        }
+
+        [Test]
+        public void Maze_EveryLayout_HasAStart_AndAllDustReachable()
+        {
+            foreach (var layout in Tuning.Maze.Layouts)
+            {
+                var rows = layout.Split('/');
+                Assert.AreEqual(1, layout.Split('S').Length - 1, layout);
+                var t = new MazeTuning { Layouts = new[] { layout }, Runs = 1, MinRuns = 1, MaxRuns = 1, Seconds = 999 };
+                var g = new MazeGame(t, 1f, 1);
+                PlayMazePerfectly(g);
+                Assert.AreEqual(MinigameResult.Won, g.Result, layout);
+                foreach (var r in rows) Assert.AreEqual(rows[0].Length, r.Length, layout);
+            }
+        }
+
         // ------------------------------------------------------------------ all games
 
         [Test]
@@ -335,6 +456,61 @@ namespace Core.Tests
             g.Step(5f, Dir(0));
             Assert.AreEqual(MinigameResult.Won, g.Result);
             Assert.AreEqual(left, g.TimeLeft);
+        }
+
+        [Test]
+        public void EveryKind_HasItsOwnGame()
+        {
+            var types = new System.Collections.Generic.HashSet<System.Type>();
+            foreach (MinigameKind kind in System.Enum.GetValues(typeof(MinigameKind)))
+                Assert.IsTrue(types.Add(Minigames.Create(kind, Tuning, 1f, 1).GetType()), kind.ToString());
+        }
+
+        /// <summary>Good input at the easiest, a normal and the hardest difficulty always wins in time.</summary>
+        [Test]
+        public void EveryGame_IsWinnable_AtEveryDifficulty([Values(0.3f, 1f, 2f)] float difficulty)
+        {
+            foreach (MinigameKind kind in System.Enum.GetValues(typeof(MinigameKind)))
+                for (int seed = 1; seed <= 5; seed++)
+                {
+                    var g = Minigames.Create(kind, Tuning, difficulty, seed);
+                    PlayWell(g);
+                    Assert.AreEqual(MinigameResult.Won, g.Result, $"{kind} seed {seed}");
+                }
+        }
+
+        static void PlayWell(Minigame g)
+        {
+            switch (g)
+            {
+                case ArrowsGame a: PlayArrowsPerfectly(a); return;
+                case CatchGame c: PlayCatchWell(c); return;
+                case CablesGame c: PlayCablesPerfectly(c); return;
+                case MazeGame m: PlayMazePerfectly(m); return;
+            }
+            for (int guard = 0; guard < 60 * 200 && g.Result == MinigameResult.Playing; guard++)
+            {
+                var input = default(MinigameInput);
+                switch (g)
+                {
+                    case PlugGame p: input.Confirm = System.Math.Abs(p.PlugX - p.PortX) <= p.Window * 0.5f; break;
+                    case FindXGame f: input = ClickCell(f, f.XCell); break;
+                    case FlapGame fl:
+                        float target = 0.5f;
+                        foreach (var c in fl.Columns)
+                            if (c.X + fl.ColumnHalfWidth > fl.FlakeX - fl.FlakeRadius) { target = c.GapY; break; }
+                        input.Confirm = !fl.Started || (fl.FlakeY < target - 0.06f && fl.FlakeSpeed <= 0f);
+                        break;
+                    case SimonGame s: if (!s.Showing && guard % 2 == 0) input = Light(s.Sequence[s.InputIndex]); break;
+                    case RhythmGame r:
+                        foreach (var n in r.Notes)
+                            if (n.State == RhythmGame.NoteState.Falling && System.Math.Abs(n.Time - r.Clock) <= r.HitWindow * 0.5f) { input = Dir(n.Lane); break; }
+                        break;
+                    case SpinLockGame sl: input.Confirm = SpinLockGame.FromTop(sl.Angles[sl.Current]) <= sl.Window * 0.5f; break;
+                    case TypingGame t: input.Typed = t.Word[t.Position].ToString(); break;
+                }
+                g.Step(Dt, input);
+            }
         }
     }
 }

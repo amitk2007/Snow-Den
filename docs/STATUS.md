@@ -8,8 +8,12 @@ owner's.
 - Boot → main menu → new game, continue (save and load), settings (display, audio, screen shake, key rebinding).
 - The Suburb loads with its tiles, van, gate, sprinklers and the Snow Layer shader; HUD (wallet, district, cleared %,
   keys, cracking, minimap, toolbar, prompt, toasts, district banner).
-- The loop: dig a tile to 0 → the device pops out (key devices glow) → pick up → deposit at the van → cracks (20 s with
-  the phone) → cash, data, file unlocked, key counted → second key opens the gate → travel to Main Street.
+- The loop: dig a tile to 0 → the device pops out (key devices glow) → pick up → deposit at the van → E at the van
+  opens the device's mini-game; winning it → cash, data, file unlocked, key counted → second key opens the gate → travel to Main Street.
+- Van mini-games (M10): all 11 games (Phone arrows, USB plug, Laptop typing, Tablet find the X, Watch rhythm,
+  Controller flap, Hard drive spin lock, Server blade cables, Fridge catch, Vacuum maze, Snowman lights) were won in
+  Play Mode with a virtual keyboard and mouse; Esc leaves (device waits), a loss retries easier, two players crack at
+  once with the laptop. Protocol 5: friends need a new zip next time one is made.
 - Van screen: shop (buy the shovel), files (read a file), hacks.
 - Snowblower, salt spreader, flamethrower and drone used once each; Data Center weather machine and the "Off" ending
   (town melts, credits, back to menu).

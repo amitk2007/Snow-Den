@@ -27,7 +27,7 @@ public class CatchView : IMinigameView
     public void Refresh()
     {
         Board.Place(board, basket, game.BasketX, game.BasketY);
-        while (items.Count < game.Items.Count) items.Add(Board.Sprite(board, null, 56f));
+        while (items.Count < game.Items.Count) items.Add(Board.Sprite(board, null, 72f));
         for (int i = 0; i < items.Count; i++)
         {
             bool on = i < game.Items.Count;

@@ -115,6 +115,12 @@ B = salt, A = ice block hit points x 36), and hands it to the `Snow-Den/Snow Lay
   only for that player); a loss sends `CrackFail` (`Fails++`, the next try is easier); Esc or leaving sends
   `CrackStop` (the device waits again). Travel and saves also put a cracking device back to waiting.
 - `Host.CrackDifficulty` = device `CrackFactor` × ease (laptop, thawed, failed tries; floor `MinEase`).
+- Each game is a plain class in `Core/Minigames/` (`Minigame`: `Step(dt, input)`, a time bar, a seed, `Won`/`Lost`),
+  made by `Minigames.Create(kind, tuning, difficulty, seed)`; the device asset names its `MinigameKind`. Numbers are
+  in `MinigameConfig` (`MinigameTuning`), pictures and colours in `MinigameArt`.
+- `MinigameWindow` (on UiRoot, under the modal layer) opens while the local player has a cracking device, turns the
+  Player actions into a `MinigameInput` (directions, Space/click, pointer on the board, typed letters from the
+  keyboard in use) and hands the game to a view (`UI/Minigames/<Name>View.cs`) that draws it with uGUI Images.
 
 ## Snow drone
 
