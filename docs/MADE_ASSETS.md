@@ -44,6 +44,8 @@ to redraw them; the prefabs in `Prefabs/FX/` keep their frames). Sounds are synt
 | `Loot/Sparkle.png` | Unused now (no hints over buried valuables); kept until the owner says to delete it |
 | `Buildings/Bank.png` | Bank: stone front, columns, gold $ on the roof (32 x 40) |
 | `Buildings/Shop.png` | Shop: SHOP sign, striped awning, window and door (32 x 40) |
+| `Minigames/Arrow.png`, `KeyCap.png` | Van mini-games: arrow and key cap for the Phone game (16 x 16) |
+| `Minigames/Basket.png`, `Milk.png`, `Cheese.png`, `Drumstick.png`, `Apple.png`, `Snowball.png` | Van mini-games: basket, food and snowball for the Smart fridge game (16 x 16) |
 | `Devices/Phone.png` | Phone |
 | `Devices/UsbStick.png` | USB stick |
 | `Devices/Laptop.png` | Laptop |

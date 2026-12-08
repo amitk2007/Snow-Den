@@ -101,6 +101,25 @@ $916 … Data Center 130 = $2,493; about $9,700 in all), at least two tiles apar
 (coin, coin, banknote, coin) at the edge of the start pad. Cash in the whole game: valuables ~$9,700 + devices $1,820 + clear bonuses $600; all cash tools cost
 $10,960.
 
+## Van mini-games (`Assets/Data/Config/MinigameConfig.asset`)
+
+Difficulty = device `crackFactor` x ease (laptop, thaw, failed tries; never below `minEase`). Counts scale with
+difficulty inside their limits.
+
+| Game | Field | Value | What |
+|---|---|---|---|
+| Arrows (Phone) | `Rows` | 3 | Rows of arrows to type |
+| | `Length` / `MinLength` / `MaxLength` | 5 / 3 / 9 | Arrows per row at difficulty 1, and limits |
+| | `Seconds` | 40 | Time bar |
+| Catch (Smart fridge) | `Catches` / `MinCatches` / `MaxCatches` | 8 / 5 / 18 | Food to catch at difficulty 1, and limits |
+| | `MaxBadCatches` | 3 | Snowballs caught before the try is lost |
+| | `FallSpeed` / `SpeedPerDifficulty` | 0.35 / 0.25 | Board heights per second, extra per difficulty step |
+| | `SpawnSeconds` | 0.8 | Time between falling things |
+| | `SnowballShare` | 0.2 | Share of falling things that are snowballs |
+| | `BasketSpeed` / `BasketHalfWidth` / `BasketY` | 1.3 / 0.09 / 0.1 | Basket speed with keys, catch width, height |
+| | `Seconds` | 45 | Time bar |
+| Window (`MinigameWindow` on UiRoot) | `retryPause` | 1 | Seconds of "Try again" before a new try |
+
 ## Devices (`Assets/Data/Devices/`)
 
 | Device | Cash | Data | Mini-game toughness (`crackFactor`) |

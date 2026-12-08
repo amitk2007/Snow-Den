@@ -16,13 +16,14 @@ public class UiRoot : MonoBehaviour
     [SerializeField] private RectTransform popupLayer;
     [SerializeField] private FxAnim snowball;
     [SerializeField] private Sprite white;
+    [SerializeField] private MinigameWindow minigame;
 
     RectTransform modal;
     Action refresh;
     int refreshVersion = -1;
     bool endingPlaying;
 
-    public bool BlocksGameplay => modal != null || popupLayer.childCount > 0 || endingPlaying;
+    public bool BlocksGameplay => modal != null || popupLayer.childCount > 0 || endingPlaying || (minigame != null && minigame.IsOpen);
 
     public void Toast(string text) => hud.Toast(text);
     public void Banner(string title, string sub) => hud.ShowBanner(title, sub);
@@ -86,6 +87,11 @@ public class UiRoot : MonoBehaviour
     public void TogglePause()
     {
         if (endingPlaying) return;
+        if (minigame != null && minigame.IsOpen)
+        {
+            minigame.Leave(); // Esc in a mini-game leaves it; the device waits in the van
+            return;
+        }
         if (modal != null)
         {
             CloseModal();

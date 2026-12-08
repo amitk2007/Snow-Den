@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66f50088306e6f04faa950a461858235, type: 3}
+  m_Name: MinigameArt
+  m_EditorClassIdentifier: Assembly-CSharp::MinigameArt
+  white: {fileID: 21300000, guid: 4b819291d28d09f458933e0064b3ab60, type: 3}
+  arrow: {fileID: 21300000, guid: 81788b28676cfa04cb271e5b2d21c1ef, type: 3}
+  keyCap: {fileID: 21300000, guid: c480f02cac105ab40afdc126aea60f66, type: 3}
+  basket: {fileID: 21300000, guid: 2bc62ad93a2192645a767b327e4b39ec, type: 3}
+  snowball: {fileID: 21300000, guid: 37c93d498827f4e4eae254e0992dcc24, type: 3}
+  food:
+  - {fileID: 21300000, guid: 3137ca04f1201bd48b66b0e278f6fa2b, type: 3}
+  - {fileID: 21300000, guid: 81ce9ef59f3de9540827cb18c4c5455b, type: 3}
+  - {fileID: 21300000, guid: 962cd95301412f64a870b97876c4f555, type: 3}
+  - {fileID: 21300000, guid: 8624e8e43d875aa48919515a0792ac7c, type: 3}
+  board: {r: 0.15, g: 0.17, b: 0.27, a: 1}
+  done: {r: 0.52, g: 0.78, b: 0.41, a: 1}
+  wrong: {r: 0.91, g: 0.27, b: 0.22, a: 1}
+  timeBar: {r: 0.46, g: 0.89, b: 1, a: 1}

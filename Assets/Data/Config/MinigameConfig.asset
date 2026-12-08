@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9636b746b28df848b5c4972159f9764, type: 3}
+  m_Name: MinigameConfig
+  m_EditorClassIdentifier: Assembly-CSharp::MinigameConfig
+  tuning:
+    Arrows:
+      Rows: 3
+      Length: 5
+      MinLength: 3
+      MaxLength: 9
+      Seconds: 40
+    Catch:
+      Catches: 8
+      MinCatches: 5
+      MaxCatches: 18
+      MaxBadCatches: 3
+      FallSpeed: 0.35
+      SpeedPerDifficulty: 0.25
+      SpawnSeconds: 0.8
+      SnowballShare: 0.2
+      BasketSpeed: 1.3
+      BasketHalfWidth: 0.09
+      BasketY: 0.1
+      Seconds: 45

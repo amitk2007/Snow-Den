@@ -364,6 +364,7 @@ GameObject:
   - component: {fileID: 722788273}
   - component: {fileID: 722788272}
   - component: {fileID: 722788271}
+  - component: {fileID: 722788275}
   m_Layer: 0
   m_Name: Canvas
   m_TagString: Untagged
@@ -411,6 +412,7 @@ MonoBehaviour:
   popupLayer: {fileID: 718483952}
   snowball: {fileID: 3497138977594257201, guid: c93bd3ed9a5a75b4a930d608d9a965c1, type: 3}
   white: {fileID: 21300000, guid: 4b819291d28d09f458933e0064b3ab60, type: 3}
+  minigame: {fileID: 722788275}
 --- !u!114 &722788272
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -475,6 +477,23 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!114 &722788275
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 722788269}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 926afd8d3ff59d94f9c58cbd33500a9c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MinigameWindow
+  kit: {fileID: 11400000, guid: ac061780aeca084488ac220604a7bbc4, type: 2}
+  layer: {fileID: 1237783233}
+  art: {fileID: 11400000, guid: 1bcab27b83b241f42a4f976a1492fea6, type: 2}
+  config: {fileID: 11400000, guid: 074a3ee302e37be4ea8e24d2e0708acb, type: 2}
+  retryPause: 1
 --- !u!1 &835966773
 GameObject:
   m_ObjectHideFlags: 0
