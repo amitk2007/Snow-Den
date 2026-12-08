@@ -19,10 +19,8 @@ public class ToolDef : ScriptableObject
     public int throwDistance; // TUNE
     public bool twoHanded;
     public bool startOwned;
-    [Tooltip("Crackers only: how many devices crack at once.")]
+    [Tooltip("Crackers only: how many players can crack devices at the van at once.")]
     public int crackSlots; // TUNE
-    [Tooltip("Crackers only: seconds per device.")]
-    public float crackSeconds; // TUNE
     [Tooltip("Moving speed while this tool is held (plow truck drives faster).")]
     public float moveSpeedFactor = 1f; // TUNE
     [Tooltip("Boots only: deepest snow the crew can walk through while owned.")]
@@ -42,7 +40,7 @@ public class ToolDef : ScriptableObject
             Id = id, Name = displayName, Tier = tier, Price = price, Currency = currency, Behaviour = behaviour,
             Shape = shape, Reach = reach, DepthPerHit = depthPerHit, Cooldown = cooldown, MovesSnow = movesSnow,
             ThrowDistance = throwDistance, TwoHanded = twoHanded, StartOwned = startOwned, CrackSlots = crackSlots,
-            CrackSeconds = crackSeconds, MoveSpeedFactor = moveSpeedFactor, WadeDepth = wadeDepth,
+            MoveSpeedFactor = moveSpeedFactor, WadeDepth = wadeDepth,
         };
     }
 }

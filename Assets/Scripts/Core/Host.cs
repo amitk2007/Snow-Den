@@ -19,7 +19,12 @@ namespace Core
             var keep = new List<DeviceState>();
             foreach (var d in s.Devices)
             {
-                if (d.Status == DeviceStatus.Queued || d.Status == DeviceStatus.Cracking) keep.Add(d);
+                if (d.Status == DeviceStatus.Queued || d.Status == DeviceStatus.Cracking)
+                {
+                    d.Status = DeviceStatus.Queued; // a mini-game in progress is left: the device waits again
+                    d.CrackedBy = -1;
+                    keep.Add(d);
+                }
                 // Carried and found-but-left devices go into the van's queue: nothing found is ever lost.
                 else if (d.Status == DeviceStatus.Carried || d.Status == DeviceStatus.Loose)
                 {
@@ -116,6 +121,7 @@ namespace Core
             p.RidingWith = -1;
             p.Driving = false;
             UnseatPassengers(s, id);
+            StopCrack(s, id);
             // Nobody loses money by leaving: an unbanked pocket goes to the crew's bank.
             s.Cash += p.Pocket;
             p.Pocket = 0;
@@ -658,7 +664,6 @@ namespace Core
             TickPlayers(s, dt);
             TickLoot(s);
             TickBoosters(s);
-            TickCracking(s, dt);
             TickSalt(s, dt);
             TickIce(s, dt);
             TickHeaters(s, dt);
@@ -776,28 +781,72 @@ namespace Core
             }
         }
 
-        static void TickCracking(GameState s, float dt)
+        // ------------------------------------------------------------------ cracking at the van (mini-games)
+
+        /// <summary>A player at the van takes the next waiting device into its mini-game. Returns the device id, or -1
+        /// when they cannot: not at the van, stuck, frozen, riding, already cracking, nothing waiting, or no free slot.</summary>
+        public static int StartCrack(GameState s, int player)
         {
-            s.Cracker(out int slots, out float seconds);
-            int cracking = 0;
+            var p = s.Players[player];
+            if (!p.Active || p.RidingWith >= 0 || p.StuckLeft > 0 || p.FrozenLeft > 0 || !NearVan(s, p)) return -1;
+            int busy = 0;
+            DeviceState next = null;
             foreach (var d in s.Devices)
             {
-                if (d.Status != DeviceStatus.Cracking) continue;
-                d.CrackLeft -= dt;
-                if (d.CrackLeft > 0) { cracking++; continue; }
-                Finish(s, d);
+                if (d.Status == DeviceStatus.Cracking)
+                {
+                    if (d.CrackedBy == player) return -1;
+                    busy++;
+                }
+                else if (d.Status == DeviceStatus.Queued && next == null) next = d;
             }
-            if (cracking >= slots) return;
+            if (next == null || busy >= s.CrackSlots) return -1;
+            next.Status = DeviceStatus.Cracking;
+            next.CrackedBy = player;
+            s.Changed();
+            s.Emit(EventKind.CrackStarted, next.Id, player);
+            return next.Id;
+        }
+
+        /// <summary>The cracker won the device's mini-game: it pays out. Only counts once, and only for that player.</summary>
+        public static bool WinCrack(GameState s, int player, int device)
+        {
+            var d = s.Device(device);
+            if (d == null || d.Status != DeviceStatus.Cracking || d.CrackedBy != player) return false;
+            d.CrackedBy = -1;
+            Finish(s, d);
+            return true;
+        }
+
+        /// <summary>The cracker lost a try: the device stays theirs and the next try is easier.</summary>
+        public static void FailCrack(GameState s, int player, int device)
+        {
+            var d = s.Device(device);
+            if (d == null || d.Status != DeviceStatus.Cracking || d.CrackedBy != player) return;
+            d.Fails++;
+            s.Changed();
+            s.Emit(EventKind.CrackFailed, device, player);
+        }
+
+        /// <summary>The player leaves their mini-game: the device waits in the van again.</summary>
+        public static void StopCrack(GameState s, int player)
+        {
             foreach (var d in s.Devices)
             {
-                if (d.Status != DeviceStatus.Queued) continue;
-                var spec = s.Content.Devices[d.Spec];
-                d.Status = DeviceStatus.Cracking;
-                d.CrackLeft = seconds * spec.CrackFactor * (d.Thawed ? 0.5f : 1f);
+                if (d.Status != DeviceStatus.Cracking || d.CrackedBy != player) continue;
+                d.Status = DeviceStatus.Queued;
+                d.CrackedBy = -1;
                 s.Changed();
-                s.Emit(EventKind.CrackStarted, d.Id);
-                if (++cracking >= slots) break;
             }
+        }
+
+        /// <summary>How long and tough the device's mini-game is: its factor, eased by the laptop, thawing and failed
+        /// tries, never below the floor.</summary>
+        public static float CrackDifficulty(GameState s, DeviceState d)
+        {
+            var r = s.Rules;
+            float ease = 1f - (HasLaptop(s) ? r.LaptopEase : 0f) - (d.Thawed ? r.ThawEase : 0f) - d.Fails * r.FailEase;
+            return s.Content.Devices[d.Spec].CrackFactor * Math.Max(r.MinEase, ease);
         }
 
         static void Finish(GameState s, DeviceState d)

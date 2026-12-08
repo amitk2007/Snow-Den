@@ -179,15 +179,16 @@ public class Hud : MonoBehaviour
         cleared.text = $"Cleared {Mathf.FloorToInt(s.Grid.ClearedShare * 100)}%";
         keys.text = spec != null ? (spec.KeysNeeded > 0 ? $"{s.KeysFound}/{spec.KeysNeeded}" : "-") : "";
 
-        s.Cracker(out int slots, out _);
         var sb = new StringBuilder();
         int queued = 0;
         foreach (var d in s.Devices)
         {
-            if (d.Status == DeviceStatus.Cracking) sb.Append($"[{Mathf.CeilToInt(d.CrackLeft)}s] ");
+            if (d.Status == DeviceStatus.Cracking && d.CrackedBy >= 0)
+                sb.Append(sb.Length > 0 ? " · " : "").Append($"{s.Players[d.CrackedBy].Name} cracking the {s.Content.Devices[d.Spec].Name}");
             if (d.Status == DeviceStatus.Queued) queued++;
         }
-        cracking.text = sb.Length > 0 || queued > 0 ? $"Cracking {sb}{(queued > 0 ? $"+{queued} waiting" : "")}" : $"Van cracking slots: {slots}";
+        if (queued > 0) sb.Insert(0, $"{queued} waiting in the van" + (sb.Length > 0 ? " · " : ""));
+        cracking.text = sb.Length > 0 ? sb.ToString() : $"Van slots: {s.CrackSlots}";
         carry.text = me.Carry.Count > 0 ? $"Carrying {me.Carry.Count}/{s.CarryCapacity}" : "";
 
         prompt.text = PromptText(s, me, spec);

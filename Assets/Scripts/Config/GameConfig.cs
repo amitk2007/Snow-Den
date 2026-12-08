@@ -60,6 +60,16 @@ public class GameConfig : ScriptableObject
     [Min(0f)] public float iceSeconds = 20f; // TUNE
     public int sprinklerRadius = 3; // TUNE
     [Min(0f)] public float heaterSeconds = 120f; // TUNE
+
+    [Header("Van mini-games")]
+    [Tooltip("How much easier every mini-game gets with the laptop (0.25 = a quarter shorter and slower).")]
+    [Range(0f, 1f)] public float laptopEase = 0.25f; // TUNE
+    [Tooltip("How much easier a device thawed with the flamethrower is.")]
+    [Range(0f, 1f)] public float thawEase = 0.2f; // TUNE
+    [Tooltip("How much easier each failed try on the same device makes the next one.")]
+    [Range(0f, 1f)] public float failEase = 0.15f; // TUNE
+    [Tooltip("The easiest a mini-game can get, as a share of its normal toughness.")]
+    [Range(0.1f, 1f)] public float minEase = 0.4f; // TUNE
     public int botCount = 2; // TUNE
     [Tooltip("Where the plow bots start, in tiles from the van (each next bot one tile further right).")]
     public Vector2 botStart = new Vector2(1.5f, -1f); // TUNE
@@ -107,6 +117,7 @@ public class GameConfig : ScriptableObject
             MaxDepth = maxDepth, HandCapacity = handCapacity, SledCapacity = sledCapacity, PickupRange = pickupRange,
             VanRange = vanRange, GateRange = gateRange, ReSnowMax = reSnowMax, SaltMeltSeconds = saltMeltSeconds,
             IceSeconds = iceSeconds, SprinklerRadius = sprinklerRadius, HeaterSeconds = heaterSeconds, BotCount = botCount,
+            LaptopEase = laptopEase, ThawEase = thawEase, FailEase = failEase, MinEase = minEase,
             BotStepSeconds = botStepSeconds, BotSpeed = botSpeed, BoosterRange = boosterRange,
             DroneSeconds = droneSeconds, DroneSpeed = droneSpeed, DroneStepSeconds = droneStepSeconds, DroneLeash = droneLeash,
             ClearBonusCash = clearBonusCash, SnowballCooldown = snowballCooldown, SnowballRange = snowballRange,

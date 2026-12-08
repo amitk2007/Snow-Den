@@ -12,7 +12,10 @@ namespace Core
         public float X;
         public float Y;
         public int Carrier = -1;
-        public float CrackLeft;
+        /// <summary>The player cracking this device in a mini-game, or -1.</summary>
+        public int CrackedBy = -1;
+        /// <summary>Failed tries on this device: each makes the next one easier.</summary>
+        public int Fails;
         public bool IsKey;
         public int File = -1;
         public bool Thawed;
@@ -83,7 +86,7 @@ namespace Core
         DeviceFound,     // A = device
         DevicePicked,    // A = device, B = player
         DeviceDropped,   // A = device
-        CrackStarted,    // A = device
+        CrackStarted,    // A = device, B = player
         Cracked,         // A = device, B = cash, C = data
         Bought,          // A = tool
         FileUnlocked,    // A = file
@@ -105,6 +108,7 @@ namespace Core
         Boarded,         // A = passenger, B = driver (B = -1: got out)
         Salted,          // X, Y = tile; A = player
         Placed,          // X, Y = where; A = player, B = tool (signal booster)
+        CrackFailed,     // A = device, B = player
     }
 
     public struct GameEvent
@@ -198,16 +202,15 @@ namespace Core
         /// <summary>Devices one player can carry: in the hands, or on the sled once the crew owns one.</summary>
         public int CarryCapacity => Has(ToolBehaviour.Sled) ? Rules.SledCapacity : Rules.HandCapacity;
 
-        /// <summary>Cracking slots and seconds per device from the best cracker owned.</summary>
-        public void Cracker(out int slots, out float seconds)
+        /// <summary>How many players can crack devices at the van at once: the best cracker owned.</summary>
+        public int CrackSlots
         {
-            slots = 0;
-            seconds = 999f;
-            foreach (var t in Content.Tools)
+            get
             {
-                if (t.Behaviour != ToolBehaviour.Cracker || !Owned[t.Id]) continue;
-                if (t.CrackSlots > slots) slots = t.CrackSlots;
-                if (t.CrackSeconds < seconds) seconds = t.CrackSeconds;
+                int slots = 0;
+                foreach (var t in Content.Tools)
+                    if (t.Behaviour == ToolBehaviour.Cracker && Owned[t.Id] && t.CrackSlots > slots) slots = t.CrackSlots;
+                return slots;
             }
         }
 

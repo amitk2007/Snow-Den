@@ -11,7 +11,7 @@ namespace Core.Tests
             var c = new Content();
             c.Tools.Add(new ToolSpec { Id = 0, Name = "Dustpan", Behaviour = ToolBehaviour.Dig, Shape = ToolShape.Single, DepthPerHit = 1, Cooldown = 0.25f, StartOwned = true });
             c.Tools.Add(new ToolSpec { Id = 1, Name = "Shovel", Behaviour = ToolBehaviour.Dig, Shape = ToolShape.Single, DepthPerHit = 2, Cooldown = 0.4f, Price = 60 });
-            c.Tools.Add(new ToolSpec { Id = 2, Name = "Phone", Behaviour = ToolBehaviour.Cracker, CrackSlots = 1, CrackSeconds = 20, StartOwned = true });
+            c.Tools.Add(new ToolSpec { Id = 2, Name = "Phone", Behaviour = ToolBehaviour.Cracker, CrackSlots = 1, StartOwned = true });
             c.Tools.Add(new ToolSpec { Id = 3, Name = "Blower", Behaviour = ToolBehaviour.Blower, Shape = ToolShape.Single, DepthPerHit = 1, MovesSnow = true, ThrowDistance = 4, Price = 400 });
             c.Devices.Add(new DeviceSpec { Id = 0, Name = "Phone", Cash = 30, Data = 5 });
             var d = new DistrictSpec { Index = 0, Width = 8, Height = 8, KeysNeeded = 1, VanX = 1, VanY = 1, GateX = 7, GateY = 7 };
@@ -61,9 +61,9 @@ namespace Core.Tests
             Assert.AreEqual(DeviceStatus.Carried, s.Devices[0].Status);
             Host.SetPosition(s, 0, 1.2f, 1.2f);
             Assert.IsTrue(Host.Deposit(s, 0));
-            Host.Tick(s, 0.1f);
+            int id = Host.StartCrack(s, 0);
             Assert.AreEqual(DeviceStatus.Cracking, s.Devices[0].Status);
-            for (int i = 0; i < 25; i++) Host.Tick(s, 1f);
+            Assert.IsTrue(Host.WinCrack(s, 0, id));
             Assert.AreEqual(DeviceStatus.Cracked, s.Devices[0].Status);
             Assert.AreEqual(30, s.Cash);
             Assert.AreEqual(5, s.Data);

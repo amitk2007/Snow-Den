@@ -303,7 +303,9 @@ public class PlayerController : MonoBehaviour
                 ui.OpenShop();
                 return;
             case Host.Station.Van:
-                ui.OpenVan();
+                // Empty hands at the van: crack the next waiting device, or open the van when none waits.
+                if (s.CountWith(DeviceStatus.Queued) > 0) session.StartCrack();
+                else ui.OpenVan();
                 return;
         }
         if (Host.TruckInReach(s, me) >= 0)

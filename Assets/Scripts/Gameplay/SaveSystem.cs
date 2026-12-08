@@ -16,7 +16,8 @@ public static class SaveSystem
     class DeviceDto
     {
         public int id, spec, status, carrier, file;
-        public float x, y, crackLeft;
+        public float x, y;
+        public int fails;
         public bool isKey, thawed;
     }
 
@@ -58,11 +59,12 @@ public static class SaveSystem
         dto.grid = Convert.ToBase64String(packed);
         foreach (var d in s.Devices)
         {
-            var status = d.Status == DeviceStatus.Carried ? DeviceStatus.Loose : d.Status;
+            // Carried devices land where they are; a device in a mini-game waits in the van again.
+            var status = d.Status == DeviceStatus.Carried ? DeviceStatus.Loose : d.Status == DeviceStatus.Cracking ? DeviceStatus.Queued : d.Status;
             dto.devices.Add(new DeviceDto
             {
                 id = d.Id, spec = d.Spec, status = (int)status, carrier = -1, file = d.File, x = d.X, y = d.Y,
-                crackLeft = d.CrackLeft, isKey = d.IsKey, thawed = d.Thawed,
+                fails = d.Fails, isKey = d.IsKey, thawed = d.Thawed,
             });
         }
         foreach (var b in s.Bots) dto.bots.Add(new Vector2(b.X, b.Y));
@@ -130,7 +132,7 @@ public static class SaveSystem
             s.Devices.Add(new DeviceState
             {
                 Id = d.id, Spec = d.spec, Status = (DeviceStatus)d.status, Carrier = -1, File = d.file, X = d.x, Y = d.y,
-                CrackLeft = d.crackLeft, IsKey = d.isKey, Thawed = d.thawed,
+                Fails = d.fails, IsKey = d.isKey, Thawed = d.thawed,
             });
         }
         s.Bots.Clear();

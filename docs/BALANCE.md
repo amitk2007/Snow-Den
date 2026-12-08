@@ -41,6 +41,10 @@ playtest. Values marked `// TUNE` in code are listed here.
 | `botSpeed` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 2 | |
 | `boosterRange` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 8 | |
 | `detectorRange` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 3 | |
+| `laptopEase` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 0.25 | Van mini-games: easier with the laptop |
+| `thawEase` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 0.2 | Easier for a thawed device |
+| `failEase` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 0.15 | Easier after each failed try |
+| `minEase` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 0.4 | Easiest a mini-game gets (share of normal) |
 | `droneSeconds` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 20 | One snow drone flight |
 | `droneSpeed` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 3 | Tiles per second |
 | `droneStepSeconds` | `GameConfig` (`Assets/Data/Config/GameConfig.asset`) | 0.6 | Seconds per snow layer cleared |
@@ -72,8 +76,8 @@ playtest. Values marked `// TUNE` in code are listed here.
 | Salt spreader | 1100 | cash | 0 | 0.5 | 3 wide, salts |
 | Plow truck | 3000 | cash | 4 | 0.12 | 3 wide, pushes 3, speed x1.6 |
 | Flamethrower | 4000 | cash | 4 | 0.25 | cone, reach 3 |
-| Cracked phone | 0 | data | 0 | 0 | 1 slot, 20 s |
-| Laptop | 40 | data | 0 | 0 | 3 slots, 8 s |
+| Cracked phone | 0 | data | 0 | 0 | 1 cracking slot |
+| Laptop | 40 | data | 0 | 0 | 3 cracking slots; mini-games easier |
 | Metal detector | 70 | data | 0 | 0 | range in config |
 | Drone | 250 | data | 0 | 30 | snow drone; flight in config |
 | Signal booster | 350 | data | 0 | 2 | range in config |
@@ -99,7 +103,7 @@ $10,960.
 
 ## Devices (`Assets/Data/Devices/`)
 
-| Device | Cash | Data | Crack time factor |
+| Device | Cash | Data | Mini-game toughness (`crackFactor`) |
 |---|---|---|---|
 | Phone | 30 | 3 | 1 |
 | USB stick | 6 | 8 | 0.8 |

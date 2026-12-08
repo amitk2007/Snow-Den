@@ -25,14 +25,14 @@ public static class Msg
     /// Raise when the messages change shape. Players can only join a host with the same number and game version, so
     /// friends running an older build get a clear message instead of a broken game.
     /// </summary>
-    public const int Protocol = 4;
+    public const int Protocol = 5;
 }
 
 /// <summary>What a client asks the host to do.</summary>
 public enum RequestKind : byte
 {
     UseTool, SelectTool, Pickup, Drop, Deposit, Buy, ActivateHack, Sprinkler, Travel, Prank, Struggle, Ending, Pranks,
-    Bank, Board,
+    Bank, Board, CrackStart, CrackWin, CrackFail, CrackStop,
 }
 
 /// <summary>Writes and reads the game state for the network. The host's state is the truth; clients mirror it.</summary>
@@ -82,7 +82,8 @@ public static class NetCodec
             w.Write(d.X);
             w.Write(d.Y);
             w.Write((sbyte)d.Carrier);
-            w.Write(d.CrackLeft);
+            w.Write((sbyte)d.CrackedBy);
+            w.Write((byte)System.Math.Min(255, d.Fails));
             w.Write(d.IsKey);
             w.Write((short)d.File);
             w.Write(d.Thawed);
@@ -152,7 +153,8 @@ public static class NetCodec
             d.X = r.ReadSingle();
             d.Y = r.ReadSingle();
             d.Carrier = r.ReadSByte();
-            d.CrackLeft = r.ReadSingle();
+            d.CrackedBy = r.ReadSByte();
+            d.Fails = r.ReadByte();
             d.IsKey = r.ReadBoolean();
             d.File = r.ReadInt16();
             d.Thawed = r.ReadBoolean();

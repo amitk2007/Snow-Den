@@ -209,6 +209,11 @@ public class Session : MonoBehaviour
     public void Bank() => Request(RequestKind.Bank);
     /// <summary>Climb into a driving plow truck nearby as its passenger, or get out.</summary>
     public void Board() => Request(RequestKind.Board);
+    /// <summary>Take the next device waiting in the van into its mini-game.</summary>
+    public void StartCrack() => Request(RequestKind.CrackStart);
+    public void CrackWin(int device) => Request(RequestKind.CrackWin, device);
+    public void CrackFail(int device) => Request(RequestKind.CrackFail, device);
+    public void StopCrack() => Request(RequestKind.CrackStop);
     public void Buy(int tool) => Request(RequestKind.Buy, tool);
     public void ActivateHack(int tool) => Request(RequestKind.ActivateHack, tool);
     public void Sprinkler() => Request(RequestKind.Sprinkler);
@@ -247,6 +252,10 @@ public class Session : MonoBehaviour
             case RequestKind.Buy: Host.Buy(s, player, a); break;
             case RequestKind.Bank: Host.Bank(s, player); break;
             case RequestKind.Board: Host.Board(s, player); break;
+            case RequestKind.CrackStart: Host.StartCrack(s, player); break;
+            case RequestKind.CrackWin: Host.WinCrack(s, player, a); break;
+            case RequestKind.CrackFail: Host.FailCrack(s, player, a); break;
+            case RequestKind.CrackStop: Host.StopCrack(s, player); break;
             case RequestKind.ActivateHack: Host.ActivateHack(s, a); break;
             case RequestKind.Sprinkler: Host.TriggerSprinkler(s, player); break;
             case RequestKind.Travel: Host.Travel(s, player); break;

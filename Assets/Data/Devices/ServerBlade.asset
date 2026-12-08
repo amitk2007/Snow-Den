@@ -16,4 +16,5 @@ MonoBehaviour:
   cash: 60
   data: 80
   crackFactor: 2
+  minigame: 7
   sprite: {fileID: 21300000, guid: cd99332cb470c8a4b844446e55fe500f, type: 3}

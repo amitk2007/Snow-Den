@@ -41,7 +41,6 @@ namespace Core
         public bool TwoHanded;
         public bool StartOwned;
         public int CrackSlots;
-        public float CrackSeconds;
         public float Range;
         public float MoveSpeedFactor = 1f;
         public int WadeDepth;
@@ -55,6 +54,7 @@ namespace Core
         public int Cash;
         public int Data;
         public float CrackFactor = 1f;
+        public MinigameKind Minigame;
     }
 
     /// <summary>A device placed in a district: its type, tile, and whether it carries a password fragment or file.</summary>
@@ -128,6 +128,10 @@ namespace Core
         public float IceSeconds = 20f;
         public int SprinklerRadius = 3;
         public float HeaterSeconds = 120f;
+        public float LaptopEase = 0.25f;
+        public float ThawEase = 0.2f;
+        public float FailEase = 0.15f;
+        public float MinEase = 0.4f;
         public int BotCount = 2;
         public float BotStepSeconds = 1.5f;
         public float BotSpeed = 2f;

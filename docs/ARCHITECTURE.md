@@ -107,6 +107,15 @@ B = salt, A = ice block hit points x 36), and hands it to the `Snow-Den/Snow Lay
   (`LocalTransport`, port 7777) or joins, retrying every 2 s for about a minute while the host starts.
   `tools/TwoPlayers.ps1` starts the build twice that way.
 
+## Cracking at the van (mini-games)
+
+- A device in the van waits (`Queued`). E at the van with empty hands sends `CrackStart`; `Host.StartCrack` gives
+  that player the first waiting device (`Cracking`, `CrackedBy`) if a cracking slot is free (phone 1, laptop 3).
+- The mini-game runs only on the cracker's computer. A win sends `CrackWin` (host pays out through `Finish`, once,
+  only for that player); a loss sends `CrackFail` (`Fails++`, the next try is easier); Esc or leaving sends
+  `CrackStop` (the device waits again). Travel and saves also put a cracking device back to waiting.
+- `Host.CrackDifficulty` = device `CrackFactor` × ease (laptop, thawed, failed tries; floor `MinEase`).
+
 ## Snow drone
 
 - `Host.UseTool` with the drone adds a `DroneState` (owner, position, time left) to `GameState.Drones`, one per player.
