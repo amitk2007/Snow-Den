@@ -88,7 +88,7 @@ in `docs/DECISIONS.md`.
 | --- | --- | --- |
 | Genre | What kind of game? | A pixel-art 2.5D job simulator in the style of A Game About Digging A Hole: do a job badly, then buy upgrades and tools to do it faster and cleaner |
 | Length | How long from start to credits? | 4 to 6 hours for one or two players playing efficiently. Larger crews finish faster |
-| Price | Price level? | Low price. Exact price is still open |
+| Price | Price level? | Low price: $5.99 or $6.99 (owner, 2026-12-08). The exact one is still open |
 | Multiplayer | How do players relate to each other? | Co-op only, with ways to mess with friends. No competitive mode, no separate wallets |
 | Networking | Which networking? | Steam networking, because the game ships on Steam |
 | Engine | Which engine and rules? | Unity, following the team's own Unity guidelines, which override this plan on Unity matters |
@@ -453,8 +453,8 @@ The largest risk is that clearing snow is not fun on its own, which is why miles
 
 **Open decisions**
 
-- [ ] Name check: search Steam and trademark listings for "Snow-Den" and close variants before making store assets. The name plays on a real person's surname, so keep that person and real events out of the game's text and marketing. Web search done (no game or mark found; searches fill with "Snowden"); the owner's registry search and choice are open. See `TODO.md`.
-- [ ] Price point and whether to publish a free demo of the Suburb district. Suggested: $9.99 with a 10 % launch discount, and a free Suburb demo. See `TODO.md`.
+- [x] Name: "Snow-Den: Shovel Crew" (owner, 2026-12-08). No Steam game or trademark found by web search; the owner's own USPTO/EUIPO search comes before the Steam fee. The name plays on a real person's surname, so keep that person and real events out of the game's text and marketing.
+- [ ] Price point: the owner wants $5.99 or $6.99 (suggested: $6.99 with a 15 % launch discount). Free Suburb demo: suggested, open.
 - [x] Whether the plow truck seats a second player as a passenger: yes, one passenger (owner, 2026-12-08).
 - [ ] Languages at launch.
 - [ ] Which art and sound packs to use (milestone 0, from the asset-intake checklist).

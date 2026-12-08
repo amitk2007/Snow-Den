@@ -3,6 +3,13 @@
 Every owner decision for Snow-Den, with the date, the owner's words and the reason. Newest first. These override
 `docs/PLAN.md` where they differ. Design decisions made while planning are in the Decisions log in `docs/PLAN.md`.
 
+## 2026-12-08 · Name and price
+
+| Topic | Owner's words | What it means | Why |
+|---|---|---|---|
+| Name | "like the snow-den snow shoveling crew that you suggested" | Store name **Snow-Den: Shovel Crew**. In-game title and build names change when the store page is made. | Searches apart from "Snowden" |
+| Price | "the price should be lower because it's a small indie game. Maybe $5.99 … or $6.99" | $5.99 or $6.99, not $9.99. Claude suggests $6.99 with a 15 % launch discount. | "a fun game to play with friends", not a big pixel-art game |
+
 ## 2026-12-08 · Name and price research (suggestions, owner decides)
 
 | Topic | Found | Claude's suggestion | Status |
