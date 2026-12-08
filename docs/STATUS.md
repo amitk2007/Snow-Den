@@ -13,7 +13,9 @@ owner's.
 - Van mini-games (M10): all 11 games (Phone arrows, USB plug, Laptop typing, Tablet find the X, Watch rhythm,
   Controller flap, Hard drive spin lock, Server blade cables, Fridge catch, Vacuum maze, Snowman lights) were won in
   Play Mode with a virtual keyboard and mouse; Esc leaves (device waits), a loss retries easier, two players crack at
-  once with the laptop. Protocol 5: friends need a new zip next time one is made.
+  once with the laptop. Protocol 5: friends need a new zip next time one is made. After review (M10.6): E opens the
+  van screen when every cracking slot is busy, the window has an "Open the van instead" button, old saves free a
+  device left mid-crack, clicks off the board are ignored.
 - Van screen: shop (buy the shovel), files (read a file), hacks.
 - Snowblower, salt spreader, flamethrower and drone used once each; Data Center weather machine and the "Off" ending
   (town melts, credits, back to menu).
