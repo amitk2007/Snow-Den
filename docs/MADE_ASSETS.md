@@ -40,7 +40,7 @@ filter, no compression. Sounds are synthesised 44.1 kHz mono WAVs; music is thre
 | `Tools/PlowBots.png` | Plow bots hack: small robot with plow |
 | `Tools/Sprinklers.png` | Sprinkler hack: sprinkler head with water |
 | `Loot/Coin.png`, `Banknote.png`, `Wallet.png`, `GoldRing.png` | Valuables in the snow |
-| `Loot/Sparkle.png` | Sparkle over a buried valuable |
+| `Loot/Sparkle.png` | Unused now (no hints over buried valuables); kept until the owner says to delete it |
 | `Buildings/Bank.png` | Bank: stone front, columns, gold $ on the roof (32 x 40) |
 | `Buildings/Shop.png` | Shop: SHOP sign, striped awning, window and door (32 x 40) |
 | `Devices/Phone.png` | Phone |

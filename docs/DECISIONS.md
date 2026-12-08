@@ -3,11 +3,19 @@
 Every owner decision for Snow-Den, with the date, the owner's words and the reason. Newest first. These override
 `docs/PLAN.md` where they differ. Design decisions made while planning are in the Decisions log in `docs/PLAN.md`.
 
+## 2026-12-08 · No hints; two-window multiplayer test
+
+| Topic | Owner's words / call | What it means | Why |
+|---|---|---|---|
+| No hints | "No sparkle should show. There are no hints. They need to clear all the snow in order to find the stuff." | Nothing shows where a valuable is buried: no sparkle, no minimap mark. It appears only when its tile is dug to 0. Buried devices also show nothing until dug up, except with the Metal Detector and Drone, which are bought late-game tools. | Owner: clearing snow to find things is the core of the game |
+| Two players on one PC | "have a way for me to test it in a multiplayer mode ... test them both on my PC with 2 screens" | `tools/TwoPlayers.ps1` starts two windows of the Windows build: one hosts on the local network, the other joins `127.0.0.1`, each on its own monitor. Test switches: `-snowden-host`, `-snowden-join <address>`, `-snowden-name <name>`, `-snowden-nosave` (the test never touches the real save). | Owner |
+| Detector and drone stay (Claude's call) | | The Metal Detector and Drone still mark buried devices; they cost data and come mid to late game. | They are paid tools in the plan, not free hints; say if they should go too |
+
 ## 2026-12-08 · Valuables are always under snow
 
 | Topic | Owner's words | What it means | Why |
 |---|---|---|---|
-| Buried valuables | "The coins or tools or things we have in the beginning should be below the snow, not just in the open. There never gets something without [clearing] snow first." | Valuables are placed only on snowy tiles and come out only when their tile is dug to 0 (wading over one layer does not pick it up). A sparkle shows where one is buried. The first four lie in the snow at the edge of the start pad, one dig from it (in the Suburb, the first coin is between the bank and the shop). | Owner |
+| Buried valuables | "The coins or tools or things we have in the beginning should be below the snow, not just in the open. There never gets something without [clearing] snow first." | Valuables are placed only on snowy tiles and come out only when their tile is dug to 0 (wading over one layer does not pick it up). Nothing marks where one is buried (see "No hints" above). The first four lie in the snow at the edge of the start pad, one dig from it (in the Suburb, the first coin is between the bank and the shop). | Owner |
 
 ## 2026-12-08 · Playtest notes: money loop, Steam crew, menus, trees, tools
 

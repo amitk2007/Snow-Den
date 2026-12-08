@@ -44,7 +44,7 @@ public static class SaveSystem
 
     public static void Save(GameState s)
     {
-        if (s.Grid == null) return;
+        if (s.Grid == null || TestLaunch.NoSave) return;
         var dto = new SaveDto
         {
             version = Version, savedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm"), district = s.District,

@@ -10,9 +10,13 @@ Things only a person can do or check.
 - [ ] Playtest the new walls: bump into houses, trees and cars; deep snow should stop you until dug to one layer;
       footprints should stay behind you; buy Tall Boots (150 cash) and walk through two-layer snow; break an ice
       block (six hits, or one blast of the flamethrower). Say if digging out feels too slow or too fast.
-- [ ] Playtest the money loop: dig up the coin between the bank and the shop (and the sparkles around the start), bank them at the $ (E), buy the shovel at the SHOP.
+- [ ] Playtest the money loop: dig up the coin between the bank and the shop (and the others around the start: no hints, dig to find them), bank them at the $ (E), buy the shovel at the SHOP.
       Say if prices feel too high or valuables too rare. Walk behind a tree; check the shovel turns; check tools hit
       only the tile in front of you, also facing down.
+- [ ] **Two players on this PC:** after a Windows build (Claude made one in `Builds\Windows\`), run
+      `powershell -ExecutionPolicy Bypass -File tools\TwoPlayers.ps1`. Window 1 (Player 1, monitor 1) hosts, window 2
+      (Player 2, monitor 2) joins. Click a window to control that player. `-Fullscreen` for full screens,
+      `-Players 4` for four windows. Windows Firewall may ask once: allow private networks. The test does not save.
 - [ ] Steam crew test: Host a crew on Steam, Esc › Invite friends › Invite a friend; they accept and join. Or they
       host and you use Join a crew › Steam friends › Join.
 - [ ] Check the made assets in `docs/MADE_ASSETS.md` and the six maps (`docs/maps/<District>/preview.png`, and the

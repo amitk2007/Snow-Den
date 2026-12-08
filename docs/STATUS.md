@@ -16,7 +16,10 @@ owner's.
 - Deep snow and ice blocks stop the player (checked through the controller's own movement step), Tall Boots let them
   through depth 2; buildings and props have their colliders after a district loads; footprints stay in the snow;
   ice blocks crack and break; Tall Boots in the shop; Kenney Mini font on every screen.
-- Money loop: coins on the start pad, picking up into the pocket, banking at the $, buying the shovel at the SHOP
+- No hints: buried valuables show nothing until their tile is dug clear (Loot prefab has no sparkle any more).
+- Two-window test: Windows build in `Builds/Windows/` (gitignored) and `tools/TwoPlayers.ps1`; the auto host/join
+  switches compile and the join path was checked in Play Mode (not launched here: the owner runs the windows).
+- Money loop: coins under the snow at the start pad edge, picking up into the pocket, banking at the $, buying the shovel at the SHOP
   (pocket first, then bank); pockets and collected valuables sync over the network message.
 - Steam: hosting opens a friends-only lobby; the Crew window lists online friends with Invite buttons, the Join page
   lists friends with Join buttons (no invite was sent: that would message a real friend).

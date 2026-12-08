@@ -87,7 +87,7 @@ public class Session : MonoBehaviour
         LocalId = 0;
         Role = host ? SessionRole.Host : SessionRole.Solo;
         if (!fromSave || !SaveSystem.Load(State)) Host.StartDistrict(State, 0);
-        Host.AddPlayer(State, 0, SteamService.Ready ? SteamService.PlayerName : "Player 1");
+        Host.AddPlayer(State, 0, TestLaunch.PlayerName("Player 1"));
         if (host)
         {
             try
@@ -471,7 +471,7 @@ public class Session : MonoBehaviour
         {
             case NetEventKind.Connected:
                 Begin(Msg.Hello);
-                writer.Write(SteamService.Ready ? SteamService.PlayerName : "Player");
+                writer.Write(TestLaunch.PlayerName("Player"));
                 SendTo(0, true);
                 break;
             case NetEventKind.Disconnected:

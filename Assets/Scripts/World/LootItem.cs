@@ -4,5 +4,4 @@ using UnityEngine;
 public class LootItem : MonoBehaviour
 {
     public SpriteRenderer item;
-    public SpriteRenderer sparkle;
 }

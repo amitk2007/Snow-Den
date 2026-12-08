@@ -79,14 +79,18 @@ B = salt, A = ice block hit points x 36), and hands it to the `Snow-Den/Snow Lay
 - The bank and shop are prefabs (`Assets/Prefabs/World/Bank.prefab`, `Shop.prefab`) in each district scene
   (`DistrictScene.bank`, `.shop`); their spots are `DistrictDef.bank` and `.shop`. `Host.NearestStation` picks the
   closest of van, bank and shop for E and the prompt.
-- `LootView` (Game scene, "Valuables") shows one `Loot` prefab per valuable: a sparkle while it is under snow, the
-  item, bobbing, once its tile is dug clear. Pockets and taken flags are in the network state and the save file.
+- `LootView` (Game scene, "Valuables") shows one `Loot` prefab per valuable: nothing while it is under snow (no hint),
+  the item, bobbing, once its tile is dug clear. Pockets and taken flags are in the network state and the save file.
 
 ## Steam crew
 
 - `SteamService` hosts a friends-only lobby; `CrewWindow` lists online friends (`SteamFriends`) with Invite
   (`InviteUserToLobby`, no overlay needed) or Join (the friend's lobby from `GetFriendGamePlayed`). A game started from
   an invite joins through `+connect_lobby`.
+- Two-window test on one PC: `TestLaunch` (`Assets/Scripts/Boot`) reads `-snowden-host`, `-snowden-join <address>`,
+  `-snowden-name <name>` and `-snowden-nosave` from the command line. The main menu then hosts on the local network
+  (`LocalTransport`, port 7777) or joins, retrying every 2 s for about a minute while the host starts.
+  `tools/TwoPlayers.ps1` starts the build twice that way.
 
 ## Districts and maps
 

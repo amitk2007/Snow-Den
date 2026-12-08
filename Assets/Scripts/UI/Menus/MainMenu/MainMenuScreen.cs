@@ -16,6 +16,28 @@ public class MainMenuScreen : MonoBehaviour
     {
         AudioManager.Current?.PlayMusic(AudioManager.Current.Library.menuMusic);
         ShowHome();
+        if (TestLaunch.Pending) StartCoroutine(AutoStart());
+    }
+
+    // Two-player test on one PC: the host window starts a local-network crew, the other joins it (retrying while the
+    // host is still starting).
+    System.Collections.IEnumerator AutoStart()
+    {
+        TestLaunch.Pending = false;
+        var session = Session.Current;
+        yield return null;
+        if (TestLaunch.Host)
+        {
+            session.StartGame(true, false, false);
+            yield break;
+        }
+        // Connecting fails at once while the host window is still loading; try again for about a minute.
+        for (int attempt = 0; attempt < 30; attempt++)
+        {
+            session.JoinLocal(TestLaunch.JoinAddress);
+            if (string.IsNullOrEmpty(session.LastError)) yield break; // connected; the host's welcome loads the game
+            yield return new WaitForSeconds(2f);
+        }
     }
 
     void Update()
